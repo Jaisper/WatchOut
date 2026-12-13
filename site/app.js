@@ -122,6 +122,11 @@ async function route() {
   const key = parts[0] || "";
   const fn = ROUTES[key] || renderNotFound;
   const nav = { "": "collection", w: "collection", p: null }[key] ?? key;
+  // "Edit this watch" i footeren på ur- og arkivsider (specs/005)
+  const editSlug = key === "w" || (key === "p" && state.data?.pageBySlug.get(parts[1])?.kind === "watch") ? parts[1] : null;
+  const fe = $("#footedit");
+  fe.hidden = !editSlug;
+  if (editSlug) fe.setAttribute("href", `#/edit/${encodeURIComponent(editSlug)}`);
   $$(".mainnav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === nav));
   $("#mainnav").classList.remove("open");
   closeOverlay();
@@ -714,7 +719,7 @@ function renderAbout() {
     <h1>About this site</h1>
     <p>${state.data.site.intro}</p>
     <p>The site was rebuilt in 2026 from WordPress into a fast, static site. All content – the collection, every write-up and every photo – lives as plain data (YAML and Markdown) in a GitHub repository, and the site is rebuilt and published automatically on every change.</p>
-    <p>Tip: press <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> anywhere to search, and use <kbd>←</kbd> <kbd>→</kbd> to step through watches.</p>
+    <p>Tip: press <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> anywhere to search, and use <kbd>←</kbd> <kbd>→</kbd> to step through watches. The owner can press <kbd>E</kbd> to edit the watch on screen.</p>
   </article>`);
 }
 
@@ -850,6 +855,7 @@ document.addEventListener("keydown", (e) => {
   if (o?._go && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { o._go(e.key === "ArrowLeft" ? -1 : 1); return; }
   if (o || typing) return;
   if (e.key === "/") { e.preventDefault(); openPalette(); return; }
+  if (e.key.toLowerCase() === "e" && !e.metaKey && !e.ctrlKey && !$("#footedit").hidden) { location.hash = $("#footedit").getAttribute("href"); return; }
   if (location.hash.startsWith("#/w/") && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
     const a = $$(".pager a")[e.key === "ArrowLeft" ? 0 : 1];
     if (a?.getAttribute("href")) location.hash = a.getAttribute("href");
