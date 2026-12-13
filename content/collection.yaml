@@ -993,6 +993,17 @@ watches:
   - OpenAI
   image: media/2020/03/EE0F15BA-0B36-4831-A11D-382E609D7471.jpeg
   page: orator
+- id: osco-aquatic
+  brand: Osco
+  model: Aquatic
+  year: 1970's
+  year_sort: 1970
+  year_approx: true
+  caliber: Slava 2414
+  type: Manual
+  rating: B
+  image: media/2019/03/20190309_121913.jpg
+  page: osco-aquatic
 - id: phylida-chronograph-st19
   brand: Phylida
   model: Speedmaster homage
