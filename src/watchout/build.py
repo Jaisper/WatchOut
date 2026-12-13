@@ -11,6 +11,7 @@ Bygget er deterministisk: samme indhold giver samme output (testes).
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -209,9 +210,8 @@ def build(out: Path, root: Path = C.ROOT) -> dict:
         raise SystemExit("Indholdet er ugyldigt:\n  " + "\n  ".join(errs))
 
     out.mkdir(parents=True, exist_ok=True)
-    for f in ("index.html", "app.css", "app.js"):
+    for f in ("app.css", "app.js"):
         shutil.copy2(root / "site" / f, out / f)
-    shutil.copy2(root / "site" / "index.html", out / "404.html")
     (out / ".nojekyll").write_text("")
 
     # medier: kopiér + thumbnails
@@ -236,6 +236,18 @@ def build(out: Path, root: Path = C.ROOT) -> dict:
     for slug, p in c.pages.items():
         payload = {"slug": slug, "meta": p.meta, "html": render_body(p.body)}
         (data / "pages" / f"{slug}.json").write_text(json.dumps(payload, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+
+    # Cache-busting: GitHub Pages lader browsere cache i 10 min. Alle filer, index.html henter,
+    # får byggets version (hash af indholdet), så nyt app.js aldrig mødes med gammelt index.json.
+    h = hashlib.sha256()
+    for f in [out / "app.js", out / "app.css", data / "index.json", *sorted((data / "pages").glob("*.json"))]:
+        h.update(f.read_bytes())
+    version = h.hexdigest()[:12]
+    page = (root / "site" / "index.html").read_text(encoding="utf-8")
+    page = page.replace('href="app.css"', f'href="app.css?v={version}"').replace('src="app.js"', f'src="app.js?v={version}"')
+    page = page.replace('<meta charset="utf-8">', f'<meta charset="utf-8">\n  <meta name="build" content="{version}">')
+    (out / "index.html").write_text(page, encoding="utf-8")
+    (out / "404.html").write_text(page, encoding="utf-8")
 
     urls = [SITE_URL] + [f"{SITE_URL}#/w/{w['id']}" for w in c.watches] + [f"{SITE_URL}#/p/{s}" for s in c.pages] \
         + [f"{SITE_URL}#/library/{t}" for t in C.LIBRARY_TABS]

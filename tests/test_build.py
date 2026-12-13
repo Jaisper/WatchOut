@@ -118,3 +118,11 @@ def test_library_index(site):
     assert vids["CPS7aNCAwAA"]["pages"][0]["slug"] == "tuning-fork-watch"
     assert "6wkS4Y1n4Iw" in vids  # video fra en sides linkliste
     assert d["redirects"]["other-links"] == "#/p/how-a-mechanical-watch-works"
+
+
+def test_assets_are_versioned(site):
+    """index.html henter app.js/app.css med byggets version, så cachen ikke blander gammelt og nyt."""
+    h = (site / "index.html").read_text()
+    v = re.search(r'<meta name="build" content="([0-9a-f]{12})">', h).group(1)
+    assert f'src="app.js?v={v}"' in h and f'href="app.css?v={v}"' in h
+    assert (site / "404.html").read_text() == h

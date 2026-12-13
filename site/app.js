@@ -51,10 +51,15 @@ const title = (w) => [w.brand, w.model].filter(Boolean).join(" ");
 const thumb = (w) => w.thumb || w.image;
 const fmtSize = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
 
+// Byggets version (sat af build.py) – holder app og data i takt trods browser-cache.
+const BUILD = document.querySelector('meta[name="build"]')?.content || "dev";
+
 async function loadData() {
-  const res = await fetch("data/index.json");
+  const res = await fetch(`data/index.json?v=${BUILD}`);
   if (!res.ok) throw new Error("Could not load data");
   const d = await res.json();
+  for (const k of ["documents", "doc_categories", "videos", "resources"]) d[k] ||= [];
+  d.redirects ||= {};
   d.byId = new Map(d.watches.map((w) => [w.id, w]));
   d.pageBySlug = new Map(d.pages.map((p) => [p.slug, p]));
   d.brands = [...new Set(d.watches.map((w) => w.brand))].sort((a, b) => a.localeCompare(b));
@@ -63,7 +68,7 @@ async function loadData() {
 
 async function loadPage(slug) {
   if (!state.pageCache.has(slug)) {
-    state.pageCache.set(slug, fetch(`data/pages/${encodeURIComponent(slug)}.json`).then((r) => (r.ok ? r.json() : null)));
+    state.pageCache.set(slug, fetch(`data/pages/${encodeURIComponent(slug)}.json?v=${BUILD}`).then((r) => (r.ok ? r.json() : null)));
   }
   return state.pageCache.get(slug);
 }
