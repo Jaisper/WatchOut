@@ -9,7 +9,7 @@ specs:
   details: Size 38/14/19mm (w/h/lug) · Org box and papers, org clasp · Now with alligator band….
 links:
 - label: ETA/Valjoux 7750 Tech Manual
-  url: '#/library/documents/eta-valjoux-7750'
+  url: '#/library/doc/eta-valjoux-7750'
   kind: reference
 - label: Montblanc on Wikipedia
   url: https://en.wikipedia.org/wiki/Montblanc_(company)

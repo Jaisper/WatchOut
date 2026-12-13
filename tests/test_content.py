@@ -61,14 +61,19 @@ def test_redirects_cover_removed_pages(c):
 
 
 def test_validator_catches_library_errors(c):
-    bad = C.Content(root=c.root, site=c.site, collection=c.collection, pages=c.pages, resources={},
+    bad = C.Content(root=c.root, site=c.site, collection=c.collection, pages=c.pages,
+                    library={"topics": [{"id": "Bad Topic", "title": "T", "text": "t", "icon": "spaceship",
+                                         "guides": ["tuning-fork-watch", "montblanc-meisterstuck"], "documents": ["ghost"],
+                                         "links": [{"name": "x", "url": "ftp://x"}]}]},
                     documents={"categories": [{"id": "books", "title": "Books"}], "documents": [
                         {"id": "x", "title": "X", "file": "media/none.pdf", "category": "comics", "page": "nope"}]},
                     redirects={"serial-numbers": "#/p/serial-numbers", "gone": "#/p/also-gone",
-                               "bad-doc": "#/library/documents/none", "bad-tab": "#/library/shop"})
+                               "bad-doc": "#/library/doc/none", "bad-tab": "#/library/shop"})
     errs = "\n".join(C.validate(bad))
     for needle in ("ukendt category", "filen findes ikke", "siden findes ikke: nope", "siden findes stadig",
-                   "manglende side #/p/also-gone", "manglende dokument", "ukendt Library-fane"):
+                   "manglende side #/p/also-gone", "manglende dokument", "ukendt Library-emne", "id skal være et slug", "icon skal",
+                   "er ikke en artikel: montblanc-meisterstuck", "ukendt dokument ghost", "ugyldig url",
+                   "står ikke i noget Library-emne"):
         assert needle in errs, needle
 
 
@@ -85,7 +90,7 @@ def test_validator_catches_errors(c):
         "watches": [
             {"id": "Bad Id", "brand": "X", "year": "1960", "caliber": "c", "type": "Steam", "rating": "A+",
              "image": "media/none.jpg", "page": "does-not-exist", "top75": ["Claude"]},
-        ]}, pages={}, resources={})
+        ]}, pages={})
     errs = "\n".join(C.validate(bad))
     for needle in ("slug", "ukendt rating", "ukendt type", "top75", "billedet findes ikke", "siden findes ikke"):
         assert needle in errs, needle

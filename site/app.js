@@ -58,7 +58,7 @@ async function loadData() {
   const res = await fetch(`data/index.json?v=${BUILD}`);
   if (!res.ok) throw new Error("Could not load data");
   const d = await res.json();
-  for (const k of ["documents", "doc_categories", "videos", "resources"]) d[k] ||= [];
+  for (const k of ["documents", "doc_categories", "videos", "library"]) d[k] ||= [];
   d.redirects ||= {};
   d.byId = new Map(d.watches.map((w) => [w.id, w]));
   d.pageBySlug = new Map(d.pages.map((p) => [p.slug, p]));
@@ -112,7 +112,7 @@ const ROUTES = {
   add: renderAddRoute,
   edit: renderEditRoute,
   knowledge: () => location.replace("#/library"), // gamle menupunkter (før specs/003)
-  links: () => location.replace("#/library/links"),
+  links: () => location.replace("#/library/buying"),
   archive: renderArchive,
   about: renderAbout,
 };
@@ -518,9 +518,10 @@ async function renderPage([slug]) {
     `);
     bindGallery(imgs, m.title);
   } else {
+    const topic = topicFor("guides", slug);
     const siblings = d.pages.filter((p) => p.kind === "article" && p.slug !== slug);
     set(main(), html`
-      <div class="crumbs"><a href="#/library">Library</a><span>›</span><a href="#/library/guides">Guides</a></div>
+      <div class="crumbs"><a href="#/library">Library</a>${topic ? html`<span>›</span><a href="#/library/${topic.id}">${topic.title}</a>` : ""}</div>
       <article class="article prose solo">
         <h1>${page.meta.title}</h1>
         ${raw(page.html)}
@@ -619,31 +620,32 @@ function brandTitle(brand, name) {
 
 const editButton = (slug) => (OWNER() ? html`<a class="btn btn-sm editbtn" href="#/edit/${slug}" title="Edit this watch">✎ Edit</a>` : "");
 
-// ------------------------------------------------------------------ library (specs/003)
-const LIB_TABS = [
-  ["guides", "Guides"],
-  ["documents", "Documents"],
-  ["videos", "Videos"],
-  ["interactive", "Interactive"],
-  ["links", "Links"],
-];
-
-const LIB_INTRO = {
-  guides: "Write-ups on how watches work, their history and how to date them.",
-  documents: "Books, service manuals, brand stories and owner's manuals – read them here or download.",
-  videos: "Films collected across the site – from a 1949 Hamilton classic to the Accutron in slow motion.",
-  interactive: "Companion sites built from the collection.",
-  links: "Hand-picked places to buy, learn and look up watches.",
+// ------------------------------------------------------------------ library (specs/006: emner)
+const LIB_ICONS = {
+  hourglass: '<path d="M6 3h12M6 21h12M7 3c0 5 10 6 10 9s-10 4-10 9M17 3c0 5-10 6-10 9s10 4 10 9"/>',
+  gear: '<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/>',
+  hash: '<path d="M9 3 7 21M17 3l-2 18M4 8.5h17M3 15.5h17"/>',
+  wrench: '<path d="M14.5 6.5a4 4 0 0 0 5.2 5.2L21 13l-8 8-3-3 8-8M14.5 6.5 9 1 7 3l5.5 5.5M3 21l5-5"/>',
+  tag: '<path d="M3 12V3h9l9 9-9 9z"/><circle cx="7.5" cy="7.5" r="1.4"/>',
+  book: '<path d="M4 4.5A2 2 0 0 1 6 3h14v15H6a2 2 0 0 0-2 2zM4 20a2 2 0 0 0 2 1h14"/>',
 };
 
-function libCounts(d) {
-  return {
-    guides: d.pages.filter((p) => p.kind === "article").length,
-    documents: d.documents.length,
-    videos: d.videos.length,
-    interactive: (d.site.projects || []).length,
-    links: d.resources.reduce((n, g) => n + g.items.length, 0),
-  };
+function topicIcon(t) {
+  const svg = LIB_ICONS[t.icon];
+  return svg
+    ? html`<span class="ticon" aria-hidden="true">${raw(`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${svg}</svg>`)}</span>`
+    : html`<span class="ticon txt" aria-hidden="true">${t.icon || t.title[0]}</span>`;
+}
+
+function topicCounts(t) {
+  return [
+    [t.guides.length, "guide", "guides"],
+    [t.videos.length, "video", "videos"],
+    [(t.documents || []).length, "PDF", "PDFs"],
+    [(t.interactive || []).length, "interactive", "interactive"],
+    [(t.tips || []).length, "tip", "tips"],
+    [(t.links || []).length, "link", "links"],
+  ].filter(([n]) => n).map(([n, a, b]) => plural(n, a, b));
 }
 
 function backlinks(pages) {
@@ -652,14 +654,15 @@ function backlinks(pages) {
 }
 
 function docRow(doc, hl) {
+  const cat = state.data.doc_categories.find((c) => c.id === doc.category)?.title;
   return html`<div class="doc libdoc${hl ? " hl" : ""}" id="doc-${doc.id}">
     <span class="doc-ic" aria-hidden="true">PDF</span>
     <div class="doc-t"><strong>${doc.title}</strong>
-      <span class="muted small">${[doc.brand, doc.author, fmtSize(doc.size)].filter(Boolean).join(" · ")}</span>
+      <span class="muted small">${[cat, doc.brand, doc.author, fmtSize(doc.size)].filter(Boolean).join(" · ")}</span>
       ${doc.note_html ? html`<div class="note small">${raw(doc.note_html)}</div>` : ""}
       ${backlinks(doc.pages)}</div>
-    <div class="doc-a"><a class="btn btn-sm" href="${doc.file}" target="_blank" rel="noopener">Open</a>
-    <button type="button" class="btn btn-sm btn-ghost" data-pdf="${doc.file}">Preview</button></div>
+    <div class="doc-a"><button type="button" class="btn btn-sm" data-pdf="${doc.file}">Read</button>
+    <a class="btn btn-sm btn-ghost" href="${doc.file}" target="_blank" rel="noopener" download>Download</a></div>
   </div>`;
 }
 
@@ -672,44 +675,118 @@ function videoCard(v) {
   </figure>`;
 }
 
-function renderLibrary([tab = "guides", focus]) {
-  const d = state.data;
-  if (!LIB_TABS.some(([k]) => k === tab)) return renderNotFound();
-  const n = libCounts(d);
-  let body;
-  if (tab === "guides") {
-    body = html`<div class="kgrid">
-      ${d.pages.filter((p) => p.kind === "article").map((p) => html`<a class="card guide" href="#/p/${p.slug}"><h3>${p.title}</h3><p class="muted small">${p.excerpt}</p><span class="small more">Read →</span></a>`)}
-      ${(d.site.tips || []).map((t) => html`<div class="card tip"><h3>⚠ ${t.title}</h3><p class="muted small" style="margin-top:6px">${t.text}</p><ol class="small">${t.steps.map((s) => html`<li>${s}</li>`)}</ol></div>`)}
-    </div>`;
-  } else if (tab === "documents") {
-    body = d.doc_categories.map((c) => {
-      const docs = d.documents.filter((x) => x.category === c.id);
-      return docs.length ? html`<div class="section-title"><h2>${c.title}</h2><span class="muted small">${docs.length}</span></div>
-        <div class="doclist">${docs.map((x) => docRow(x, x.id === focus))}</div>` : "";
-    });
-  } else if (tab === "videos") {
-    body = html`<div class="vgrid">${d.videos.map(videoCard)}</div>`;
-  } else if (tab === "interactive") {
-    body = html`<div class="projects">
-      ${(d.site.projects || []).map((p) => html`<a class="card proj" href="${p.url}" target="_blank" rel="noopener"><span class="pill pill-gold">Interactive</span><h3>${p.title} ↗</h3><p class="muted small">${p.text}</p><span class="small muted">${hostOf(p.url)}</span></a>`)}
-    </div>`;
-  } else {
-    body = d.resources.map((g) => html`<div class="section-title"><h2>${g.title}</h2><span class="muted small">${g.items.length}</span></div>
-      <div class="rgrid">${g.items.map((it) => html`<a class="linkcard" href="${it.url}" target="_blank" rel="noopener"><span class="lc-t">${it.name}</span>${it.note ? html`<span class="small muted">${it.note}</span>` : ""}<span class="lc-h">${hostOf(it.url)} ↗</span></a>`)}</div>`);
+function guideCard(g) {
+  const c = g.counts;
+  const meta = [[c.videos, "video", "videos"], [c.links, "link", "links"], [c.images, "image", "images"]]
+    .filter(([n]) => n).map(([n, a, b]) => plural(n, a, b)).join(" · ");
+  return html`<a class="card guide" href="#/p/${g.slug}">
+    <span class="kicker">Guide${meta ? html` · ${meta}` : ""}</span>
+    <h3>${g.title}</h3>
+    ${g.summary ? html`<p class="muted small">${g.summary}</p>`
+      : g.covers.length ? html`<ul class="covers small">${g.covers.slice(0, 5).map((x) => html`<li>${x}</li>`)}</ul>` : ""}
+    <span class="small more">Read →</span></a>`;
+}
+
+const linkRow = (it) => html`<a class="lrow" href="${it.url}" target="_blank" rel="noopener">
+  <span class="lr-t">${it.name}<span class="lr-h">${it.name.toLowerCase().includes(hostOf(it.url)) ? "" : hostOf(it.url)} ↗</span></span>${it.note ? html`<span class="small muted">${it.note}</span>` : ""}</a>`;
+
+function libSection(id, title, n, body) {
+  return n ? html`<section class="libsec" id="sec-${id}"><div class="section-title"><h2>${title}</h2><span class="muted small">${n}</span></div>${body}</section>` : "";
+}
+
+function topicFor(kind, id) {
+  return state.data.library.find((t) => (t[kind] || []).some((x) => (x.slug || x) === id));
+}
+
+// Søgning på tværs af hele Library – alt, hvad der står i emnerne
+function libItems() {
+  if (libItems.cache) return libItems.cache;
+  const d = state.data, out = [];
+  const vids = new Map(d.videos.map((v) => [v.id, v]));
+  const docs = new Map(d.documents.map((x) => [x.id, x]));
+  for (const t of d.library) {
+    for (const g of t.guides) out.push({ k: "Guide", t: g.title, s: g.summary || g.covers.join(" · "), href: `#/p/${g.slug}`, topic: t, hay: norm(`${g.title} ${g.summary || ""} ${g.covers.join(" ")}`) });
+    for (const id of t.videos) { const v = vids.get(id); if (v) out.push({ k: "Video", t: v.title, s: v.caption || "", href: `#/library/${t.id}`, topic: t, hay: norm(`${v.title} ${v.caption || ""} video`) }); }
+    for (const id of t.documents || []) { const x = docs.get(id); if (x) out.push({ k: "PDF", t: x.title, s: [x.brand, x.author].filter(Boolean).join(" · "), href: `#/library/doc/${x.id}`, topic: t, hay: norm(`${x.title} ${x.brand || ""} ${x.author || ""} pdf manual`) }); }
+    for (const x of t.interactive || []) out.push({ k: "Interactive", t: x.title, s: x.text || "", href: x.url, ext: true, topic: t, hay: norm(`${x.title} ${x.text || ""}`) });
+    for (const x of t.tips || []) out.push({ k: "Tip", t: x.title, s: x.text, href: `#/library/${t.id}`, topic: t, hay: norm(`${x.title} ${x.text}`) });
+    for (const x of t.links || []) out.push({ k: "Link", t: x.name, s: x.note || hostOf(x.url), href: x.url, ext: true, topic: t, hay: norm(`${x.name} ${x.note || ""} ${hostOf(x.url)}`) });
   }
+  // samme ting kan stå i flere emner – vis den én gang
+  const seen = new Set();
+  return (libItems.cache = out.filter((i) => !seen.has(i.k + i.href) && seen.add(i.k + i.href)));
+}
+
+function renderLibSearch(q) {
+  const box = $("#libresults");
+  if (!box) return;
+  const toks = norm(q).split(/\s+/).filter(Boolean);
+  $("#libtopics").hidden = !!toks.length;
+  if (!toks.length) { box.hidden = true; return; }
+  const hits = libItems().filter((i) => toks.every((t) => i.hay.includes(t)));
+  box.hidden = false;
+  set(box, hits.length ? html`<p class="muted small">${plural(hits.length, "result", "results")}</p><div class="lhits">${hits.slice(0, 60).map((i) => html`
+    <a class="lhit" href="${i.href}" ${i.ext ? raw('target="_blank" rel="noopener"') : ""}>
+      <span class="pill">${i.k}</span><span class="lh-t"><strong>${i.t}${i.ext ? " ↗" : ""}</strong>${i.s ? html`<span class="small muted">${i.s}</span>` : ""}</span>
+      <span class="small muted lh-topic">${i.topic.title}</span></a>`)}</div>`
+    : html`<p class="muted">Nothing in the library matches “${q}”. Try the search (⌘K) for watches.</p>`);
+}
+
+function renderLibrary(parts) {
+  const d = state.data;
+  const [a, b] = parts;
+  // gamle faner (specs/003) og dokument-links
+  if (a === "doc" || (a === "documents" && b)) {
+    const t = topicFor("documents", b);
+    return t ? renderTopic(t, b) : renderNotFound();
+  }
+  if (a === "interactive") return location.replace("#/library/seiko");
+  if (["guides", "documents", "videos", "links"].includes(a)) return location.replace("#/library");
+  if (a) {
+    const t = d.library.find((x) => x.id === a);
+    return t ? renderTopic(t) : renderNotFound();
+  }
+  const inTopics = new Set(d.library.flatMap((t) => t.videos));
+  const loose = d.videos.filter((v) => !inTopics.has(v.id));
   set(main(), html`
-    <div style="margin-bottom:14px"><h1>Library</h1><p class="muted" style="margin-top:6px">${LIB_INTRO[tab]}</p></div>
-    <nav class="tabs" aria-label="Library sections">
-      ${LIB_TABS.map(([k, t]) => html`<a href="#/library/${k}" aria-current="${k === tab ? "page" : "false"}">${t}<span class="n">${n[k]}</span></a>`)}
-    </nav>
-    <div class="libbody">${body}</div>
+    <div class="libhead"><h1>Library</h1>
+      <p class="muted">Guides, manuals, films and hand-picked sites – sorted by what they are about.</p>
+      <label class="libsearch"><span class="sr-only">Search the library</span>
+        <input id="libq" type="search" placeholder="Search guides, PDFs, videos and links…" autocomplete="off"></label></div>
+    <div id="libresults" hidden></div>
+    <div id="libtopics">
+      <div class="tgrid">${d.library.map((t) => html`<a class="card topic" href="#/library/${t.id}">
+        ${topicIcon(t)}<h3>${t.title}</h3><p class="muted small">${t.text}</p>
+        <span class="tcounts small">${topicCounts(t).join(" · ")}</span></a>`)}</div>
+      ${loose.length ? libSection("collection", "Videos from the collection", loose.length, html`<div class="vgrid">${loose.map(videoCard)}</div>`) : ""}
+    </div>
   `);
   bindProse();
-  if (focus) {
-    const el = document.getElementById(`doc-${focus}`);
-    if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "center" }));
-  }
+  const q = $("#libq");
+  q.addEventListener("input", () => renderLibSearch(q.value));
+}
+
+function renderTopic(t, focus) {
+  const d = state.data;
+  const vids = t.videos.map((id) => d.videos.find((v) => v.id === id)).filter(Boolean);
+  const docs = (t.documents || []).map((id) => d.documents.find((x) => x.id === id)).filter(Boolean);
+  set(main(), html`
+    <div class="crumbs"><a href="#/library">Library</a><span>›</span><span>${t.title}</span></div>
+    <div class="topichead">${topicIcon(t)}<div><h1>${t.title}</h1><p class="muted">${t.text}</p></div></div>
+    <nav class="tpills" aria-label="Library topics">
+      ${d.library.map((x) => html`<a href="#/library/${x.id}" aria-current="${x.id === t.id ? "page" : "false"}">${x.title}</a>`)}
+    </nav>
+    ${libSection("guides", "Guides", t.guides.length, html`<div class="kgrid">${t.guides.map(guideCard)}</div>`)}
+    ${libSection("interactive", "Interactive", (t.interactive || []).length, html`<div class="projects">
+      ${(t.interactive || []).map((p) => html`<a class="card proj" href="${p.url}" target="_blank" rel="noopener"><span class="pill pill-gold">Interactive</span><h3>${p.title} ↗</h3><p class="muted small">${p.text}</p><span class="small muted">${hostOf(p.url)}</span></a>`)}</div>`)}
+    ${libSection("videos", "Videos", vids.length, html`<div class="vgrid">${vids.map(videoCard)}</div>`)}
+    ${libSection("documents", "Documents", docs.length, html`<div class="doclist">${docs.map((x) => docRow(x, x.id === focus))}</div>`)}
+    ${libSection("tips", "Tips", (t.tips || []).length, (t.tips || []).map((x) => html`<div class="card tip"><h3>⚠ ${x.title}</h3><p class="muted small">${x.text}</p>${x.steps ? html`<ol class="small">${x.steps.map((s) => html`<li>${s}</li>`)}</ol>` : ""}</div>`))}
+    ${libSection("links", "Links", (t.links || []).length, html`<div class="lrows">${(t.links || []).map(linkRow)}</div>`)}
+  `);
+  bindProse();
+  const target = focus ? document.getElementById(`doc-${focus}`) : null;
+  if (target) requestAnimationFrame(() => target.scrollIntoView({ block: "center" }));
 }
 
 function renderArchive() {
@@ -796,15 +873,16 @@ function searchItems() {
       ? { kind: "Archive", t: p.title, s: [p.specs.year, p.specs.caliber].filter(Boolean).join(" · "), href: `#/p/${p.slug}`, img: p.thumb, hay: norm(`${p.title} ${p.specs.caliber || ""} ${p.specs.year || ""}`), boost: 0 }
       : { kind: "Guide", t: p.title, s: p.excerpt, href: `#/p/${p.slug}`, icon: "¶", hay: norm(`${p.title} ${p.excerpt}`), boost: 2 });
   }
-  for (const x of d.documents) items.push({ kind: "Document", t: x.title, s: [x.brand, fmtSize(x.size)].filter(Boolean).join(" · "), href: `#/library/documents/${x.id}`, icon: "▤",
+  for (const x of d.documents) items.push({ kind: "Document", t: x.title, s: [x.brand, fmtSize(x.size)].filter(Boolean).join(" · "), href: `#/library/doc/${x.id}`, icon: "▤",
     hay: norm(`${x.title} ${x.brand || ""} ${x.author || ""} pdf manual`), boost: 2 });
   for (const v of d.videos) items.push({ kind: "Video", t: v.title, s: v.pages.map((p) => p.title).join(", "), href: `#/p/${v.pages[0].slug}`, icon: "▶",
     hay: norm(`${v.title} ${v.caption} video`), boost: 1 });
   const cals = new Map();
   for (const w of d.watches) { const k = w.caliber; cals.set(k, (cals.get(k) || 0) + 1); }
   for (const [c, n] of cals) items.push({ kind: "Caliber", t: c, s: plural(n, "watch", "watches"), href: `#/?q=${encodeURIComponent(c)}`, icon: "⚙", hay: norm(c), boost: 1 });
-  for (const [h, t] of [["#/timeline", "Timeline"], ["#/brands", "Brands"], ["#/library", "Library"], ["#/library/documents", "Documents"], ["#/library/videos", "Videos"], ["#/archive", "Archive"], ["#/library/links", "Links"], ["#/?rating=%2BA", "Masterpieces (+A)"], ["#/add", "Add a watch"]])
+  for (const [h, t] of [["#/timeline", "Timeline"], ["#/brands", "Brands"], ["#/library", "Library"], ["#/archive", "Archive"], ["#/?rating=%2BA", "Masterpieces (+A)"], ["#/add", "Add a watch"]])
     items.push({ kind: "Go to", t, s: "", href: h, icon: "→", hay: norm(t), boost: 5 });
+  for (const t of d.library) items.push({ kind: "Library", t: t.title, s: t.text, href: `#/library/${t.id}`, icon: "§", hay: norm(`${t.title} ${t.text} library`), boost: 4 });
   return (searchItems.cache = items);
 }
 

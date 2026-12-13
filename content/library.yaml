@@ -1,0 +1,191 @@
+# Library (specs/006): alt videns-indhold grupperet efter emne.
+# icon: hourglass|gear|hash|wrench|tag|book (tegnes af frontenden) eller et kort tegn (fx S, Ω).
+# Pr. emne: guides (artikel-slugs), documents (id'er fra documents.yaml), videos (YouTube-id'er ud over dem, der
+# følger med emnets guides), interactive, tips og links. Videoer på ur-sider, der ikke står i et emne, vises
+# under "From the collection". Links-, tips- og projekttekster er samlerens egne (flyttet fra resources.yaml/site.yaml).
+topics:
+- id: history
+  title: History of timekeeping
+  icon: hourglass
+  text: From sundials and the first pocket watch to the self-winding and the electronic wristwatch.
+  guides:
+  - the-history-of-timekeeping-devices
+  documents:
+  - origins-of-self-winding-watches
+  - inventing-the-electronic-wristwatch
+  links:
+  - name: timeline.watch
+    url: https://www.timeline.watch/?year_filter=1971
+    note: Dan Henry, collector, great watch timeline
+  - name: watkinsr.id.au
+    url: https://www.watkinsr.id.au/index.html
+    note: A watch nerds place; this is low level!
+- id: how-it-works
+  title: How a watch works
+  icon: gear
+  text: Mechanical, electric, tuning-fork, quartz and Spring Drive – explained, filmed and animated.
+  guides:
+  - how-a-mechanical-watch-works
+  - tuning-fork-watch
+  videos:
+  - BQ4yxc7EviQ
+  links:
+  - name: electric-watches.co.uk
+    url: http://electric-watches.co.uk/
+    note: Great web site dedicated to Electric watches
+  - name: explainthatstuff.com
+    url: https://www.explainthatstuff.com/quartzclockwatch.html
+    note: How quartz clocks work
+- id: dating
+  title: Dating & serial numbers
+  icon: hash
+  text: How old is it? Serial number tables and look-ups for the major brands.
+  guides:
+  - serial-numbers
+  links:
+  - name: elitetimepieces.com
+    url: http://www.elitetimepieces.com/research.html
+    note: Serial number/year on many brands
+  - name: watchspace.co.uk
+    url: https://watchspace.co.uk/about/
+    note: A fellow watch fans web pages – great ! – see e.g links to serial nr/years
+- id: service
+  title: Service & repair
+  icon: wrench
+  text: Technical manuals for classic movements, owner’s manuals, a setting tip – and where to buy tools.
+  documents:
+  - eta-6498-1
+  - eta-valjoux-7750
+  - omega-movements-1
+  - omega-movements-2
+  - omega-movements-3
+  - omega-movements-4
+  - citizen-at8234-manual
+  - seiko-a159-instructions
+  - seiko-7a38-user-manual
+  tips:
+  - title: Always be cautious when setting day/date/time
+    text: 'The day/date mechanics in watches are sensitive, and you have to be cautious when setting these to avoid damage.
+      I picked up this piece of advice to ensure “safe” setting:'
+    steps:
+    - Pull the crown and advance the watch a full day, passing midnight and stopping around 06:30 – safely away from day/date
+      change (which is the trick)
+    - Adjust the day and date to “yesterday”
+    - Advance the watch through midnight, changing the day and date to “today”
+    - Set correct time by turning the hands in forward direction only
+  links:
+  - name: Watch tools
+    url: http://www.watch-tools.de/
+    note: German web site with tools and supplies
+  - name: Web-horloger
+    url: https://www.web-horloger.fr/
+    note: French web site with tools and supplies
+  - name: Uhrenbandversand
+    url: https://www.uhrenarmband-versand.de/shop-Uhrenbandversand.html
+    note: German web site. ALL in straps and also various tools and accessories
+- id: seiko
+  title: Seiko
+  icon: S
+  text: The story of Seiko, a family tree of its mechanicals, a caliber reference and the best Seiko sites.
+  documents:
+  - story-of-seiko
+  interactive:
+  - title: Seiko family tree
+    text: A curated tree of Seiko mechanicals, 1956–2025.
+    url: https://jaisper.github.io/seiko-tree/
+  - title: Seiko calibers
+    text: Reference of Seiko calibers and their families.
+    url: https://jaisper.github.io/seiko-calibers/
+  links:
+  - name: theseikoguy.com
+    url: https://www.theseikoguy.com/
+    note: The Seiko guy – great site
+  - name: plus9time.com
+    url: https://www.plus9time.com/
+    note: Seiko and other Japanese watches
+  - name: watchhunter.org
+    url: https://www.watchhunter.org/watch-catalog-reference-library/seiko-watch-catalog-pdf-library
+    note: Seiko catalogues from 66’ up to today!
+- id: omega
+  title: Omega
+  icon: Ω
+  text: The C-shape and pie-pan Constellations, Omega movements and the Omega community.
+  documents:
+  - omega-c-shape
+  - last-pie-pan-constellation
+  - omega-movements-1
+  - omega-movements-2
+  - omega-movements-3
+  - omega-movements-4
+  links:
+  - name: omegaforums.net
+    url: https://omegaforums.net/
+    note: Omega Forum
+- id: buying
+  title: Buying & straps
+  icon: tag
+  text: Market places, auctions, vintage dealers and strap shops – with notes on each.
+  links:
+  - name: Cheapestnatostraps
+    url: https://www.cheapestnatostraps.com/
+    note: What can you say.. cheapest on both nato and leather ! And they have Kvarnsjö!
+  - name: Chrono24
+    url: https://www.chrono24.com/
+    note: THE marketplace for watches
+  - name: Catawiki
+    url: https://www.catawiki.com/c/333-watches
+    note: Auction site
+  - name: FindUret
+    url: https://www.finduret.dk/
+    note: DK search site
+  - name: Henry’s
+    url: https://www.henrys.de/index.php?pc=catalog&rt=av&spc=list&tid=37&bg=06.01.20%252017.00&terms=on&pg=1
+    note: DE auction site
+  - name: Kaplans
+    url: https://www.kaplans.se/en
+    note: Swedish auction site, many watches
+  - name: Russian-watches
+    url: https://www.russian-watches.info/category/russian-vintage-watches/
+    note: Russian watches, many vintage, this is awesome !
+  - name: Studio Tokei
+    url: https://studiotokei.com/
+    note: Seiko and Citizen vintage, from NL
+  - name: Timefactors
+    url: https://www.timefactors.com/
+    note: Eddie’s place.. his Nato straps are a favourite of mine
+  - name: Vintageseiko
+    url: https://vintageseiko.nl/
+    note: Great Dutch site with many vintage Seikos – and more
+  - name: Watchband24
+    url: https://www.watchband24.de/bak4el9r0qdrkgfn152q89o9r2,3,1,1,3120,0,Reptiles_Exotic.html
+    note: Watch bands
+  - name: Watch Charts
+    url: https://watchcharts.com/watch/18656/seiko-automatic-world-time-6117-6010
+    note: Watch prices on used watches
+  - name: Den Blå Avis
+    url: https://www.dba.dk/
+    note: Danish version of ebay
+  - name: ebay
+    url: https://www.ebay.com/
+    note: ebay.com – the Original
+  - name: Lauritz
+    url: https://www.lauritz.com/da/auktioner/ure/c45/?FLId=1
+    note: Danish auction site, also auctions in Sweden and Germany
+  - name: Wrist Chronology
+    url: http://www.wristchronology.com/k%C3%B8b-vintage-ur/vintage-watches/tissot/
+    note: Great site with sale of vintage watches
+- id: brands
+  title: Brands & references
+  icon: book
+  text: Brand directories and watch encyclopedias for looking up any maker.
+  links:
+  - name: Watchuseek
+    url: https://www.watchuseek.com/site/brandslist.htm
+  - name: H. Moser & Cie
+    url: https://www.h-moser.com/en/
+  - name: Schaumburg Watch
+    url: http://www.schaumburgwatch.com/
+  - name: en.wikipedia.org
+    url: https://en.wikipedia.org/wiki/List_of_watch_manufacturers
+  - name: watch-wiki.net
+    url: https://www.watch-wiki.net/index.php?title=Main_Page

@@ -39,24 +39,27 @@ links:                      # http(s), #/p/<slug>, #/library/… eller media/…
 images: [media/…]           # kun watch; galleri, første billede er hovedbillede
 source: {wordpress_id: 7125, url: …, modified: '2026-12-13'}  # sporbarhed til migreringen
 ```
-Artikler (`kind: article`) vises som Guides i Library. Brødtekst: relative links `andet-slug.md`
+Artikler (`kind: article`) vises som Guides i Library-emnerne (specs/006). Brødtekst: relative links `andet-slug.md`
 (må pege på en redirect) og `../../media/…`. Et link alene i et afsnit bliver i buildet
 til en rig blok: YouTube → klik-for-at-afspille, `.pdf` → dokumentkort med forhåndsvisning,
 `jaisper.github.io` → indlejret, øvrige → linkkort.
 
-## `content/resources.yaml`
-`groups: [{id, title, items: [{name, url, note?}]}]`
+## `content/library.yaml` (specs/006)
+`topics: [{id, title, icon, text, guides?[artikel-slug], documents?[dokument-id], videos?[YouTube-id],
+interactive?[{title, text, url}], tips?[{title, text, steps?[]}], links?[{name, url, note?}]}]`.
+`icon` er `hourglass|gear|hash|wrench|tag|book` eller op til 3 tegn. Hver PDF og hver artikel skal stå i mindst ét emne.
+Emnets videoer = `videos` + videoerne i emnets guides; øvrige videoer fra ur-sider vises på Library-forsiden.
 
 ## `content/site.yaml`
-`title, repo (ejer/repo, som Add a watch skriver til), tagline, intro, tips[{title, text, steps[]}], projects[{title, text, url}]` (`sections` udgik i specs/003)
+`title, repo (ejer/repo, som Add a watch skriver til), tagline, intro` (`sections` udgik i specs/003; `tips`/`projects` flyttede til library.yaml i specs/006)
 
 ## `content/documents.yaml` (specs/003)
 `categories: [{id, title}]`, `documents: [{id, title, file: media/….pdf, category, brand?, author?, page?, note?}]`.
-Alle PDF'er i `media/` står her og vises under Library → Documents (`#/library/documents/<id>`).
+Alle PDF'er i `media/` står her og vises i deres Library-emne (`#/library/doc/<id>` åbner emnet med dokumentet fremhævet).
 `note` er samlerens egen tekst (Markdown); `author` kun hvis den står i kilden.
 
 ## `content/redirects.yaml` (specs/003)
-`gammel-slug: '#/p/<slug>' | '#/library/<fane>' | '#/library/documents/<id>'` – holder gamle links i live.
+`gammel-slug: '#/p/<slug>' | '#/library' | '#/library/<emne>' | '#/library/doc/<id>'` – holder gamle links i live.
 En slug må ikke både være en side og en redirect. Videoer i Library udtrækkes automatisk af siderne.
 
 ## Afledte regler

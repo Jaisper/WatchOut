@@ -3,20 +3,3 @@ repo: Jaisper/WatchOut   # repoet, som 'Add a watch' (#/add) skriver til – spe
 tagline: A world of watches
 intro: This web site is dedicated to watches; displaying a private collectors “treasures” and a wealth of information on watches
   via articles, links, embedded videos, PDF’s and much more. Go explore !
-tips:
-- title: Always be cautious when setting day/date/time
-  text: 'The day/date mechanics in watches are sensitive, and you have to be cautious when setting these to avoid damage.
-    I picked up this piece of advice to ensure “safe” setting:'
-  steps:
-  - Pull the crown and advance the watch a full day, passing midnight and stopping around 06:30 – safely away from day/date
-    change (which is the trick)
-  - Adjust the day and date to “yesterday”
-  - Advance the watch through midnight, changing the day and date to “today”
-  - Set correct time by turning the hands in forward direction only
-projects:
-- title: Seiko family tree
-  text: A curated tree of Seiko mechanicals, 1956–2025.
-  url: https://jaisper.github.io/seiko-tree/
-- title: Seiko calibers
-  text: Reference of Seiko calibers and their families.
-  url: https://jaisper.github.io/seiko-calibers/

@@ -26,7 +26,7 @@ def test_build_outputs(site):
 
 def test_index_json_shape(site):
     d = json.loads((site / "data/index.json").read_text())
-    assert {"site", "watches", "pages", "resources", "ratings", "types", "rating_legend",
+    assert {"site", "watches", "pages", "library", "ratings", "types", "rating_legend",
             "documents", "doc_categories", "videos", "redirects"} <= set(d)
     assert len(d["watches"]) == len(C.load().watches)
     for w in d["watches"]:
@@ -118,6 +118,27 @@ def test_library_index(site):
     assert vids["CPS7aNCAwAA"]["pages"][0]["slug"] == "tuning-fork-watch"
     assert "6wkS4Y1n4Iw" in vids  # video fra en sides linkliste
     assert d["redirects"]["other-links"] == "#/p/how-a-mechanical-watch-works"
+
+
+def test_library_topics(site):
+    """specs/006: Library er ordnet efter emne; guides har et ærligt resumé, emner får deres guides' videoer."""
+    d = json.loads((site / "data/index.json").read_text())
+    topics = {t["id"]: t for t in d["library"]}
+    assert {"history", "how-it-works", "dating", "service", "seiko", "omega", "buying", "brands"} <= set(topics)
+    hist = topics["history"]["guides"][0]
+    assert hist["summary"] is None  # kun links og videoer – intet rod-uddrag
+    assert hist["counts"]["videos"] == 4 and "Evolution of the Watch" in hist["covers"]
+    assert topics["how-it-works"]["guides"][1]["summary"].startswith("The low frequency")
+    assert "CPS7aNCAwAA" in topics["how-it-works"]["videos"]  # fra tuning-fork-guiden
+    vids = {v["id"] for v in d["videos"]}
+    assert all(v in vids for t in d["library"] for v in t["videos"])
+    assert "#/library/seiko" in (site / "sitemap.txt").read_text()
+
+
+def test_guide_info():
+    from watchout.build import guide_info
+    g = guide_info("Hi\n\n[A](https://youtu.be/abcdefg)\n\n- [B](https://b.example)\n- [B again](https://b.example)\n\n![](x.jpg)")
+    assert g == {"summary": None, "covers": ["A", "B"], "counts": {"videos": 1, "links": 1, "images": 1}}
 
 
 def test_assets_are_versioned(site):

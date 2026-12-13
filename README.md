@@ -10,7 +10,7 @@ hurtigt statisk site på GitHub Pages og vedligeholdt med Claude Code efter spec
 - **Collection** – søg og filtrér på rating, bevægelse, årti, mærke og AI Top 75; gitter eller tabel; delbare links
 - **Watch** – galleri med lightbox, rating, specifikationer, links, hele teksten, relaterede ure, ←/→
 - **Timeline**, **Brands**, **Archive** (tidligere ejede)
-- **Library** – Guides, Documents (PDF med forhåndsvisning), Videos, Interactive og Links
+- **Library** – ordnet efter emne (historie, sådan virker et ur, datering, service, Seiko, Omega, køb, mærker) med guides, PDF'er, videoer, links og søgning på tværs
 - **Add a watch** (`#/add`) og **✎ Edit** – tilføj, ret eller flyt et ur til arkivet direkte fra mobilen; gemmes som et commit i repoet
 - **⌘K / Ctrl K** søger overalt · lys/mørk tilstand · mobil
 

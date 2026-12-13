@@ -118,6 +118,37 @@ def excerpt(md_text: str, n: int = 220) -> str:
 _MD_STANDALONE_RE = re.compile(r"^\[([^\]]+)\]\((\S+?)\)$")
 
 
+def guide_info(md_text: str) -> dict:
+    """Ærligt resumé af en guide (specs/006): første rigtige prosa-afsnit (ellers intet) + hvad den indeholder.
+
+    De importerede guides er ofte lister af links og videoer med en kort kommentar imellem – et blindt
+    excerpt giver rod. Derfor: kun afsnit med mindst 80 tegn prosa tæller som resumé; resten beskrives
+    som indhold (videoer, links, billeder) og en liste af de ting, guiden dækker."""
+    blocks = [b.strip() for b in re.split(r"\n\s*\n", md_text) if b.strip()]
+    summary = None
+    for blk in blocks:
+        if blk[0] in "#-!|[*>" or _MD_STANDALONE_RE.match(blk):
+            continue
+        t = _plain(blk)
+        if len(t) >= 80:
+            summary = t if len(t) <= 240 else t[:239].rsplit(" ", 1)[0] + "…"
+            break
+    covers, videos, links, seen = [], 0, 0, set()
+    for label, url in re.findall(r"(?<!!)\[([^\]]+)\]\((\S+?)\)", md_text):
+        if url.startswith("#") or url in seen:
+            continue
+        seen.add(url)
+        if _YT_RE.search(url):
+            videos += 1
+        else:
+            links += 1
+        label = _plain(label).split(" | ")[0].strip(" *_")
+        if label and label.lower() not in [c.lower() for c in covers]:
+            covers.append(label)
+    images = len(re.findall(r"!\[[^\]]*\]\(", md_text))
+    return {"summary": summary, "covers": covers[:8], "counts": {"videos": videos, "links": links, "images": images}}
+
+
 def _plain(md_text: str) -> str:
     t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", md_text)
     return re.sub(r"\s+", " ", re.sub(r"[*_`]+", "", t)).strip()
@@ -158,7 +189,7 @@ def build_documents(c: C.Content) -> list[dict]:
     out = []
     for d in c.documents.get("documents", []):
         f = d["file"]
-        refs = (f, f"#/library/documents/{d['id']}")
+        refs = (f, f"#/library/doc/{d['id']}")
         used = sorted({s for s, p in c.pages.items()
                        if f in p.body or any(l.get("url") in refs for l in p.meta.get("links") or [])}
                       | ({d["page"]} if d.get("page") else set()))
@@ -198,6 +229,24 @@ def shared_media(c: C.Content) -> list[str]:
     return sorted(m for m, o in owners.items() if len(o) > 1)
 
 
+def build_library(c: C.Content) -> list[dict]:
+    """Library-emner (specs/006) med guides beriget og emnets videoer = egne + dem i dets guides."""
+    vids = {v["id"]: v for v in extract_videos(c)}
+    out = []
+    for t in c.topics:
+        guides = []
+        videos = [v for v in (t.get("videos") or [])]
+        for g in t.get("guides") or []:
+            p = c.pages[g]
+            guides.append({"slug": g, "title": p.title, **guide_info(p.body)})
+            for v in vids.values():
+                if v["id"] not in videos and any(x["slug"] == g for x in v["pages"]):
+                    videos.append(v["id"])
+        out.append({**{k: v for k, v in t.items() if k not in ("guides", "videos")},
+                    "guides": guides, "videos": [v for v in videos if v in vids]})
+    return out
+
+
 def build_index(c: C.Content) -> dict:
     by_page = {w["page"]: w["id"] for w in c.watches if w.get("page")}
     pages = []
@@ -231,7 +280,7 @@ def build_index(c: C.Content) -> dict:
         "types": C.TYPES,
         "watches": watches,
         "pages": pages,
-        "resources": c.resources.get("groups", []),
+        "library": build_library(c),
         "documents": build_documents(c),
         "doc_categories": c.documents.get("categories", []),
         "videos": extract_videos(c),
@@ -288,7 +337,7 @@ def build(out: Path, root: Path = C.ROOT) -> dict:
     (out / "404.html").write_text(page, encoding="utf-8")
 
     urls = [SITE_URL] + [f"{SITE_URL}#/w/{w['id']}" for w in c.watches] + [f"{SITE_URL}#/p/{s}" for s in c.pages] \
-        + [f"{SITE_URL}#/library/{t}" for t in C.LIBRARY_TABS]
+        + [f"{SITE_URL}#/library"] + [f"{SITE_URL}#/library/{t}" for t in sorted(c.topic_ids)]
     (out / "sitemap.txt").write_text("\n".join(urls) + "\n")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.txt\n")
     return {"watches": len(c.watches), "pages": len(c.pages), "thumbs": len(needed)}

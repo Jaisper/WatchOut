@@ -1,8 +1,8 @@
 """Indlæsning og validering af indhold (content/ + media/).
 
 Indholdet er sandheden: collection.yaml (samlingen), pages/*.md (ure og artikler),
-resources.yaml (links), documents.yaml (PDF'er i Library), redirects.yaml (gamle slugs) og
-site.yaml (forside, tips, projekter). Skemaet er beskrevet i
+library.yaml (Library: emner med guides, dokumenter, videoer, links, tips og projekter),
+documents.yaml (PDF'er), redirects.yaml (gamle slugs) og site.yaml (forside). Skemaet er beskrevet i
 specs/001-wordpress-migration/data-model.md. `validate()` returnerer en liste af fejl;
 tom liste = gyldigt indhold. Bruges af både build og tests.
 """
@@ -46,7 +46,7 @@ class Content:
     site: dict
     collection: dict
     pages: dict[str, Page]
-    resources: dict
+    library: dict = field(default_factory=dict)
     documents: dict = field(default_factory=dict)
     redirects: dict = field(default_factory=dict)
     errors: list[str] = field(default_factory=list)
@@ -54,6 +54,14 @@ class Content:
     @property
     def watches(self) -> list[dict]:
         return self.collection.get("watches", [])
+
+    @property
+    def topics(self) -> list[dict]:
+        return self.library.get("topics", [])
+
+    @property
+    def topic_ids(self) -> set[str]:
+        return {t.get("id") for t in self.topics}
 
     @property
     def document_ids(self) -> set[str]:
@@ -85,13 +93,13 @@ def load(root: Path = ROOT) -> Content:
         site=_yaml(c / "site.yaml"),
         collection=_yaml(c / "collection.yaml"),
         pages=pages,
-        resources=_yaml(c / "resources.yaml"),
+        library=_yaml(c / "library.yaml"),
         documents=_yaml(c / "documents.yaml"),
         redirects=_yaml(c / "redirects.yaml"),
     )
 
 
-LIBRARY_TABS = ["guides", "documents", "videos", "interactive", "links"]
+LIBRARY_ICONS = {"hourglass", "gear", "hash", "wrench", "tag", "book"}
 
 
 def resolve_target(content: Content, target: str) -> str | None:
@@ -103,13 +111,15 @@ def resolve_target(content: Content, target: str) -> str | None:
         if slug in content.redirects:
             return resolve_target(content, content.redirects[slug]) if content.redirects[slug] != target else "løkke"
         return f"manglende side {target}"
+    if target == "#/library":
+        return None
     if target.startswith("#/library/"):
         parts = target[len("#/library/"):].split("/")
-        if parts[0] not in LIBRARY_TABS:
-            return f"ukendt Library-fane {target}"
-        if len(parts) > 1 and (parts[0] != "documents" or parts[1] not in content.document_ids):
-            return f"manglende dokument {target}"
-        return None
+        if parts[0] == "doc" and len(parts) == 2:
+            return None if parts[1] in content.document_ids else f"manglende dokument {target}"
+        if len(parts) == 1 and parts[0] in content.topic_ids:
+            return None
+        return f"ukendt Library-emne {target}"
     return f"ukendt internt mål {target}"
 
 
@@ -221,10 +231,45 @@ def validate(content: Content) -> list[str]:
         elif (e := resolve_target(content, str(target))):
             errs.append(f"redirects.yaml {old}: peger på {e}")
 
-    # --- ressourcer
-    for g in content.resources.get("groups", []):
-        _req(errs, f"resources.yaml {g.get('id')}", g, "id", "title")
-        for it in g.get("items", []):
-            if not str(it.get("url", "")).startswith(("http://", "https://")):
-                errs.append(f"resources.yaml {g.get('id')}: ugyldig url {it}")
+    # --- library (specs/006)
+    seen_topics: set[str] = set()
+    in_topic_docs: set[str] = set()
+    in_topic_guides: set[str] = set()
+    for i, t in enumerate(content.topics):
+        where = f"library.yaml[{i}] {t.get('id', '?')}"
+        _req(errs, where, t, "id", "title", "text")
+        if not SLUG_RE.match(t.get("id") or "") or t.get("id") in ("doc",):
+            errs.append(f"{where}: id skal være et slug (og ikke 'doc')")
+        if t.get("id") in seen_topics:
+            errs.append(f"{where}: dublet-id")
+        seen_topics.add(t.get("id"))
+        icon = str(t.get("icon", ""))
+        if icon and icon not in LIBRARY_ICONS and len(icon) > 3:
+            errs.append(f"{where}: icon skal være {sorted(LIBRARY_ICONS)} eller højst 3 tegn")
+        for g in t.get("guides") or []:
+            p = content.pages.get(g)
+            if not p or p.kind != "article":
+                errs.append(f"{where}: guide findes ikke eller er ikke en artikel: {g}")
+            in_topic_guides.add(g)
+        for d in t.get("documents") or []:
+            if d not in content.document_ids:
+                errs.append(f"{where}: ukendt dokument {d}")
+            in_topic_docs.add(d)
+        for v in t.get("videos") or []:
+            if not re.match(r"^[\w-]{6,}$", str(v)):
+                errs.append(f"{where}: ugyldigt YouTube-id {v!r}")
+        for key in ("links", "interactive"):
+            for it in t.get(key) or []:
+                _req(errs, f"{where} {key}", it, "url")
+                if not str(it.get("url", "")).startswith(("http://", "https://")):
+                    errs.append(f"{where}: ugyldig url {it}")
+                if not (it.get("name") or it.get("title")):
+                    errs.append(f"{where} {key}: mangler navn: {it}")
+        for tip in t.get("tips") or []:
+            _req(errs, f"{where} tips", tip, "title", "text")
+    for d in sorted(content.document_ids - in_topic_docs):
+        errs.append(f"documents.yaml {d}: står ikke i noget Library-emne")
+    for slug, p in content.pages.items():
+        if p.kind == "article" and slug not in in_topic_guides:
+            errs.append(f"pages/{slug}.md: artiklen står ikke i noget Library-emne")
     return errs
