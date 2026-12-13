@@ -1,0 +1,2390 @@
+# Samlingen – én post pr. ur. Skema og regler: specs/001-wordpress-migration/data-model.md
+rating_legend:
+  +A: Masterpieces – true treasures
+  A: Definitely A great watch
+  B: Better keep it…
+  C: Could be Considered for sale
+watches:
+- id: aerotech-ace-x-gmt-2023
+  brand: Aerotech
+  model: Ace X GMT
+  notes:
+  - Rotating inside bezel
+  year: '2023'
+  year_sort: 2023
+  year_approx: false
+  caliber: NH34
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2025/04/Screenshot_20250421_094901_Photos_Original.jpeg
+  page: null
+- id: angelus-electric
+  brand: Angelus
+  model: Electric
+  notes:
+  - First electrical Swiss wrist-watch movement
+  - Produced 1960-61
+  - Very rare and in excellent condition
+  year: 1960's
+  year_sort: 1960
+  year_approx: true
+  caliber: Landeron 4750
+  type: Electric
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2021/02/20210206_134920.jpg
+  page: angelus-electric
+- id: archimede-pilot
+  brand: Archimede
+  model: Pilot LIMITED (87/90)
+  notes:
+  - New watch – old NOS movement
+  - Model was sold out in 3 days
+  - ALL German
+  year: '2007'
+  year_sort: 2007
+  year_approx: false
+  caliber: Junghans 687
+  type: Manual
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2022/01/9F1DC699-4C30-4D76-B2F2-F7CCC482FABD.jpeg
+  page: archimede-pilot
+- id: bulova-accutron-spaceview-conversion
+  brand: Bulova
+  model: Accutron Spaceview
+  notes:
+  - Steel, conversion model
+  year: '1963'
+  year_sort: 1963
+  year_approx: false
+  caliber: Cal 214
+  type: Tuning Fork
+  rating: B
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/06/20190625_1306252.jpg
+  page: bulova-accutron-spaceview-conversion
+- id: bulova-accutron-2
+  brand: Bulova
+  model: Accutron
+  year: '1971'
+  year_sort: 1971
+  year_approx: false
+  caliber: Cal 2181F
+  type: Tuning Fork
+  rating: C
+  top75: []
+  image: media/2020/03/20200321_074954.jpg
+  page: bulova-accutron-2
+- id: cwc-w10-navigator
+  brand: CWC
+  model: W10 Navigator
+  notes:
+  - Reissue
+  year: '2017'
+  year_sort: 2017
+  year_approx: false
+  caliber: Cal 2824
+  type: Automatic
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2023/06/20230611_211046.jpg
+  page: cwc-w10-navigator
+- id: casio-ga-2100-2020
+  brand: Casio
+  model: GA 2100
+  notes:
+  - CasiOak
+  year: '2020'
+  year_sort: 2020
+  year_approx: false
+  caliber: –
+  type: Digital
+  rating: C
+  top75: []
+  image: media/2022/09/20220917_110857.jpg
+  page: null
+- id: certina-2
+  brand: Certina
+  model: Amazing dial and size 38 mm
+  notes:
+  - A BIG boy in 52’…
+  year: '1952'
+  year_sort: 1952
+  year_approx: false
+  caliber: Cal 330
+  type: Manual
+  rating: A
+  top75:
+  - Gemini
+  image: media/2020/07/60166C8B-3EC4-4137-8A16-95392779D500.jpeg
+  page: certina-2
+- id: certina-ds-5
+  brand: Certina
+  model: DS Automatic
+  notes:
+  - Rare Pat. pending version
+  - — so no turtle on the back 😉
+  year: '1959'
+  year_sort: 1959
+  year_approx: false
+  caliber: Cal 25-45
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2020/08/20200829_142130.jpg
+  page: certina-ds-5
+- id: certina-ds-6
+  brand: Certina
+  model: DS Automatic date
+  notes:
+  - Rare model with 14ct gold cap
+  - In amazing condition
+  year: '1960'
+  year_sort: 1960
+  year_approx: false
+  caliber: Cal 25-451
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2021/02/20210215_135228.jpg
+  page: certina-ds-6
+- id: certina-ds-2-automatic-date-5
+  brand: Certina
+  model: DS Automatic date
+  notes:
+  - Gold cap
+  year: '1963'
+  year_sort: 1963
+  year_approx: false
+  caliber: Cal 25-651?
+  type: Automatic
+  rating: C
+  top75: []
+  image: media/2025/09/IMG_0054.jpeg
+  page: certina-ds-2-automatic-date-5
+- id: certina-ds
+  brand: Certina
+  model: DS
+  notes:
+  - My first DS, so cool..
+  year: '1964'
+  year_sort: 1964
+  year_approx: false
+  caliber: Cal 25-66
+  type: Manual
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2018/12/20181225_130719.jpg
+  page: certina-ds
+- id: certina-ds-7
+  brand: Certina
+  model: DS
+  notes:
+  - In amazing condition
+  year: '1966'
+  year_sort: 1966
+  year_approx: false
+  caliber: Cal 25-66
+  type: Manual
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2024/03/IMG_1147.jpeg
+  page: certina-ds-7
+- id: certina-ds-date
+  brand: Certina
+  model: DS Automatic date
+  year: '1967'
+  year_sort: 1967
+  year_approx: false
+  caliber: Cal 25-651
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2019/03/20190301_122309.jpg
+  page: certina-ds-date
+- id: certina-ds-2-date
+  brand: Certina
+  model: DS-2 Date
+  year: '1968'
+  year_sort: 1968
+  year_approx: false
+  caliber: Cal 25-661
+  type: Manual
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/02/20190216_124622.jpg
+  page: certina-ds-2-date
+- id: certina-ds-2-automatic-day-date
+  brand: Certina
+  model: DS-2 Automatic day/date
+  year: '1968'
+  year_sort: 1968
+  year_approx: false
+  caliber: Cal 25-652
+  type: Automatic
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/02/20190216_144734.jpg
+  page: certina-ds-2-automatic-day-date
+- id: certina-ds-2-automatic-date
+  brand: Certina
+  model: DS-2 Automatic date
+  notes:
+  - Love the black dial and red second hand
+  year: '1969'
+  year_sort: 1969
+  year_approx: false
+  caliber: Cal 25-651
+  type: Automatic
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/01/20190112_101207-1-e1547291589576.jpg
+  page: certina-ds-2-automatic-date
+- id: certina-president
+  brand: Certina
+  model: President
+  notes:
+  - Rare model with special linen dial
+  year: '1970'
+  year_sort: 1970
+  year_approx: false
+  caliber: Cal 25-651
+  type: Automatic
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2025/09/IMG_0055.jpeg
+  page: certina-president
+- id: certina-ds-2
+  brand: Certina
+  model: 18ct Solid Gold
+  notes:
+  - As new… dress watch +
+  year: '1970'
+  year_sort: 1970
+  year_approx: false
+  caliber: Cal 25-66
+  type: Manual
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2018/12/03675217-4F14-4392-821E-BE422492821C.jpeg
+  page: certina-ds-2
+- id: certina-new-art
+  brand: Certina
+  model: New Art
+  year: '1971'
+  year_sort: 1971
+  year_approx: false
+  caliber: Cal 25-651
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2020/09/20200915_122940.jpg
+  page: certina-new-art
+- id: certina-ds-2-automatic-date-4
+  brand: Certina
+  model: DS-2 Automatic date
+  notes:
+  - Mint condition
+  - Org. steel bracelet
+  year: '1972'
+  year_sort: 1972
+  year_approx: false
+  caliber: Cal 25-651
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2021/03/CD7FC1CE-36F3-4FC3-B727-0960AEB006FD.jpeg
+  page: certina-ds-2-automatic-date-4
+- id: certina-argonaut-280
+  brand: Certina
+  model: Argonaut 280
+  notes:
+  - Org. steel bracelet
+  year: '1972'
+  year_sort: 1972
+  year_approx: false
+  caliber: Cal 25-66
+  type: Manual
+  rating: A
+  top75:
+  - Gemini
+  image: media/2025/01/IMG_0046_Original.jpeg
+  page: certina-argonaut-280
+- id: certina-alarm
+  brand: Certina
+  model: Alarm
+  notes:
+  - In amazing condition
+  year: '1973'
+  year_sort: 1973
+  year_approx: false
+  caliber: Cal 681
+  type: Automatic
+  rating: +A
+  top75: []
+  image: media/2026/12/20261212_1523512.jpg
+  page: certina-alarm
+- id: certina-ds-3
+  brand: Certina
+  model: DS-3 Automatic date
+  year: 1976+
+  year_sort: 1976
+  year_approx: false
+  caliber: Cal 919-1
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2024/01/20240107_111644.jpg
+  page: certina-ds-3
+- id: certina-ds-4
+  brand: Certina
+  model: DS-4
+  notes:
+  - Last “real” DS model…
+  - With last in-house movement series (853/919)
+  year: 1976+
+  year_sort: 1976
+  year_approx: false
+  caliber: Cal 853-1
+  type: Manual
+  rating: A
+  top75:
+  - Gemini
+  image: media/2019/08/20190807_201101.jpg
+  page: certina-ds-4
+- id: certina-argonaut-285
+  brand: Certina
+  model: Argonaut 285
+  year: 1976+
+  year_sort: 1976
+  year_approx: false
+  caliber: Cal 919-1
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2019/08/20190827_184017.jpg
+  page: certina-argonaut-285
+- id: certina-ds-8
+  brand: Certina
+  model: DS
+  notes:
+  - Tonneau Case.
+  - Rare model
+  year: 1976+
+  year_sort: 1976
+  year_approx: false
+  caliber: Cal 919-1
+  type: Automatic
+  rating: A
+  top75: []
+  image: media/2026/05/20260531_111754.jpg
+  page: certina-ds-8
+- id: certina-blue-ribbon-volvo
+  brand: Certina
+  model: Blue ribbon Volvo edition
+  notes:
+  - Special model in great condition
+  year: '1977'
+  year_sort: 1977
+  year_approx: false
+  caliber: Cal 25-011
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2020/09/20200929_125829.jpg
+  page: certina-blue-ribbon-volvo
+- id: christian-lass-special
+  brand: Christian Lass
+  model: Pilot No-name
+  notes:
+  - Build at watch-maker course
+  year: '2020'
+  year_sort: 2020
+  year_approx: false
+  caliber: Cal 6497
+  type: Manual
+  rating: A
+  top75:
+  - Gemini
+  image: media/2020/02/20200202_143356.jpg
+  page: christian-lass-special
+- id: citizen-homer-parawater
+  brand: Citizen
+  model: Homer Parawater
+  notes:
+  - Super cool, clean lines, discrete
+  year: '1967'
+  year_sort: 1967
+  year_approx: false
+  caliber: Cal 0201
+  type: Manual
+  rating: B
+  top75:
+  - OpenAI
+  image: media/2020/02/20200209_152606-scaled.jpg
+  page: citizen-homer-parawater
+- id: citizen-alarm-date
+  brand: Citizen
+  model: Alarm Date
+  notes:
+  - Amazing beast – it’s huge !
+  year: '1970'
+  year_sort: 1970
+  year_approx: false
+  caliber: Cal 3102
+  type: Manual
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2020/05/20200512_065516.jpg
+  page: citizen-alarm-date
+- id: citizen-7-star
+  brand: Citizen
+  model: 7 Star
+  notes:
+  - Asymmetric dial
+  - Blast from the 70’ies
+  year: 1970's
+  year_sort: 1970
+  year_approx: true
+  caliber: Cal 8200A
+  type: Automatic
+  rating: B
+  top75:
+  - OpenAI
+  image: media/2025/10/IMG_0058.jpeg
+  page: citizen-7-star
+- id: citizen-at8234
+  brand: Citizen
+  model: Eco-drive
+  notes:
+  - Super Titanium
+  - Radio controlled
+  year: '2020'
+  year_sort: 2020
+  year_approx: false
+  caliber: Cal H800
+  type: Eco-Drive
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2022/11/A4AE020E-7769-4F16-A6F5-E0DCE7FBC4AB.jpeg
+  page: citizen-at8234
+- id: citizen-promaster-fugu-limited-2020
+  brand: Citizen
+  model: Promaster Fugu LIMITED
+  year: '2020'
+  year_sort: 2020
+  year_approx: false
+  caliber: Cal 8203
+  type: Automatic
+  rating: A
+  top75: []
+  image: media/2026/03/20260309_124412.jpg
+  page: null
+- id: cortebert-sport-grand-prix-2
+  brand: Cortébert
+  model: Sport Grand Prix
+  notes:
+  - Masterpiece from a forgotten, high-end brand
+  - In excellent condition
+  year: 1950's
+  year_sort: 1950
+  year_approx: true
+  caliber: Cal 678
+  type: Manual
+  rating: A
+  top75:
+  - OpenAI
+  image: media/2019/06/20190604_180541.jpg
+  page: cortebert-sport-grand-prix-2
+- id: cortebert-subaqua
+  brand: Cortébert
+  model: Subaqua
+  notes:
+  - Amazing diver
+  - Excellent condition
+  year: 1970's
+  year_sort: 1970
+  year_approx: true
+  caliber: Cal 286
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2022/07/20220703_152002.jpg
+  page: cortebert-subaqua
+- id: enicar-sherpa
+  brand: Enicar
+  model: Sherpa
+  year: 1960's
+  year_sort: 1960
+  year_approx: true
+  caliber: Cal 1034
+  type: Automatic
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/06/20190609_143309.jpg
+  page: enicar-sherpa
+- id: enicar-ultrasonic-supertest
+  brand: Enicar
+  model: Ultrasonic Supertest
+  notes:
+  - Automatic removed – so manual..
+  year: 1960's
+  year_sort: 1960
+  year_approx: true
+  caliber: Cal 1125
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2019/05/20190526_151958.jpg
+  page: enicar-ultrasonic-supertest
+- id: eterna-matic
+  brand: Eterna
+  model: Eterna-Matic
+  notes:
+  - Excellent condition
+  - Note the hidden crown
+  year: 1960's
+  year_sort: 1960
+  year_approx: true
+  caliber: Cal 1412
+  type: Automatic
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2021/01/20210114_092607.jpg
+  page: eterna-matic
+- id: favre-leuba-harpoon-77
+  brand: Favre-Leuba
+  model: Harpoon 77
+  year: 1970's
+  year_sort: 1970
+  year_approx: true
+  caliber: Cal 1134
+  type: Automatic
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2018/10/20181020_154244-2.jpg
+  page: favre-leuba-harpoon-77
+- id: fortis-flieger-2
+  brand: Fortis
+  model: Flieger
+  year: 2000's
+  year_sort: 2000
+  year_approx: true
+  caliber: Cal 2824
+  type: Automatic
+  rating: A
+  top75:
+  - OpenAI
+  image: media/2024/03/IMG_1150.jpeg
+  page: fortis-flieger-2
+- id: fortis-marinemaster-vintage-limited
+  brand: Fortis
+  model: Marinemaster Vintage LIMITED (78/500)
+  notes:
+  - Chronograph
+  - Cool colors
+  year: '2012'
+  year_sort: 2012
+  year_approx: false
+  caliber: ETA 2892-2
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/10/20191002_081427.jpg
+  page: fortis-marinemaster-vintage-limited
+- id: geckota-g-02-sea-hunter
+  brand: Geckota
+  model: G-02 Sea Hunter
+  year: '2019'
+  year_sort: 2019
+  year_approx: false
+  caliber: ETA 2824-2
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2022/08/20220828_175207.jpg
+  page: geckota-g-02-sea-hunter
+- id: genfa
+  brand: Genfa
+  model: Wehrmachtswerk
+  notes:
+  - Two-tone
+  year: 1940's
+  year_sort: 1940
+  year_approx: true
+  caliber: AS 1130
+  type: Manual
+  rating: B
+  top75:
+  - OpenAI
+  image: media/2019/11/20191123_103228.jpg
+  page: genfa
+- id: h-g-p-diver-gmt
+  brand: H.G.P
+  model: Diver GMT
+  notes:
+  - Made in France
+  - Monnin case
+  year: '2023'
+  year_sort: 2023
+  year_approx: false
+  caliber: NH34
+  type: Automatic
+  rating: A
+  top75: []
+  image: media/2024/09/IMG_1265.jpeg
+  page: h-g-p-diver-gmt
+- id: helson-sharkdiver-300
+  brand: Helson
+  model: Sharkmaster 300
+  notes:
+  - Seamaster 300 homage
+  year: '2022'
+  year_sort: 2022
+  year_approx: false
+  caliber: ETA 2824
+  type: Automatic
+  rating: A
+  top75: []
+  image: media/2024/01/IMG_1124.jpeg
+  page: helson-sharkdiver-300
+- id: hugex-chronograph
+  brand: Hugex
+  model: Chronograph
+  year: 1950's
+  year_sort: 1950
+  year_approx: true
+  caliber: Valjoux 92
+  type: Manual
+  rating: B
+  top75: []
+  image: media/2019/05/20190507_191453.jpg
+  page: hugex-chronograph
+- id: jeanrichard
+  brand: Jean Richard
+  model: Aquastar 60
+  notes:
+  - Rare iconic Diver
+  year: '1958'
+  year_sort: 1958
+  year_approx: false
+  caliber: AS 1581
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2021/01/20210130_093410.jpg
+  page: jeanrichard
+- id: longines
+  brand: Longines
+  model: 30L movement
+  year: 1960's
+  year_sort: 1960
+  year_approx: true
+  caliber: Cal 30L
+  type: Manual
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/02/20190225_093926.jpg
+  page: longines
+- id: longines-flagship
+  brand: Longines
+  model: Flagship
+  notes:
+  - Legendary movement 30L
+  year: '1962'
+  year_sort: 1962
+  year_approx: false
+  caliber: Cal 30L
+  type: Manual
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/02/20190201_090345.jpg
+  page: longines-flagship
+- id: longines-hydroconquest
+  brand: Longines
+  model: Hydro Conquest
+  year: '2015'
+  year_sort: 2015
+  year_approx: false
+  caliber: ETA 2824
+  type: Automatic
+  rating: A
+  top75: []
+  image: media/2024/08/20240803_142250-1.jpg
+  page: longines-hydroconquest
+- id: lucius-atelier-seiko-mod
+  brand: Lucius Atelier
+  model: Custom build
+  year: '2021'
+  year_sort: 2021
+  year_approx: false
+  caliber: NH35
+  type: Automatic
+  rating: C
+  top75: []
+  image: media/2021/05/20210517_070919.jpg
+  page: lucius-atelier-seiko-mod
+- id: montblanc-meisterstuck
+  brand: Montblanc
+  model: Meisterstück Chronograph
+  notes:
+  - '4810'
+  year: '2011'
+  year_sort: 2011
+  year_approx: false
+  caliber: Valjoux 7750
+  type: Automatic
+  rating: A
+  top75:
+  - OpenAI
+  image: media/2019/01/20190112_124246.jpg
+  page: montblanc-meisterstuck
+- id: mora-atlet
+  brand: Mora
+  model: Atlet
+  notes:
+  - Swiss AS movement,
+  - Swedish brand,
+  - Danish reseller
+  year: 1950's
+  year_sort: 1950
+  year_approx: true
+  caliber: AS 1130
+  type: Manual
+  rating: C
+  top75: []
+  image: media/2019/05/E4FD59C9-31DB-4663-8793-5C1420E499A8.jpeg
+  page: mora-atlet
+- id: zenith-movado-museum
+  brand: Movado
+  model: Zenith Museum
+  year: 1970's
+  year_sort: 1970
+  year_approx: true
+  caliber: Cal 2572 C
+  type: Manual
+  rating: B
+  top75: []
+  image: media/2023/01/20230115_122753.jpg
+  page: zenith-movado-museum
+- id: nethuns-scuba-500
+  brand: Nethuns
+  model: Scuba 500 / SS514B
+  year: 2020's
+  year_sort: 2020
+  year_approx: true
+  caliber: NH35
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2022/08/F6B9D756-13FE-4E11-8B93-960523EB26D6.jpeg
+  page: nethuns-scuba-500
+- id: nomos-metro-38-date
+  brand: Nomos
+  model: Metro 38 Datum
+  notes:
+  - Inhouse movement
+  year: '2014'
+  year_sort: 2014
+  year_approx: false
+  caliber: DUW 4101
+  type: Manual
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2025/01/IMG_0040_Original.jpeg
+  page: nomos-metro-38-date
+- id: norst-monster-homage
+  brand: Nørsk
+  model: Monster homage
+  notes:
+  - .. with a funny story
+  year: '2012'
+  year_sort: 2012
+  year_approx: false
+  caliber: NH36
+  type: Automatic
+  rating: C
+  top75: []
+  image: media/2022/08/20220809_193821.jpg
+  page: norst-monster-homage
+- id: omega
+  brand: Omega
+  model: 2497-3
+  year: '1951'
+  year_sort: 1951
+  year_approx: false
+  caliber: Cal 265
+  type: Manual
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/05/20190505_110154.jpg
+  page: omega
+- id: omega-cal-266
+  brand: Omega
+  model: ''
+  year: '1952'
+  year_sort: 1952
+  year_approx: false
+  caliber: Cal 266
+  type: Manual
+  rating: A
+  top75:
+  - OpenAI
+  image: media/2019/05/20190504_123449.jpg
+  page: omega-cal-266
+- id: omega-constellation-2
+  brand: Omega
+  model: Constellation
+  notes:
+  - '168.017'
+  year: '1968'
+  year_sort: 1968
+  year_approx: false
+  caliber: Cal 564
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2021/02/20210206_140230.jpg
+  page: omega-constellation-2
+- id: omega-constellation-pie-pan
+  brand: Omega
+  model: Constellation Pie-pan
+  notes:
+  - '168.025'
+  year: '1968'
+  year_sort: 1968
+  year_approx: false
+  caliber: Cal 564
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2024/03/IMG_1143.jpeg
+  page: omega-constellation-pie-pan
+- id: omega-seamaster-cosmic
+  brand: Omega
+  model: Seamaster Cosmic
+  year: 1970's
+  year_sort: 1970
+  year_approx: true
+  caliber: Cal 613
+  type: Manual
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/04/20190411_170656.jpg
+  page: omega-seamaster-cosmic
+- id: omega-constellation-3
+  brand: Omega
+  model: Constellation
+  notes:
+  - '168.0056'
+  year: 1970's
+  year_sort: 1970
+  year_approx: true
+  caliber: Cal 1011
+  type: Automatic
+  rating: A
+  top75:
+  - OpenAI
+  image: media/2019/01/20190112_124127.jpg
+  page: omega-constellation-3
+- id: omega-geneve-f300hz
+  brand: Omega
+  model: Geneve f300Hz Chronometer
+  year: 1970's
+  year_sort: 1970
+  year_approx: true
+  caliber: Cal 1260 / ESA 9164
+  type: Tuning Fork
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/04/20190411_172204.jpg
+  page: omega-geneve-f300hz
+- id: omega-speedmaster-moonwatch
+  brand: Omega
+  model: Speedmaster Professional
+  notes:
+  - Chronograph
+  year: '2015'
+  year_sort: 2015
+  year_approx: false
+  caliber: Cal 1861
+  type: Manual
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/01/20190112_124700.jpg
+  page: omega-speedmaster-moonwatch
+- id: orator
+  brand: Orator
+  model: AS brand
+  year: 1940's
+  year_sort: 1940
+  year_approx: true
+  caliber: Cal AS 1201
+  type: Manual
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2020/03/EE0F15BA-0B36-4831-A11D-382E609D7471.jpeg
+  page: orator
+- id: phylida-chronograph-st19
+  brand: Phylida
+  model: Speedmaster homage
+  notes:
+  - Seagull chronograph movement, based on Venus 175
+  year: 202x
+  year_sort: 2020
+  year_approx: true
+  caliber: ST1902
+  type: Manual
+  rating: B
+  top75: []
+  image: media/2025/01/20250127_141601.jpg
+  page: phylida-chronograph-st19
+- id: phylida-no-time-to-die
+  brand: Phylida
+  model: Omega “No time to Die” homage
+  year: '2024'
+  year_sort: 2024
+  year_approx: false
+  caliber: PT5000
+  type: Automatic
+  rating: A
+  top75: []
+  image: media/2025/06/IMG_0053_Original.jpeg
+  page: phylida-no-time-to-die
+- id: precista-prs-20c
+  brand: Precista
+  model: PRS-20C
+  notes:
+  - Panerai homage
+  year: 2010's
+  year_sort: 2010
+  year_approx: true
+  caliber: ETA 6497
+  type: Manual
+  rating: A
+  top75: []
+  image: media/2025/05/IMG_0050_Original.jpeg
+  page: precista-prs-20c
+- id: precista-prs-10
+  brand: Precista
+  model: PRS-10 (G10)
+  notes:
+  - From Timefactors
+  year: 2020's
+  year_sort: 2020
+  year_approx: true
+  caliber: Ronda 715Li
+  type: Quartz
+  rating: A
+  top75: []
+  image: media/2023/06/20230611_211206.jpg
+  page: precista-prs-10
+- id: proxima-mm300-homage
+  brand: Proxima
+  model: MM300 homage
+  notes:
+  - Black PVD
+  year: 2020's
+  year_sort: 2020
+  year_approx: true
+  caliber: NH38
+  type: Automatic
+  rating: C
+  top75: []
+  image: media/2022/08/ADA37BD4-5CEB-4C42-A4AC-DF389A0DD1D1.jpeg
+  page: proxima-mm300-homage
+- id: rolex-sea-dweller
+  brand: Rolex
+  model: Sea-Dweller
+  year: '2003'
+  year_sort: 2003
+  year_approx: false
+  caliber: Cal 3135
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2020/06/20200609_184021-scaled.jpg
+  page: rolex-sea-dweller
+- id: ruhla-digital-digi-73
+  brand: Ruhla
+  model: Digital “Digi 73”
+  notes:
+  - DDR watch
+  year: 1973+
+  year_sort: 1973
+  year_approx: false
+  caliber: Cal 24-34
+  type: Manual
+  rating: B
+  top75:
+  - OpenAI
+  image: media/2018/12/233D0DF1-BB8B-40B6-8ACE-8FC63A67C009.jpeg
+  page: ruhla-digital-digi-73
+- id: seals-model-a
+  brand: Seals
+  model: Model A
+  notes:
+  - LIMITED (35/100)
+  year: '2015'
+  year_sort: 2015
+  year_approx: false
+  caliber: Miyota 9015
+  type: Automatic
+  rating: C
+  top75: []
+  image: media/2023/11/20231119_111443.jpg
+  page: seals-model-a
+- id: tactical-frog-doxa-sub-homage
+  brand: Seestern
+  model: Sub 300 V2
+  notes:
+  - Doxa homage
+  year: 2020's
+  year_sort: 2020
+  year_approx: true
+  caliber: NH35
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2023/01/20230115_121144.jpg
+  page: tactical-frog-doxa-sub-homage
+- id: seestern-gmt-2025
+  brand: Seestern
+  model: GMT
+  notes:
+  - GS homage
+  year: '2025'
+  year_sort: 2025
+  year_approx: false
+  caliber: NH34
+  type: Automatic
+  rating: A
+  top75: []
+  image: media/2026/09/20260911_152339.jpg
+  page: null
+- id: seiko-seikomatic-silverwave
+  brand: Seiko
+  model: Seikomatic Silverwave
+  notes:
+  - J12082 SD
+  - Seikos first diver
+  year: 1960's
+  year_sort: 1960
+  year_approx: true
+  caliber: Cal 603
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2024/08/20240826_072135.jpg
+  page: seiko-seikomatic-silverwave
+- id: seiko-seikomatic-selfdater
+  brand: Seiko
+  model: Seikomatic Selfdater
+  notes:
+  - J13059 SD
+  year: '1963'
+  year_sort: 1963
+  year_approx: false
+  caliber: Cal 394
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2025/03/20250328_150341-1.jpg
+  page: seiko-seikomatic-selfdater
+- id: seiko-cronos-special
+  brand: Seiko
+  model: Cronos Special
+  notes:
+  - 15039 SD
+  - 80 micron guld
+  year: '1963'
+  year_sort: 1963
+  year_approx: false
+  caliber: Cal 810
+  type: Manual
+  rating: +A
+  top75: []
+  image: media/2026/06/20260605_131230.jpg
+  page: seiko-cronos-special
+- id: seiko-champion-calendar-860
+  brand: Seiko
+  model: Champion Calendar 860
+  notes:
+  - '86898'
+  year: '1964'
+  year_sort: 1964
+  year_approx: false
+  caliber: Cal 860
+  type: Manual
+  rating: A
+  top75: []
+  image: media/2022/12/20221211_105751.jpg
+  page: seiko-champion-calendar-860
+- id: seiko-seikomatic
+  brand: Seiko
+  model: Seikomatic
+  notes:
+  - 15007d SD
+  year: '1966'
+  year_sort: 1966
+  year_approx: false
+  caliber: Cal 603
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2024/10/20241019_125055.jpg
+  page: seiko-seikomatic
+- id: seiko-seikomatic-2
+  brand: Seiko
+  model: Seikomatic
+  notes:
+  - 6218-8010
+  year: '1967'
+  year_sort: 1967
+  year_approx: false
+  caliber: Cal 6218
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2025/06/IMG_0052_Original.jpeg
+  page: seiko-seikomatic-2
+- id: seiko-business-a
+  brand: Seiko
+  model: Business-A
+  notes:
+  - 8346-8030
+  year: '1967'
+  year_sort: 1967
+  year_approx: false
+  caliber: Cal 8346
+  type: Automatic
+  rating: A
+  top75: []
+  image: media/2021/05/20210520_184500.jpg
+  page: seiko-business-a
+- id: seiko-r-100
+  brand: Seiko
+  model: R-100 lady
+  notes:
+  - 1944-0010
+  - Org. steel mesh bracelet
+  - Hi-beat 36.000 (!)
+  year: '1967'
+  year_sort: 1967
+  year_approx: false
+  caliber: Cal 1944
+  type: Automatic
+  rating: A
+  top75: []
+  image: media/2022/11/20221119_112335.jpg
+  page: seiko-r-100
+- id: seiko-44ks
+  brand: Seiko
+  model: King Seiko (44KS)
+  notes:
+  - 44-9990
+  - 2nd. Gen
+  year: '1967'
+  year_sort: 1967
+  year_approx: false
+  caliber: Cal 44A
+  type: Manual
+  rating: +A
+  top75: []
+  image: media/2026/09/IMG_2155_Original.jpeg
+  page: seiko-44ks
+- id: seiko-seikomatic-p
+  brand: Seiko
+  model: Seikomatic-P
+  notes:
+  - 5106-7030
+  year: '1968'
+  year_sort: 1968
+  year_approx: false
+  caliber: Cal 5106
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2020/08/20200805_192100.jpg
+  page: seiko-seikomatic-p
+- id: seiko-ks-4502
+  brand: Seiko
+  model: King Seiko
+  notes:
+  - 45-7000
+  - Hi-beat 36.000
+  year: '1968'
+  year_sort: 1968
+  year_approx: false
+  caliber: Cal 45
+  type: Manual
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2025/06/IMG_0051_Original.jpeg
+  page: seiko-ks-4502
+- id: seiko-ks-45
+  brand: Seiko
+  model: King Seiko
+  notes:
+  - 45-8000
+  - Hi-beat 36.000
+  year: '1969'
+  year_sort: 1969
+  year_approx: false
+  caliber: Cal 45
+  type: Manual
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2023/08/20230813_080607.jpg
+  page: seiko-ks-45
+- id: seiko-skyliner
+  brand: Seiko
+  model: Skyliner
+  notes:
+  - 6102-8000
+  year: '1970'
+  year_sort: 1970
+  year_approx: false
+  caliber: Cal 6102
+  type: Manual
+  rating: A
+  top75: []
+  image: media/2024/05/20240522_123357-1.jpg
+  page: seiko-skyliner
+- id: seiko-willard
+  brand: Seiko
+  model: Willard
+  notes:
+  - 6105-8110
+  year: '1971'
+  year_sort: 1971
+  year_approx: false
+  caliber: Cal 6105
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2023/09/20230930_1651172.jpg
+  page: seiko-willard
+- id: seiko-king-seiko
+  brand: Seiko
+  model: King Seiko
+  notes:
+  - 5625-7120
+  year: '1971'
+  year_sort: 1971
+  year_approx: false
+  caliber: Cal 5625
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/05/20190514_211538.jpg
+  page: seiko-king-seiko
+- id: grand-seiko
+  brand: Seiko
+  model: Grand Seiko
+  notes:
+  - 5646-7010
+  - Made july 71’
+  year: '1971'
+  year_sort: 1971
+  year_approx: false
+  caliber: Cal 5646
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2021/03/20210319_170607.jpg
+  page: grand-seiko
+- id: seiko-bell-matic-3
+  brand: Seiko
+  model: Bell-matic
+  notes:
+  - 4006-7002
+  year: '1971'
+  year_sort: 1971
+  year_approx: false
+  caliber: Cal 4006A
+  type: Automatic
+  rating: A
+  top75: []
+  image: media/2023/03/20230318_153224.jpg
+  page: seiko-bell-matic-3
+- id: seiko-bell-matic-1971
+  brand: Seiko
+  model: Bell-matic
+  notes:
+  - 4006-7012
+  - 27 jewels – 17 j. dial
+  year: '1971'
+  year_sort: 1971
+  year_approx: false
+  caliber: Cal 4006A
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2026/08/IMG_2107.jpeg
+  page: null
+- id: seiko-pogue
+  brand: Seiko
+  model: Pogue
+  notes:
+  - 6139-6002
+  - Chronograph
+  year: '1971'
+  year_sort: 1971
+  year_approx: false
+  caliber: Cal 6139
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/04/20190421_131032.jpg
+  page: seiko-pogue
+- id: seiko-bell-matic
+  brand: Seiko
+  model: Bell-matic
+  notes:
+  - 4006-6031
+  year: '1972'
+  year_sort: 1972
+  year_approx: false
+  caliber: Cal 4006A
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2019/05/20190514_190052.jpg
+  page: seiko-bell-matic
+- id: seiko-world-time
+  brand: Seiko
+  model: World Time
+  notes:
+  - 6117-6400
+  year: '1972'
+  year_sort: 1972
+  year_approx: false
+  caliber: Cal 6117
+  type: Automatic
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2020/01/20200111_134106.jpg
+  page: seiko-world-time
+- id: seiko-speedtimer-pvd
+  brand: Seiko
+  model: Speedtimer PVD
+  notes:
+  - 6139-8010
+  - NOS like case
+  - Org. bracelet in bad condition..
+  year: '1972'
+  year_sort: 1972
+  year_approx: false
+  caliber: Cal 6139
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2025/11/20251103_104021.jpg
+  page: seiko-speedtimer-pvd
+- id: seiko-ghost-panda-1972
+  brand: Seiko
+  model: Ghost Panda
+  notes:
+  - 6139-8030
+  - Chronograph
+  year: '1972'
+  year_sort: 1972
+  year_approx: false
+  caliber: Cal 6139
+  type: Automatic
+  rating: +A
+  top75: []
+  image: media/2026/07/IMG_2062.png
+  page: null
+- id: seiko-chronograph
+  brand: Seiko
+  model: Hexagon
+  notes:
+  - 6139-7080
+  - Chronograph
+  year: '1974'
+  year_sort: 1974
+  year_approx: false
+  caliber: Cal 6139
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/09/Screenshot_20190907-103506_DBA.jpg
+  page: seiko-chronograph
+- id: seiko-5
+  brand: Seiko
+  model: “5”
+  notes:
+  - 6119-5460
+  year: '1974'
+  year_sort: 1974
+  year_approx: false
+  caliber: Cal 6119
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2021/02/20210206_135517.jpg
+  page: seiko-5
+- id: seiko-lord-matic
+  brand: Seiko
+  model: Lord Matic
+  notes:
+  - 5606-8031
+  year: '1975'
+  year_sort: 1975
+  year_approx: false
+  caliber: Cal 5606
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2021/04/9E123525-72CD-4A71-96D7-3015418EFD1A.jpeg
+  page: seiko-lord-matic
+- id: seiko-bell-matic-2
+  brand: Seiko
+  model: Bell-matic
+  notes:
+  - 4006-6021
+  year: '1975'
+  year_sort: 1975
+  year_approx: false
+  caliber: Cal 4006A
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2021/02/20210206_135653.jpg
+  page: seiko-bell-matic-2
+- id: seiko-aquatimer
+  brand: Seiko
+  model: Baby Jumbo
+  notes:
+  - 6139-7070
+  - Chronograph
+  year: '1976'
+  year_sort: 1976
+  year_approx: false
+  caliber: Cal 6139
+  type: Automatic
+  rating: A
+  top75:
+  - Gemini
+  image: media/2019/04/20190413_084341-2.jpg
+  page: seiko-aquatimer
+- id: seiko-automatic
+  brand: Seiko
+  model: 6309-8080
+  year: '1976'
+  year_sort: 1976
+  year_approx: false
+  caliber: Cal 6309
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2020/01/Screenshot_20200125-140531_DBA.jpg
+  page: seiko-automatic
+- id: seiko-king-quartz
+  brand: Seiko
+  model: King Quartz
+  notes:
+  - 0852 8020
+  year: '1976'
+  year_sort: 1976
+  year_approx: false
+  caliber: Cal 852
+  type: Quartz
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2023/12/IMG_1092.jpeg
+  page: seiko-king-quartz
+- id: seiko-lord-marvel-1976
+  brand: Seiko
+  model: Lord Marvel
+  notes:
+  - 5740-8000
+  - High beat 36.000
+  - Rare dial – arabic linen
+  year: '1976'
+  year_sort: 1976
+  year_approx: false
+  caliber: Cal 5740C
+  type: Manual
+  rating: +A
+  top75: []
+  image: media/2026/06/Screenshot_20260614_130045.jpg
+  page: null
+- id: seiko-helmet-darth-vader
+  brand: Seiko
+  model: Helmet “Darth Vader”
+  notes:
+  - 6139-7101
+  - Chronograph
+  year: '1977'
+  year_sort: 1977
+  year_approx: false
+  caliber: Cal 6139
+  type: Automatic
+  rating: A
+  top75: []
+  image: media/2021/01/20210123_094401.jpg
+  page: seiko-helmet-darth-vader
+- id: seiko-a159
+  brand: Seiko
+  model: A159-4000
+  notes:
+  - Worlds first with both
+  - Alarm and Timer
+  year: '1977'
+  year_sort: 1977
+  year_approx: false
+  caliber: Cal A159
+  type: Digital
+  rating: B
+  top75:
+  - Gemini
+  image: media/2022/11/E9594E66-6E30-469F-9EFA-DF7B0A398E12.jpeg
+  page: seiko-a159
+- id: seiko-c359-5010-1979
+  brand: Seiko
+  model: C359-5010
+  notes:
+  - Seikos second model with Calculator
+  year: '1979'
+  year_sort: 1979
+  year_approx: false
+  caliber: Cal C359
+  type: Digital
+  rating: B
+  top75: []
+  image: media/2024/12/IMG_0010_Original.jpeg
+  page: null
+- id: seiko-grand-quartz
+  brand: Seiko
+  model: Grand Quartz (twin)
+  notes:
+  - 9940-8000
+  year: '1979'
+  year_sort: 1979
+  year_approx: false
+  caliber: Cal 9940
+  type: Quartz
+  rating: A
+  top75:
+  - Gemini
+  image: media/2019/08/20190807_082042.jpg
+  page: seiko-grand-quartz
+- id: seiko-silverwave-quartz
+  brand: Seiko
+  model: Silverwave
+  notes:
+  - 6030-6010
+  - Version with gold hands and markers
+  year: '1981'
+  year_sort: 1981
+  year_approx: false
+  caliber: Cal 6030
+  type: Quartz
+  rating: A
+  top75: []
+  image: media/2026/06/Screenshot_20260606_180731.jpg
+  page: seiko-silverwave-quartz
+- id: seiko-5-tropical-dial
+  brand: Seiko
+  model: 6309-7310
+  notes:
+  - Tropical dial (!)
+  year: '1984'
+  year_sort: 1984
+  year_approx: false
+  caliber: Cal 6309
+  type: Automatic
+  rating: A
+  top75: []
+  image: media/2026/03/IMG_1722.jpeg
+  page: seiko-5-tropical-dial
+- id: seiko-chronograph-sports-100-royal-oak
+  brand: Seiko
+  model: Chronograph Sports 100 “Royal Oak”
+  notes:
+  - 7A38-702A
+  - All metal high quality movement
+  year: '1986'
+  year_sort: 1986
+  year_approx: false
+  caliber: Cal 7A38
+  type: Quartz
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2024/12/20241215_122240.jpg
+  page: seiko-chronograph-sports-100-royal-oak
+- id: seiko-diver-2
+  brand: Seiko
+  model: Diver
+  notes:
+  - 6309 (6105 mod)
+  year: '1986'
+  year_sort: 1986
+  year_approx: false
+  caliber: Cal 6309
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2022/01/20220117_091736.jpg
+  page: seiko-diver-2
+- id: seiko-diver-3
+  brand: Seiko
+  model: Diver
+  notes:
+  - 6309 (Scubapro mod)
+  year: '1987'
+  year_sort: 1987
+  year_approx: false
+  caliber: Cal 6309
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2024/11/20241104_100923.jpg
+  page: seiko-diver-3
+- id: seiko-ags-titanium-diver
+  brand: Seiko
+  model: AGS Titanium Diver
+  notes:
+  - SBBW047
+  - Rare version in blue
+  year: '1996'
+  year_sort: 1996
+  year_approx: false
+  caliber: 5M43
+  type: Kinetic
+  rating: A
+  top75: []
+  image: media/2026/06/20260627_143331.jpg
+  page: seiko-ags-titanium-diver
+- id: seiko-monster
+  brand: Seiko
+  model: Black Monster
+  notes:
+  - SKX779
+  - 1st. gen.
+  year: '2003'
+  year_sort: 2003
+  year_approx: false
+  caliber: Cal 7S26
+  type: Automatic
+  rating: A
+  top75: []
+  image: media/2022/08/20220814_173815.jpg
+  page: seiko-monster
+- id: seiko-diver-skx007
+  brand: Seiko
+  model: Diver
+  notes:
+  - SKX009
+  year: '2004'
+  year_sort: 2004
+  year_approx: false
+  caliber: Cal 7S26
+  type: Automatic
+  rating: A
+  top75:
+  - OpenAI
+  image: media/2023/02/20230212_143402.jpg
+  page: seiko-diver-skx007
+- id: seiko-samurai-sbda001
+  brand: Seiko
+  model: Samurai Titanium
+  notes:
+  - SBDA001
+  - The original
+  year: '2008'
+  year_sort: 2008
+  year_approx: false
+  caliber: Cal 7S25
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2020/03/20200330_114415.jpg
+  page: seiko-samurai-sbda001
+- id: seiko-marinemaster-sbdx001
+  brand: Seiko
+  model: Marinemaster
+  notes:
+  - SBDX001
+  year: '2011'
+  year_sort: 2011
+  year_approx: false
+  caliber: Cal 8L35
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2021/02/20210206_140500.jpg
+  page: seiko-marinemaster-sbdx001
+- id: seiko-shogun-sbdc007
+  brand: Seiko
+  model: Shogun Titanium
+  notes:
+  - SBDC007
+  year: '2014'
+  year_sort: 2014
+  year_approx: false
+  caliber: Cal 6R15
+  type: Automatic
+  rating: +A
+  top75: []
+  image: media/2020/03/20200323_160809.jpg
+  page: seiko-shogun-sbdc007
+- id: seiko-blumo-sbdc033
+  brand: Seiko
+  model: Blue Sumo “Blumo”
+  notes:
+  - SBDC033
+  year: '2015'
+  year_sort: 2015
+  year_approx: false
+  caliber: Cal 6R15
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2021/02/20210206_135345.jpg
+  page: seiko-blumo-sbdc033
+- id: seiko-prospex-spring-drive
+  brand: Seiko
+  model: Prospex Spring Drive GMT
+  notes:
+  - SBDB017
+  - Titanium & ceramic, GS quality
+  year: '2017'
+  year_sort: 2017
+  year_approx: false
+  caliber: Cal 5R66
+  type: Spring Drive
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2022/10/20221023_164658.jpg
+  page: seiko-prospex-spring-drive
+- id: seiko-prospex-srpc49k1-black-ninja
+  brand: Seiko
+  model: Black Ninja
+  notes:
+  - SRPC49K1
+  - (Limited edition)
+  year: '2017'
+  year_sort: 2017
+  year_approx: false
+  caliber: Cal 4R36
+  type: Automatic
+  rating: A
+  top75: []
+  image: media/2021/02/FD4CCF8E-7ACB-4E37-8921-4442BC01B85B.jpeg
+  page: seiko-prospex-srpc49k1-black-ninja
+- id: seiko-padi-mas
+  brand: Seiko
+  model: Padi MAS
+  notes:
+  - SPB071J1
+  year: '2018'
+  year_sort: 2018
+  year_approx: false
+  caliber: Cal 6R15
+  type: Automatic
+  rating: A
+  top75: []
+  image: media/2020/11/20201104_120930.jpg
+  page: seiko-padi-mas
+- id: seiko-king-turtle
+  brand: Seiko
+  model: King Turtle
+  notes:
+  - SRPE07K1
+  year: '2019'
+  year_sort: 2019
+  year_approx: false
+  caliber: Cal 4R36
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2024/12/IMG_0036_Original.jpeg
+  page: seiko-king-turtle
+- id: seiko-prospex-spb257
+  brand: Seiko
+  model: 62MAS reissue Black Series LIMITED (1199/5500)
+  notes:
+  - SPB253J1
+  year: '2022'
+  year_sort: 2022
+  year_approx: false
+  caliber: Cal 6R35
+  type: Automatic
+  rating: A
+  top75: []
+  image: media/2023/04/D6E53AD0-5891-4697-B1FE-FF22E0C4A051.jpeg
+  page: seiko-prospex-spb257
+- id: sinn-8826-ti
+  brand: Sinn
+  model: 8826 Titanium
+  notes:
+  - Early Sinn – rare
+  year: '2000'
+  year_sort: 2000
+  year_approx: false
+  caliber: ETA 2892
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2024/07/Screenshot_20240721_202215_DBA2.jpg
+  page: sinn-8826-ti
+- id: sinn-656-automatic
+  brand: Sinn
+  model: '656'
+  notes:
+  - My first automatic bought 2007
+  - … been around
+  year: '2007'
+  year_sort: 2007
+  year_approx: false
+  caliber: ETA 2824-2
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2020/05/20200515_100903-1.jpg
+  page: sinn-656-automatic
+- id: sinn-104-automatic
+  brand: Sinn
+  model: '104'
+  year: '2017'
+  year_sort: 2017
+  year_approx: false
+  caliber: SW 220-1
+  type: Automatic
+  rating: A
+  top75:
+  - OpenAI
+  image: media/2020/09/20200915_134326.jpg
+  page: sinn-104-automatic
+- id: steinhart-ocean-39-gmt
+  brand: Steinhart
+  model: Ocean 39 Vintage GMT Premium
+  year: '2019'
+  year_sort: 2019
+  year_approx: false
+  caliber: ETA 2893-2
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2025/09/IMG_0057.jpeg
+  page: steinhart-ocean-39-gmt
+- id: suter-inter-chron
+  brand: Suter
+  model: Inter-Chron
+  year: 1970's
+  year_sort: 1970
+  year_approx: true
+  caliber: Junghans 600.12
+  type: Electric
+  rating: C
+  top75: []
+  image: media/2018/10/20181020_153854.jpg
+  page: suter-inter-chron
+- id: tag-heuer-link-automatic
+  brand: TAG Heuer
+  model: Link Automatic
+  notes:
+  - WJF 2110
+  year: '2006'
+  year_sort: 2006
+  year_approx: false
+  caliber: Calibre 6
+  type: Automatic
+  rating: A
+  top75:
+  - OpenAI
+  image: media/2023/02/20230204_082825.jpg
+  page: tag-heuer-link-automatic
+- id: thiel
+  brand: Thiel
+  model: Silver watch classic style
+  year: 1920's
+  year_sort: 1920
+  year_approx: true
+  caliber: '?'
+  type: Manual
+  rating: A
+  top75: []
+  image: media/2024/04/IMG_1168.jpeg
+  page: thiel
+- id: timefactors-baby-dreadnought-prs-52-2020-s
+  brand: Timefactors
+  model: Baby Dreadnought PRS-52
+  year: 2020's
+  year_sort: 2020
+  year_approx: true
+  caliber: Miyota 9015
+  type: Automatic
+  rating: A
+  top75: []
+  image: media/2026/02/20260220_133644.jpg
+  page: null
+- id: tisell-marine
+  brand: Tisell
+  model: Marine
+  year: 2020's
+  year_sort: 2020
+  year_approx: true
+  caliber: Miyota 90s5
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2021/10/35DCA355-E623-4825-A450-6236E8CBCCB2.jpeg
+  page: tisell-marine
+- id: tissot-lisboa-antimagnetique
+  brand: Tissot
+  model: Lisboa Antimagnetique
+  year: '1935'
+  year_sort: 1935
+  year_approx: false
+  caliber: Cal 20
+  type: Manual
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2018/10/20181020_153837.jpg
+  page: tissot-lisboa-antimagnetique
+- id: tissot-pointer-date
+  brand: Tissot
+  model: Pointer Date
+  year: '1949'
+  year_sort: 1949
+  year_approx: false
+  caliber: Cal 27-63
+  type: Manual
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/01/20190126_104415.jpg
+  page: tissot-pointer-date
+- id: tissot-antimagnetique
+  brand: Tissot
+  model: Antimagnetique
+  year: '1950'
+  year_sort: 1950
+  year_approx: false
+  caliber: Cal 27
+  type: Manual
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2020/02/CC256158-F8C8-4E37-AF10-1E1B85AE5737.jpeg
+  page: tissot-antimagnetique
+- id: tissot-seastar-2
+  brand: Tissot
+  model: Seastar
+  year: '1957'
+  year_sort: 1957
+  year_approx: false
+  caliber: Cal 27B-2
+  type: Manual
+  rating: A
+  top75: []
+  image: media/2019/04/20190427_135029.jpg
+  page: tissot-seastar-2
+- id: tissot-t-12-seastar-automatic
+  brand: Tissot
+  model: T.12 Seastar Automatic
+  year: '1958'
+  year_sort: 1958
+  year_approx: false
+  caliber: Cal 28.5R-21
+  type: Automatic
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/01/20190112_122121.jpg
+  page: tissot-t-12-seastar-automatic
+- id: tissot-seastar-4
+  brand: Tissot
+  model: Seastar
+  year: '1962'
+  year_sort: 1962
+  year_approx: false
+  caliber: '781'
+  type: Manual
+  rating: B
+  top75: []
+  image: media/2026/05/20260531_105223_Original.jpeg
+  page: tissot-seastar-4
+- id: tissot-t-12-seastar-automatic-visodate
+  brand: Tissot
+  model: T.12 Seastar Automatic Visodate
+  year: '1964'
+  year_sort: 1964
+  year_approx: false
+  caliber: Cal 784
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2020/05/20200504_093916.jpg
+  page: tissot-t-12-seastar-automatic-visodate
+- id: tissot-seastar-pr-516-visodate
+  brand: Tissot
+  model: Seastar PR 516 Visodate
+  year: '1968'
+  year_sort: 1968
+  year_approx: false
+  caliber: Cal 782-1
+  type: Manual
+  rating: A
+  top75:
+  - OpenAI
+  image: media/2019/05/20190509_183833.jpg
+  page: tissot-seastar-pr-516-visodate
+- id: tissot-seven-automatic
+  brand: Tissot
+  model: Seven
+  notes:
+  - NOS with org price-tag !
+  year: 1970‘s
+  year_sort: 1970
+  year_approx: true
+  caliber: Cal 2571
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  image: media/2022/05/20220503_173320.jpg
+  page: tissot-seven-automatic
+- id: tissot-seastar-516-gl
+  brand: Tissot
+  model: Seastar PR 516 GL Automatic
+  year: 1970‘s
+  year_sort: 1970
+  year_approx: true
+  caliber: Cal 794
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  image: media/2021/02/20210206_141203.jpg
+  page: tissot-seastar-516-gl
+- id: tissot-seastar-3
+  brand: Tissot
+  model: Seastar
+  year: '1972'
+  year_sort: 1972
+  year_approx: false
+  caliber: Cal 782-1
+  type: Manual
+  rating: A
+  top75: []
+  image: media/2020/06/20200613_092342.jpg
+  page: tissot-seastar-3
+- id: tissot-tissonic
+  brand: Tissot
+  model: Tissonic day/date
+  notes:
+  - Amazing dial – all original
+  year: '1973'
+  year_sort: 1973
+  year_approx: false
+  caliber: ESA 9164
+  type: Tuning Fork
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2018/11/8FF9A9D1-9D6E-47AD-BBDA-7146DB4FF78B.jpeg
+  page: tissot-tissonic
+- id: tissot-seastar-automatic
+  brand: Tissot
+  model: Seastar Automatic
+  year: '1974'
+  year_sort: 1974
+  year_approx: false
+  caliber: Cal 2481
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2018/12/20181230_1054413.jpg
+  page: tissot-seastar-automatic
+- id: tissot-heritage-150-year
+  brand: Tissot
+  model: Heritage 150 Years LIMITED
+  year: '2003'
+  year_sort: 2003
+  year_approx: false
+  caliber: ETA 2895-1
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2018/11/AB71A77A-18E6-4BF5-8EAE-084011D46972-e1541279075226.jpeg
+  page: tissot-heritage-150-year
+- id: tudor-heritage-black-bay-chronograph
+  brand: Tudor
+  model: Heritage Black Bay Chronograph
+  year: '2017'
+  year_sort: 2017
+  year_approx: false
+  caliber: MT5813 / Breitling B01
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/01/20190112_124724.jpg
+  page: tudor-heritage-black-bay-chronograph
+- id: unimatic-u4-classic
+  brand: Unimatic
+  model: U4 Classic
+  year: '2022'
+  year_sort: 2022
+  year_approx: false
+  caliber: NH35
+  type: Automatic
+  rating: B
+  top75: []
+  image: media/2024/01/20240107_111456.jpg
+  page: unimatic-u4-classic
+- id: unimatic-u1s-mb
+  brand: Unimatic
+  model: U1S-MB
+  notes:
+  - LIMITED (233/500)
+  year: '2022'
+  year_sort: 2022
+  year_approx: false
+  caliber: SW200-1
+  type: Automatic
+  rating: A
+  top75:
+  - OpenAI
+  image: media/2023/12/IMG_1097.jpeg
+  page: unimatic-u1s-mb
+- id: universal-geneve
+  brand: Universal Geneve
+  model: Ref. 20404
+  notes:
+  - An absolute beauty…
+  year: '1945'
+  year_sort: 1945
+  year_approx: false
+  caliber: Cal 129
+  type: Manual
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2020/05/20200525_093345.jpg
+  page: universal-geneve
+- id: vostok-amphibian
+  brand: Vostok
+  model: Amphibian
+  year: 1980's
+  year_sort: 1980
+  year_approx: true
+  caliber: Cal 2409
+  type: Manual
+  rating: B
+  top75: []
+  image: media/2019/10/20191030_073916.jpg
+  page: vostok-amphibian
+- id: zenith-sporto
+  brand: Zenith
+  model: Sporto
+  year: '1947'
+  year_sort: 1947
+  year_approx: false
+  caliber: Cal 12-4-P-6
+  type: Manual
+  rating: A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/02/20190223_131807.jpg
+  page: zenith-sporto
+- id: zenith-calatrava-style
+  brand: Zenith
+  model: Calatrava style
+  year: 1965's
+  year_sort: 1960
+  year_approx: true
+  caliber: Cal 2532
+  type: Manual
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/01/5DF0DA63-4CFD-4D6A-978F-C605A21E9A1B.jpeg
+  page: zenith-calatrava-style
+- id: zenith-2600
+  brand: Zenith
+  model: '2600'
+  year: 1965's
+  year_sort: 1960
+  year_approx: true
+  caliber: Cal 2532 PC
+  type: Automatic
+  rating: B
+  top75:
+  - OpenAI
+  image: media/2020/02/20200209_152806-scaled.jpg
+  page: zenith-2600
+- id: zenith-defy
+  brand: Zenith
+  model: Defy
+  year: 1970's
+  year_sort: 1970
+  year_approx: true
+  caliber: Cal 2572 PC
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2024/05/20240527_100834.jpg
+  page: zenith-defy
+- id: zentra-safari
+  brand: ZentRa
+  model: Safari
+  notes:
+  - Monnin case. Heuer style… very cool
+  year: 1970's
+  year_sort: 1970
+  year_approx: true
+  caliber: ETA 9362
+  type: Quartz
+  rating: A
+  top75: []
+  image: media/2022/05/20220530_175640.jpg
+  page: zentra-safari
+- id: zodiac-sst-36000-automatic
+  brand: Zodiac
+  model: SST 36000
+  notes:
+  - high beater ! …. and what a dial
+  year: 1970's
+  year_sort: 1970
+  year_approx: true
+  caliber: Cal 86
+  type: Automatic
+  rating: +A
+  top75:
+  - Gemini
+  - OpenAI
+  image: media/2019/11/20191117_085836.jpg
+  page: zodiac-sst-36000-automatic

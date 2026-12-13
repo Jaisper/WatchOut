@@ -1,0 +1,105 @@
+"""Bygget site: struktur, links, sikkerhed og determinisme (specs/002)."""
+import hashlib
+import json
+import re
+from pathlib import Path
+
+import pytest
+
+from watchout import content as C
+from watchout.build import build, enhance, render_body, thumb_rel
+
+ROOT = C.ROOT
+
+
+@pytest.fixture(scope="module")
+def site(tmp_path_factory):
+    out = tmp_path_factory.mktemp("site")
+    build(out)
+    return out
+
+
+def test_build_outputs(site):
+    for f in ("index.html", "404.html", "app.js", "app.css", "data/index.json", "sitemap.txt", "robots.txt", ".nojekyll"):
+        assert (site / f).exists(), f
+
+
+def test_index_json_shape(site):
+    d = json.loads((site / "data/index.json").read_text())
+    assert {"site", "watches", "pages", "resources", "ratings", "types", "rating_legend"} <= set(d)
+    assert len(d["watches"]) == len(C.load().watches)
+    for w in d["watches"]:
+        assert (site / w["thumb"]).exists(), w["thumb"]
+        for img in w["images"]:
+            assert (site / img).exists(), img
+
+
+def test_every_page_rendered(site):
+    c = C.load()
+    for slug in c.pages:
+        p = json.loads((site / "data/pages" / f"{slug}.json").read_text())
+        assert p["slug"] == slug
+
+
+def test_internal_links_resolve(site):
+    c = C.load()
+    for f in (site / "data/pages").glob("*.json"):
+        h = json.loads(f.read_text())["html"]
+        for slug in re.findall(r'href="#/p/([^"]+)"', h):
+            assert slug in c.pages, (f.name, slug)
+        for rel in re.findall(r'(?:src|href|data-pdf)="(media/[^"]+)"', h):
+            assert (site / rel).exists(), (f.name, rel)
+        assert "onlinewebshop.net" not in h, f.name
+
+
+def test_no_scripts_in_rendered_content(site):
+    for f in (site / "data/pages").glob("*.json"):
+        h = json.loads(f.read_text())["html"].lower()
+        assert "<script" not in h and "javascript:" not in h and " onload=" not in h, f.name
+
+
+def test_external_links_open_safely(site):
+    for f in (site / "data/pages").glob("*.json"):
+        h = json.loads(f.read_text())["html"]
+        for tag in re.findall(r'<a [^>]*href="https?://[^>]*>', h):
+            assert 'rel="noopener"' in tag, (f.name, tag)
+
+
+def test_build_is_deterministic(tmp_path):
+    def digest(d: Path) -> str:
+        hs = hashlib.sha256()
+        for f in sorted((d / "data").rglob("*.json")):
+            hs.update(f.read_bytes())
+        return hs.hexdigest()
+
+    a, b = tmp_path / "a", tmp_path / "b"
+    build(a)
+    build(b)
+    assert digest(a) == digest(b)
+
+
+def test_enhance_youtube_pdf_and_linkcards():
+    h = enhance('<p><a href="https://www.youtube.com/watch?v=abcDEF123">Video</a></p>')
+    assert 'data-yt="abcDEF123"' in h and "<iframe" not in h  # klik-for-at-afspille: ingen tracking før klik
+    h = enhance('<p><a href="media/2018/10/Movement1.pdf">Movement1.pdf</a></p>')
+    assert 'class="doc"' in h and 'data-pdf="media/2018/10/Movement1.pdf"' in h
+    h = enhance('<p><a href="https://example.com/x">Example</a></p>')
+    assert 'class="linkcard"' in h and "example.com" in h
+    h = enhance('<p><a href="https://jaisper.github.io/seiko-tree/">Tree</a></p>')
+    assert "<iframe" in h
+
+
+def test_render_rewrites_relative_links():
+    h = render_body("[A](omega.md) ![x](../../media/2019/01/a.jpg)")
+    assert 'href="#/p/omega"' in h and 'src="media/2019/01/a.jpg"' in h
+
+
+def test_thumb_path():
+    assert thumb_rel("media/2019/05/x.JPG") == "media/thumbs/2019/05/x.webp"
+
+
+def test_frontend_escapes_by_default():
+    js = (ROOT / "site/app.js").read_text()
+    assert "function html(strings" in js and "const esc" in js
+    # innerHTML må kun sættes via set()/fmt(), som escaper alt der ikke eksplicit er raw()
+    assert js.count(".innerHTML =") <= 2

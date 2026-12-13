@@ -1,0 +1,40 @@
+title: Watch Out
+tagline: A world of watches
+intro: This web site is dedicated to watches; displaying a private collectors “treasures” and a wealth of information on watches
+  via articles, links, embedded videos, PDF’s and much more. Go explore !
+tips:
+- title: Always be cautious when setting day/date/time
+  text: 'The day/date mechanics in watches are sensitive, and you have to be cautious when setting these to avoid damage.
+    I picked up this piece of advice to ensure “safe” setting:'
+  steps:
+  - Pull the crown and advance the watch a full day, passing midnight and stopping around 06:30 – safely away from day/date
+    change (which is the trick)
+  - Adjust the day and date to “yesterday”
+  - Advance the watch through midnight, changing the day and date to “today”
+  - Set correct time by turning the hands in forward direction only
+projects:
+- title: Seiko family tree
+  text: A curated tree of Seiko mechanicals, 1956–2025.
+  url: https://jaisper.github.io/seiko-tree/
+- title: Seiko calibers
+  text: Reference of Seiko calibers and their families.
+  url: https://jaisper.github.io/seiko-calibers/
+sections:
+- id: history
+  title: History & how it works
+  text: From the first timekeeping devices to mechanical, automatic, electric and tuning-fork watches.
+- id: seiko
+  title: Seiko
+  text: The story of Seiko and a family tree of its mechanical movements.
+- id: omega
+  title: Omega
+  text: Movements, the C-shape Constellation and the last pie-pan dials.
+- id: repair
+  title: Watch repair
+  text: Technical manuals for classic Swiss movements.
+- id: serials
+  title: Serial numbers
+  text: Dating a watch from its case or movement serial number.
+- id: notes
+  title: Notes
+  text: Everything else.

@@ -1,0 +1,41 @@
+# CLAUDE.md
+
+Watch Out – en privat ursamling som statisk site. Indhold som data i `content/`, bygget af Python til
+`_site/` og publiceret på GitHub Pages ved push til `main`.
+
+## Arbejdsgang (spec-driven)
+1. Læs `.specify/memory/constitution.md` – den går forud for alt andet.
+2. Ny feature: opret `specs/NNN-kort-navn/` med `spec.md` → `plan.md` (inkl. Constitution Check) → `tasks.md`,
+   før der skrives kode. Brug `/speckit.*`-kommandoerne, hvis Spec Kit er installeret (`specify init --here --ai claude`).
+3. Implementér task for task, og markér `[X]` i `tasks.md`.
+4. Rene indholdsændringer (nyt ur, solgt ur, rettelser) kræver ingen spec – brug `/add-watch` og `/retire-watch`.
+
+## Regler
+- Indhold ligger i `content/` – aldrig i `site/app.js` eller Python. Skema: `specs/001-wordpress-migration/data-model.md`.
+- Opfind aldrig fakta: ukendt model/år/kaliber forbliver tomt. Ret ikke samlerens ratings eller tekster uden at blive bedt om det.
+- Sitet er på engelsk; specs, CLAUDE.md og commit-beskeder på dansk; kode på engelsk.
+- Kør `python -m watchout validate` og `pytest -q` før commit.
+- Al tekst i frontend går gennem `html```-templates (escaping). Brug kun `raw()` til HTML fra vores eget build.
+- Ingen tredjeparts-scripts, tracking eller bundler (constitution IV–V).
+- Billeder: læg originalen i `media/ÅÅÅÅ/MM/`, max 1400 px på længste led, JPEG q≈80
+  (`python scripts/add_photo.py <fil>` gør det). Thumbnails laves af buildet.
+- Kør ikke `scripts/import_wordpress.py` igen – den overskriver manuelle rettelser (specs/001 T-09).
+
+## Struktur
+- `content/collection.yaml` – samlingen (én post pr. ur)
+- `content/pages/<slug>.md` – ur-sider (`kind: watch`) og artikler (`kind: article`, `section`)
+- `content/resources.yaml`, `content/site.yaml` – links, forsidetekst, vidensektioner, projekter
+- `media/` – billeder og PDF'er (alle skal bruges – testes)
+- `src/watchout/` – `content.py` (indlæsning + validering), `build.py` (statisk site), `cli.py`
+- `site/` – frontend: `index.html`, `app.css` (designsystem), `app.js` (router, visninger, palette)
+- `scripts/import_wordpress.py` – engangsmigrering (specs/001); `scripts/add_photo.py` – nyt billede
+- `tests/` – indhold og build
+- `.github/workflows/` – `ci.yml` (validate + tests på PR) og `pages.yml` (build + deploy fra `main`)
+
+## Kommandoer
+```bash
+pip install -e ".[dev]"
+python -m watchout validate          # validér indhold
+python -m watchout serve             # byg og se på http://localhost:8000
+pytest -q
+```

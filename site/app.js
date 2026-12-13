@@ -1,0 +1,792 @@
+// Watch Out – frontend. Vanilla JS, ingen build. Al tekst escapes via html``; kun HTML fra vores egen
+// build (data/pages/*.json, renderet fra Markdown i repoet) indsættes rå.
+
+// ------------------------------------------------------------------ hjælpere
+class Raw { constructor(s) { this.s = s; } }
+const raw = (s) => new Raw(s);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = (v) => (v == null || v === false ? "" : v instanceof Raw ? v.s : Array.isArray(v) ? v.map(fmt).join("") : esc(v));
+function html(strings, ...vals) {
+  let out = "";
+  strings.forEach((s, i) => { out += s; if (i < vals.length) out += fmt(vals[i]); });
+  return raw(out);
+}
+const $ = (sel, root = document) => root.querySelector(sel);
+const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+const main = () => $("#main");
+const set = (el, h) => { el.innerHTML = fmt(h); };
+const norm = (s) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+const plural = (n, one, many = one + "s") => `${n} ${n === 1 ? one : many}`;
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.className = "toast show";
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => (t.className = "toast"), 2200);
+}
+
+// ------------------------------------------------------------------ data
+const state = {
+  data: null,
+  pageCache: new Map(),
+  f: null,           // filtre for samlingen
+  lastList: [],      // id'er i den aktuelle sortering (bruges af ← → på detaljesider)
+  route: "",
+};
+const DEFAULT_F = () => ({ q: "", type: [], rating: [], era: [], brand: "", ai: [], sort: "brand", view: "grid" });
+const SORTS = {
+  brand: { label: "Brand A–Z", fn: (a, b) => a.brand.localeCompare(b.brand) || (a.year_sort ?? 0) - (b.year_sort ?? 0) },
+  oldest: { label: "Oldest first", fn: (a, b) => (a.year_sort ?? 9999) - (b.year_sort ?? 9999) || a.brand.localeCompare(b.brand) },
+  newest: { label: "Newest first", fn: (a, b) => (b.year_sort ?? 0) - (a.year_sort ?? 0) || a.brand.localeCompare(b.brand) },
+  rating: { label: "Rating", fn: (a, b) => RANK[a.rating] - RANK[b.rating] || a.brand.localeCompare(b.brand) },
+  caliber: { label: "Caliber", fn: (a, b) => a.caliber.localeCompare(b.caliber, undefined, { numeric: true }) },
+};
+const RANK = { "+A": 0, A: 1, B: 2, C: 3 };
+const RATING_TEXT = { "+A": "Masterpiece", A: "Great watch", B: "Better keep it", C: "Could be considered for sale" };
+const tcls = (t) => "t-" + String(t).replace(/[\s-]/g, "");
+const rcls = (r) => "r-" + (r === "+A" ? "plusA" : r);
+const decade = (w) => (w.year_sort == null ? null : Math.floor(w.year_sort / 10) * 10);
+const title = (w) => [w.brand, w.model].filter(Boolean).join(" ");
+const thumb = (w) => w.thumb || w.image;
+const sections = () => Object.fromEntries((state.data.site.sections || []).map((s) => [s.id, s]));
+
+async function loadData() {
+  const res = await fetch("data/index.json");
+  if (!res.ok) throw new Error("Could not load data");
+  const d = await res.json();
+  d.byId = new Map(d.watches.map((w) => [w.id, w]));
+  d.pageBySlug = new Map(d.pages.map((p) => [p.slug, p]));
+  d.brands = [...new Set(d.watches.map((w) => w.brand))].sort((a, b) => a.localeCompare(b));
+  state.data = d;
+}
+
+async function loadPage(slug) {
+  if (!state.pageCache.has(slug)) {
+    state.pageCache.set(slug, fetch(`data/pages/${encodeURIComponent(slug)}.json`).then((r) => (r.ok ? r.json() : null)));
+  }
+  return state.pageCache.get(slug);
+}
+
+// ------------------------------------------------------------------ router
+function parseHash() {
+  const h = (location.hash.replace(/^#/, "") || "/").split("#")[0];
+  const [path, query = ""] = h.split("?");
+  return { parts: path.split("/").filter(Boolean).map(decodeURIComponent), params: new URLSearchParams(query) };
+}
+
+function fFromParams(p) {
+  const f = DEFAULT_F();
+  const list = (k) => (p.get(k) ? p.get(k).split(",").filter(Boolean) : []);
+  f.q = p.get("q") || "";
+  f.type = list("type"); f.rating = list("rating"); f.era = list("era").map(Number); f.ai = list("ai");
+  f.brand = p.get("brand") || "";
+  f.sort = SORTS[p.get("sort")] ? p.get("sort") : "brand";
+  f.view = p.get("view") === "table" ? "table" : "grid";
+  return f;
+}
+
+function fToHash(f) {
+  const p = new URLSearchParams();
+  if (f.q) p.set("q", f.q);
+  for (const k of ["type", "rating", "era", "ai"]) if (f[k].length) p.set(k, f[k].join(","));
+  if (f.brand) p.set("brand", f.brand);
+  if (f.sort !== "brand") p.set("sort", f.sort);
+  if (f.view !== "grid") p.set("view", f.view);
+  const s = p.toString().replace(/%2C/g, ",");
+  return "#/" + (s ? "?" + s : "");
+}
+
+const ROUTES = {
+  "": renderCollection,
+  w: renderWatch,
+  p: renderPage,
+  timeline: renderTimeline,
+  brands: renderBrands,
+  knowledge: renderKnowledge,
+  archive: renderArchive,
+  links: renderLinks,
+  about: renderAbout,
+};
+
+async function route() {
+  const { parts, params } = parseHash();
+  const key = parts[0] || "";
+  const fn = ROUTES[key] || renderNotFound;
+  const nav = { "": "collection", w: "collection", p: null }[key] ?? key;
+  $$(".mainnav a").forEach((a) => a.classList.toggle("active", a.dataset.nav === nav));
+  $("#mainnav").classList.remove("open");
+  closeOverlay();
+  const prev = state.route;
+  state.route = location.hash;
+  try {
+    await fn(parts.slice(1), params);
+  } catch (e) {
+    console.error(e);
+    set(main(), html`<div class="card empty"><h2>Something went wrong</h2><p class="muted">${e.message}</p></div>`);
+  }
+  if (!(key === "" && prev.startsWith("#/?") && location.hash.startsWith("#/"))) window.scrollTo(0, 0);
+}
+
+// ------------------------------------------------------------------ komponenter
+function ratingBadge(r, extra = "") {
+  return html`<span class="rating ${rcls(r)} ${extra}" title="${RATING_TEXT[r] || ""}">${r}</span>`;
+}
+function typeChip(t) { return html`<span class="chip ${tcls(t)}">${t}</span>`; }
+function aiMarks(w) {
+  return (w.top75 || []).map((n) => html`<span class="ai-mark" title="In ${n}'s Top 75 (Feb 2026)">${n} 75</span>`);
+}
+function img(src, alt = "", cls = "") {
+  return src ? html`<img src="${src}" alt="${alt}" loading="lazy" decoding="async" class="${cls}">` : "";
+}
+
+function watchCard(w) {
+  return html`<a class="wcard" href="#/w/${w.id}">
+    <div class="ph">${img(thumb(w), title(w))}</div>
+    ${ratingBadge(w.rating)}
+    <div class="bd">
+      <span class="b">${w.brand}</span>
+      <span class="m">${w.model || w.caliber}</span>
+      <span class="s">${w.year} · ${w.caliber}</span>
+      <span class="ft">${typeChip(w.type)}${aiMarks(w)}</span>
+    </div>
+  </a>`;
+}
+
+function pageCard(p) {
+  const s = p.specs || {};
+  return html`<a class="wcard" href="#/p/${p.slug}">
+    <div class="ph">${p.thumb ? img(p.thumb, p.title) : ""}</div>
+    <div class="bd">
+      <span class="b">${s.brand || ""}</span>
+      <span class="m">${p.title}</span>
+      <span class="s">${[s.year, s.caliber].filter(Boolean).join(" · ")}</span>
+    </div>
+  </a>`;
+}
+
+function dialSvg() {
+  const ticks = Array.from({ length: 60 }, (_, i) => {
+    const a = (i * 6 * Math.PI) / 180, r1 = i % 5 ? 88 : 80;
+    return `<line x1="${100 + 94 * Math.sin(a)}" y1="${100 - 94 * Math.cos(a)}" x2="${100 + r1 * Math.sin(a)}" y2="${100 - r1 * Math.cos(a)}" stroke="currentColor" stroke-width="${i % 5 ? 1 : 3}"/>`;
+  }).join("");
+  return raw(`<svg class="dial" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97" fill="none" stroke="currentColor" stroke-width="2"/>${ticks}<line class="sec" x1="100" y1="118" x2="100" y2="22" stroke="currentColor" stroke-width="2"/><circle cx="100" cy="100" r="5" fill="currentColor"/></svg>`);
+}
+
+// ------------------------------------------------------------------ samlingen
+function matches(w, f, skip = "") {
+  if (skip !== "type" && f.type.length && !f.type.includes(w.type)) return false;
+  if (skip !== "rating" && f.rating.length && !f.rating.includes(w.rating)) return false;
+  if (skip !== "era" && f.era.length && !f.era.includes(decade(w))) return false;
+  if (skip !== "brand" && f.brand && w.brand !== f.brand) return false;
+  if (skip !== "ai" && f.ai.length && !f.ai.every((a) => (w.top75 || []).includes(a))) return false;
+  if (f.q) {
+    const hay = norm([w.brand, w.model, w.year, w.caliber, w.type, ...(w.notes || []), w.specs?.details].join(" "));
+    if (!norm(f.q).split(/\s+/).every((t) => hay.includes(t))) return false;
+  }
+  return true;
+}
+
+function filtered(f) {
+  return state.data.watches.filter((w) => matches(w, f)).sort(SORTS[f.sort].fn);
+}
+
+function featuredWatch() {
+  const pool = state.data.watches.filter((w) => w.rating === "+A" && w.page);
+  const day = Math.floor(Date.now() / 86400000);
+  return pool[day % pool.length];
+}
+
+function renderCollection(_, params) {
+  const d = state.data;
+  state.f = fFromParams(params);
+  const ws = d.watches;
+  const years = ws.map((w) => w.year_sort).filter(Boolean);
+  const oldest = Math.min(...years);
+  const calibers = new Set(ws.map((w) => w.caliber.toLowerCase())).size;
+  const masters = ws.filter((w) => w.rating === "+A").length;
+  const fw = featuredWatch();
+  const site = d.site;
+
+  set(main(), html`
+    <section class="hero">
+      <div class="hero-main">
+        ${dialSvg()}
+        <div class="eyebrow">A private collection</div>
+        <h1>${site.title} – ${site.tagline.toLowerCase()}</h1>
+        <p class="lead">${site.intro}</p>
+        <div class="row">
+          <a class="btn btn-primary" href="#/?rating=%2BA">See the masterpieces</a>
+          <a class="btn" href="#/timeline">Walk the timeline</a>
+          <a class="btn" href="#/knowledge">Read & learn</a>
+        </div>
+        <div class="kpis">
+          <a class="kpi" href="#/"><div class="v">${ws.length}</div><div class="l">watches in the collection</div></a>
+          <a class="kpi" href="#/brands"><div class="v">${d.brands.length}</div><div class="l">brands</div></a>
+          <a class="kpi" href="#/timeline"><div class="v">${oldest}s</div><div class="l">oldest decade</div></a>
+          <a class="kpi" href="#/?rating=%2BA"><div class="v">${masters}</div><div class="l">masterpieces (+A)</div></a>
+          <a class="kpi" href="#/?sort=caliber&view=table"><div class="v">${calibers}</div><div class="l">calibers</div></a>
+        </div>
+      </div>
+      ${fw ? html`<a class="card featured" href="#/w/${fw.id}">
+        <div class="ph" style="background-image:url('${fw.image}')"><span class="tag pill pill-gold">★ Watch of the day</span></div>
+        <div class="bd">
+          <div class="row"><span class="muted small">${fw.brand} · ${fw.year}</span><span class="spacer"></span>${ratingBadge(fw.rating)}</div>
+          <h2>${fw.model}</h2>
+          <p class="muted small">${(fw.notes || []).join(" · ") || fw.caliber}</p>
+        </div>
+      </a>` : ""}
+    </section>
+    <section class="card" id="collection" aria-label="Collection">
+      <div class="toolbar">
+        <input class="search" type="search" placeholder="Search brand, model, caliber, year…" value="${state.f.q}" data-f="q" aria-label="Search the collection">
+        <select class="select" data-f="brand" aria-label="Brand"><option value="">All brands</option>${d.brands.map((b) => html`<option ${b === state.f.brand ? "selected" : ""}>${b}</option>`)}</select>
+        <select class="select" data-f="sort" aria-label="Sort">${Object.entries(SORTS).map(([k, s]) => html`<option value="${k}" ${k === state.f.sort ? "selected" : ""}>${s.label}</option>`)}</select>
+        <span class="spacer"></span>
+        <div class="seg" role="group" aria-label="View">
+          <button data-view="grid" aria-pressed="${state.f.view === "grid"}">▦ Grid</button>
+          <button data-view="table" aria-pressed="${state.f.view === "table"}">☰ Table</button>
+        </div>
+      </div>
+      <div class="facets" id="facets"></div>
+      <div class="resultbar" id="resultbar"></div>
+      <div id="results"></div>
+    </section>
+    <p class="muted small" style="margin-top:12px">*) Rating is the collector's own, very subjective system: ${d.ratings.map((r) => html`<b>${r}</b> ${d.rating_legend[r]}; `)}
+      “Gemini 75” / “OpenAI 75” mark watches picked for each AI's Top 75 of the collection (Feb 2026).</p>
+  `);
+  bindCollection();
+  renderResults();
+}
+
+function facetChips(key, values, label, fmtv = (v) => v) {
+  const f = state.f;
+  const counts = new Map();
+  for (const w of state.data.watches) {
+    if (!matches(w, f, key)) continue;
+    const vs = key === "ai" ? w.top75 || [] : [key === "era" ? decade(w) : w[key]];
+    for (const v of vs) counts.set(v, (counts.get(v) || 0) + 1);
+  }
+  return html`<div class="facet" role="group" aria-label="${label}"><span class="facet-l">${label}</span>
+    ${values.map((v) => {
+      const on = f[key].includes(v);
+      const n = counts.get(v) || 0;
+      return html`<button class="togglechip" data-facet="${key}" data-v="${v}" aria-pressed="${on}" ${!n && !on ? "disabled" : ""}>${fmtv(v)}<span class="n">${n}</span></button>`;
+    })}</div>`;
+}
+
+function renderResults() {
+  const f = state.f;
+  const d = state.data;
+  const list = filtered(f);
+  state.lastList = list.map((w) => w.id);
+  const eras = [...new Set(d.watches.map(decade))].filter((x) => x != null).sort();
+  const types = d.types.filter((t) => d.watches.some((w) => w.type === t));
+  set($("#facets"), html`
+    ${facetChips("rating", d.ratings, "Rating")}
+    ${facetChips("type", types, "Movement")}
+    ${facetChips("era", eras, "Era", (e) => `${e}s`)}
+    ${facetChips("ai", ["Gemini", "OpenAI"], "AI Top 75")}
+  `);
+  const active = f.q || f.brand || f.type.length || f.rating.length || f.era.length || f.ai.length;
+  set($("#resultbar"), html`<span><strong>${list.length}</strong> of ${d.watches.length} watches</span>
+    ${active ? html`<button class="linkbtn" data-action="clear">Clear filters</button>` : ""}
+    <span class="spacer"></span>
+    <button class="btn btn-sm btn-ghost" data-action="share" title="Copy a link to this view">⧉ Share view</button>`);
+  const box = $("#results");
+  if (!list.length) {
+    set(box, html`<div class="empty"><h2>No watches match</h2><p class="muted">Try removing a filter – or <button class="linkbtn" data-action="clear">clear them all</button>.</p></div>`);
+    return;
+  }
+  if (f.view === "table") {
+    const th = (k, label) => html`<th ${f.sort === k ? raw('aria-sort="ascending"') : ""}><button data-sort="${k}">${label}${f.sort === k ? " ↓" : ""}</button></th>`;
+    set(box, html`<div class="tablewrap"><table class="grid"><thead><tr>
+      <th class="th-img"></th>${th("brand", "Brand")}<th>Model</th>${th("oldest", "Year")}${th("caliber", "Caliber")}<th>Type</th>${th("rating", "Rating")}<th>AI Top 75</th>
+    </tr></thead><tbody>
+      ${list.map((w) => html`<tr class="click" data-href="#/w/${w.id}">
+        <td>${img(thumb(w), "")}</td><td class="wname">${w.brand}</td>
+        <td><a href="#/w/${w.id}">${w.model || "—"}</a>${w.notes?.length ? html`<div class="muted tiny">${w.notes[0]}</div>` : ""}</td>
+        <td>${w.year}</td><td class="mono">${w.caliber}</td><td>${typeChip(w.type)}</td><td>${ratingBadge(w.rating)}</td><td>${aiMarks(w)}</td>
+      </tr>`)}
+    </tbody></table></div>`);
+  } else {
+    set(box, html`<div class="wgrid">${list.map(watchCard)}</div>`);
+  }
+}
+
+function updateFilters(mut) {
+  mut(state.f);
+  const h = fToHash(state.f);
+  history.replaceState(null, "", h);
+  state.route = h;
+  renderResults();
+}
+
+function bindCollection() {
+  const sec = $("#collection");
+  let t;
+  sec.addEventListener("input", (e) => {
+    const k = e.target.dataset.f;
+    if (k === "q") { clearTimeout(t); t = setTimeout(() => updateFilters((f) => (f.q = e.target.value.trim())), 120); }
+  });
+  sec.addEventListener("change", (e) => {
+    const k = e.target.dataset.f;
+    if (k === "brand" || k === "sort") updateFilters((f) => (f[k] = e.target.value));
+  });
+  sec.addEventListener("click", (e) => {
+    const chip = e.target.closest("[data-facet]");
+    if (chip) {
+      const k = chip.dataset.facet;
+      const v = k === "era" ? Number(chip.dataset.v) : chip.dataset.v;
+      updateFilters((f) => { f[k] = f[k].includes(v) ? f[k].filter((x) => x !== v) : [...f[k], v]; });
+      return;
+    }
+    const view = e.target.closest("[data-view]");
+    if (view) {
+      $$("[data-view]", sec).forEach((b) => b.setAttribute("aria-pressed", b === view));
+      updateFilters((f) => (f.view = view.dataset.view));
+      return;
+    }
+    const s = e.target.closest("[data-sort]");
+    if (s) { updateFilters((f) => (f.sort = s.dataset.sort)); $("[data-f=sort]", sec).value = state.f.sort; return; }
+    const act = e.target.closest("[data-action]")?.dataset.action;
+    if (act === "clear") {
+      updateFilters((f) => Object.assign(f, DEFAULT_F(), { view: f.view, sort: f.sort }));
+      $("[data-f=q]", sec).value = ""; $("[data-f=brand]", sec).value = "";
+      return;
+    }
+    if (act === "share") { copyLink(); return; }
+    const row = e.target.closest("tr[data-href]");
+    if (row && !e.target.closest("a")) location.hash = row.dataset.href;
+  });
+}
+
+function copyLink() {
+  navigator.clipboard?.writeText(location.href).then(() => toast("Link copied"), () => toast(location.href));
+}
+
+// ------------------------------------------------------------------ ur
+async function renderWatch([id]) {
+  const d = state.data;
+  const w = d.byId.get(id);
+  if (!w) return renderNotFound();
+  const page = w.page ? await loadPage(w.page) : null;
+  const imgs = w.images.length ? w.images : [w.image].filter(Boolean);
+  const specs = w.specs || {};
+  const list = state.lastList.length ? state.lastList : [...d.watches].sort(SORTS.brand.fn).map((x) => x.id);
+  const i = list.indexOf(id);
+  const prev = i > 0 ? list[i - 1] : null;
+  const next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
+  const sameBrand = d.watches.filter((x) => x.brand === w.brand && x.id !== w.id);
+  const calKey = norm(w.caliber).replace(/^cal\.?\s*/, "");
+  const sameCal = d.watches.filter((x) => x.id !== w.id && x.brand !== w.brand && norm(x.caliber).replace(/^cal\.?\s*/, "") === calKey);
+  const details = (specs.details || "").split(" · ").filter(Boolean);
+  const links = w.links || [];
+
+  set(main(), html`
+    <div class="crumbs"><a href="${fToHash(state.f || DEFAULT_F())}">Collection</a><span>›</span><a href="#/?brand=${encodeURIComponent(w.brand)}">${w.brand}</a><span>›</span><span>${w.model}</span></div>
+    <div class="detail">
+      <div class="gallery">
+        <button class="main" data-lb="0" aria-label="Open image full screen">${img(imgs[0], title(w))}${imgs.length > 1 ? html`<span class="count">1 / ${imgs.length}</span>` : ""}</button>
+        ${imgs.length > 1 ? html`<div class="thumbs">${imgs.map((src, n) => html`<button data-thumb="${n}" aria-current="${n === 0}" aria-label="Image ${n + 1}">${img(src, "")}</button>`)}</div>` : ""}
+      </div>
+      <aside class="side">
+        <div class="titleblock">
+          <div class="row"><span class="b">${w.brand}</span><span class="spacer"></span>
+            <div class="pager">
+              <a class="btn btn-sm btn-ghost" ${prev ? raw(`href="#/w/${esc(prev)}"`) : raw('aria-disabled="true"')} title="Previous (←)">←</a>
+              <a class="btn btn-sm btn-ghost" ${next ? raw(`href="#/w/${esc(next)}"`) : raw('aria-disabled="true"')} title="Next (→)">→</a>
+            </div>
+          </div>
+          <h1>${w.model || w.caliber}</h1>
+          <div class="row">${typeChip(w.type)}<span class="pill">${w.year}</span><span class="pill mono">${w.caliber}</span>${aiMarks(w)}</div>
+        </div>
+        ${w.notes?.length ? html`<ul class="notes">${w.notes.map((n) => html`<li>${n}</li>`)}</ul>` : ""}
+        <div class="card ratingcard">${ratingBadge(w.rating)}<div><div class="k">Collector's rating</div><div class="v">${d.rating_legend[w.rating]}</div></div></div>
+        <div class="card">
+          <dl class="specs">
+            <dt>Brand</dt><dd><a href="#/?brand=${encodeURIComponent(w.brand)}">${w.brand}</a></dd>
+            <dt>Model</dt><dd>${specs.model || w.model}</dd>
+            <dt>Year</dt><dd>${specs.year || w.year}</dd>
+            <dt>Caliber</dt><dd>${specs.caliber || w.caliber}</dd>
+            <dt>Movement</dt><dd>${w.type}</dd>
+            ${details.length ? html`<dt>Details</dt><dd>${details.map((x) => html`<span class="sub">${x}</span>`)}</dd>` : ""}
+          </dl>
+        </div>
+        ${links.length ? html`<div class="card"><div class="card-head"><h3>Links & references</h3></div><ul class="links">
+          ${links.map(linkItem)}
+        </ul></div>` : ""}
+        <div class="row"><button class="btn btn-sm" data-action="share">⧉ Copy link</button>${page?.meta?.source?.modified ? html`<span class="muted tiny">Write-up last updated ${page.meta.source.modified}</span>` : ""}</div>
+      </aside>
+    </div>
+    ${page && page.html.trim() ? html`<article class="article prose">${raw(page.html)}</article>` : ""}
+    ${sameBrand.length ? html`<div class="section-title"><h2>More ${w.brand}</h2><a href="#/?brand=${encodeURIComponent(w.brand)}">See all ${sameBrand.length + 1} →</a></div>
+      <div class="rail">${sameBrand.sort(SORTS.oldest.fn).map(watchCard)}</div>` : ""}
+    ${sameCal.length ? html`<div class="section-title"><h2>Same caliber, other brands</h2></div><div class="rail">${sameCal.map(watchCard)}</div>` : ""}
+  `);
+  bindGallery(imgs, title(w));
+  bindProse();
+  main().addEventListener("click", (e) => { if (e.target.closest("[data-action=share]")) copyLink(); });
+}
+
+function linkItem(l) {
+  const ext = /^https?:/.test(l.url);
+  const ic = l.kind === "search" ? "⌕" : l.kind === "reference" ? "⚙" : ext ? "↗" : l.url.endsWith(".pdf") ? "▤" : "→";
+  return html`<li><a href="${l.url}" ${ext || l.url.startsWith("media/") ? raw('target="_blank" rel="noopener"') : ""}><span class="ic">${ic}</span><span>${l.label}</span><span class="h">${ext ? hostOf(l.url) : "on this site"}</span></a></li>`;
+}
+
+function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } }
+
+function bindGallery(imgs, alt) {
+  let cur = 0;
+  const show = (n) => {
+    cur = n;
+    const m = $(".gallery .main");
+    if (!m) return;
+    $("img", m).src = imgs[n];
+    const c = $(".count", m); if (c) c.textContent = `${n + 1} / ${imgs.length}`;
+    m.dataset.lb = n;
+    $$(".thumbs button").forEach((b) => b.setAttribute("aria-current", Number(b.dataset.thumb) === n));
+  };
+  $$(".thumbs button").forEach((b) => b.addEventListener("click", () => show(Number(b.dataset.thumb))));
+  $(".gallery .main")?.addEventListener("click", () => openLightbox(imgs, cur, alt, show));
+}
+
+function bindProse() {
+  $$(".prose .yt-play").forEach((b) => b.addEventListener("click", () => {
+    const id = b.closest("[data-yt]").dataset.yt;
+    const f = document.createElement("iframe");
+    f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1`;
+    f.allow = "autoplay; encrypted-media; picture-in-picture";
+    f.allowFullscreen = true;
+    f.title = b.getAttribute("aria-label") || "Video";
+    b.replaceWith(f);
+  }));
+  $$(".prose [data-pdf]").forEach((b) => b.addEventListener("click", () => openPdf(b.dataset.pdf, b.closest(".doc")?.querySelector("strong")?.textContent)));
+  const pics = $$(".prose img").filter((i) => !i.closest("a"));
+  pics.forEach((im, n) => { im.style.cursor = "zoom-in"; im.addEventListener("click", () => openLightbox(pics.map((p) => p.src), n, "")); });
+}
+
+// ------------------------------------------------------------------ sider (artikler + arkiv)
+async function renderPage([slug]) {
+  const d = state.data;
+  const slugs = d.pageBySlug;
+  const meta = slugs.get(slug);
+  if (!meta) return renderNotFound();
+  if (meta.watch) { location.replace(`#/w/${meta.watch}`); return; }
+  const page = await loadPage(slug);
+  const secs = sections();
+  if (meta.kind === "watch") {
+    const m = page.meta;
+    const s = m.specs || {};
+    const imgs = m.images || [];
+    const details = (s.details || "").split(" · ").filter(Boolean);
+    set(main(), html`
+      <div class="crumbs"><a href="#/archive">Archive</a><span>›</span><span>${m.title}</span></div>
+      <div class="detail">
+        <div class="gallery">
+          ${imgs.length ? html`<button class="main" data-lb="0" aria-label="Open image full screen">${img(imgs[0], m.title)}${imgs.length > 1 ? html`<span class="count">1 / ${imgs.length}</span>` : ""}</button>` : ""}
+          ${imgs.length > 1 ? html`<div class="thumbs">${imgs.map((src, n) => html`<button data-thumb="${n}" aria-current="${n === 0}">${img(src, "")}</button>`)}</div>` : ""}
+        </div>
+        <aside class="side">
+          <div class="titleblock"><span class="b">${s.brand}</span><h1>${m.title}</h1>
+            <div class="row"><span class="pill">Previously in the collection</span>${s.year ? html`<span class="pill">${s.year}</span>` : ""}</div></div>
+          <div class="card"><dl class="specs">
+            ${Object.entries(s).filter(([k]) => k !== "details").map(([k, v]) => html`<dt>${k[0].toUpperCase() + k.slice(1)}</dt><dd>${v}</dd>`)}
+            ${details.length ? html`<dt>Details</dt><dd>${details.map((x) => html`<span class="sub">${x}</span>`)}</dd>` : ""}
+          </dl></div>
+          ${m.links?.length ? html`<div class="card"><div class="card-head"><h3>Links & references</h3></div><ul class="links">
+            ${m.links.map(linkItem)}</ul></div>` : ""}
+        </aside>
+      </div>
+      ${page.html.trim() ? html`<article class="article prose">${raw(page.html)}</article>` : ""}
+    `);
+    bindGallery(imgs, m.title);
+  } else {
+    const sec = secs[meta.section];
+    const siblings = d.pages.filter((p) => p.kind === "article" && p.section === meta.section && p.slug !== slug);
+    set(main(), html`
+      <div class="crumbs"><a href="#/knowledge">Knowledge</a><span>›</span><a href="#/knowledge#${meta.section}">${sec?.title || meta.section}</a></div>
+      <article class="article prose solo">
+        <h1>${page.meta.title}</h1>
+        ${raw(page.html)}
+      </article>
+      ${siblings.length ? html`<div class="section-title"><h2>More in ${sec?.title || "this section"}</h2></div>
+        <div class="kgrid">${siblings.map((p) => html`<a class="linkcard" href="#/p/${p.slug}"><span class="lc-t">${p.title}</span><span class="lc-h">→</span></a>`)}</div>` : ""}
+    `);
+  }
+  bindProse();
+}
+
+// ------------------------------------------------------------------ tidslinje
+function renderTimeline() {
+  const d = state.data;
+  const by = new Map();
+  for (const w of d.watches) {
+    const k = decade(w);
+    if (!by.has(k)) by.set(k, []);
+    by.get(k).push(w);
+  }
+  const keys = [...by.keys()].sort((a, b) => a - b);
+  set(main(), html`
+    <div class="page-head" style="margin-bottom:18px"><h1>Timeline</h1>
+      <p class="muted" style="margin-top:6px">${d.watches.length} watches across ${keys.length} decades – from wartime manual winders through the electric and tuning-fork era to today's homages.</p></div>
+    <div class="card card-pad">
+      ${keys.map((k) => {
+        const ws = by.get(k).sort(SORTS.oldest.fn);
+        const mix = d.types.map((t) => [t, ws.filter((w) => w.type === t).length]).filter(([, n]) => n);
+        return html`<section class="decade" id="d${k}">
+          <div><a href="#/?era=${k}" class="y" style="text-decoration:none">${k}s<small>${plural(ws.length, "watch", "watches")}</small></a>
+            <div class="stacked" title="${mix.map(([t, n]) => `${t}: ${n}`).join(", ")}">${mix.map(([t, n]) => html`<span class="${tcls(t)}" style="flex:${n};background:var(--c)"></span>`)}</div></div>
+          <div class="dstrip">${ws.map((w) => html`<a href="#/w/${w.id}" title="${title(w)} (${w.year})">${img(thumb(w), title(w))}<div class="c"><b>${w.brand}</b>${w.model || w.caliber}</div></a>`)}</div>
+        </section>`;
+      })}
+    </div>
+  `);
+  state.lastList = [...d.watches].sort(SORTS.oldest.fn).map((w) => w.id);
+}
+
+// ------------------------------------------------------------------ mærker
+function renderBrands() {
+  const d = state.data;
+  const groups = d.brands.map((b) => {
+    const ws = d.watches.filter((w) => w.brand === b);
+    return { b, ws, best: ws.map((w) => w.rating).sort((x, y) => RANK[x] - RANK[y])[0], from: Math.floor(Math.min(...ws.map((w) => w.year_sort || 9999)) / 10) * 10 };
+  }).sort((a, b) => b.ws.length - a.ws.length || a.b.localeCompare(b.b));
+  const max = groups[0].ws.length;
+  const types = d.types.map((t) => [t, d.watches.filter((w) => w.type === t).length]).filter(([, n]) => n);
+  set(main(), html`
+    <div style="margin-bottom:18px"><h1>Brands</h1><p class="muted" style="margin-top:6px">${d.brands.length} brands. Certina and Seiko lead the way.</p></div>
+    <div class="hero" style="grid-template-columns:1fr 1fr">
+      <div class="card card-pad"><h3 style="margin-bottom:12px">Largest brands</h3><div class="bars">
+        ${groups.slice(0, 8).map((g) => html`<a class="barrow" href="#/?brand=${encodeURIComponent(g.b)}" style="text-decoration:none;color:inherit"><span>${g.b}</span><span class="bar"><span style="width:${(g.ws.length / max) * 100}%"></span></span><span class="muted">${g.ws.length}</span></a>`)}
+      </div></div>
+      <div class="card card-pad"><h3 style="margin-bottom:12px">Movements</h3><div class="bars">
+        ${types.map(([t, n]) => html`<a class="barrow ${tcls(t)}" href="#/?type=${encodeURIComponent(t)}" style="text-decoration:none;color:inherit"><span>${t}</span><span class="bar"><span style="width:${(n / types[0][1]) * 100}%"></span></span><span class="muted">${n}</span></a>`)}
+      </div></div>
+    </div>
+    <div class="toolbar card" style="position:static;border-radius:10px;margin-bottom:14px"><input class="search" type="search" placeholder="Filter brands…" id="bfilter" aria-label="Filter brands"></div>
+    <div class="bgrid" id="bgrid">
+      ${groups.map((g) => html`<a class="card bcard" href="#/?brand=${encodeURIComponent(g.b)}" data-name="${norm(g.b)}">
+        <div><div class="n">${g.b}</div><div class="c">${plural(g.ws.length, "watch", "watches")} · since ${g.from}s</div></div>
+        <div class="mosaic">${g.ws.slice(0, 3).map((w) => img(thumb(w), ""))}</div>
+      </a>`)}
+    </div>
+  `);
+  $("#bfilter").addEventListener("input", (e) => {
+    const q = norm(e.target.value);
+    $$("#bgrid .bcard").forEach((c) => (c.hidden = !c.dataset.name.includes(q)));
+  });
+}
+
+// ------------------------------------------------------------------ viden
+function renderKnowledge() {
+  const d = state.data;
+  const site = d.site;
+  const archive = d.pages.filter((p) => p.kind === "watch" && !p.watch);
+  set(main(), html`
+    <div style="margin-bottom:18px"><h1>Knowledge</h1><p class="muted" style="margin-top:6px">Articles, manuals and references collected over the years – history, movements, repair and dating.</p></div>
+    <div class="projects">
+      ${(site.projects || []).map((p) => html`<a class="card proj" href="${p.url}" target="_blank" rel="noopener"><span class="pill pill-gold" style="justify-self:start">Interactive</span><h3>${p.title} ↗</h3><p class="muted small">${p.text}</p></a>`)}
+      ${(site.tips || []).map((t) => html`<div class="card tip"><h3>⚠ ${t.title}</h3><p class="muted small" style="margin-top:6px">${t.text}</p><ol class="small">${t.steps.map((s) => html`<li>${s}</li>`)}</ol></div>`)}
+    </div>
+    <div class="section-title"><h2>Library</h2></div>
+    <div class="kgrid">
+      ${(site.sections || []).map((s) => {
+        const items = d.pages.filter((p) => p.kind === "article" && p.section === s.id);
+        if (!items.length) return "";
+        return html`<section class="card ksec" id="${s.id}"><h2>${s.title}</h2><p class="muted small">${s.text}</p>
+          <ul>${items.map((p) => html`<li><a href="#/p/${p.slug}">${p.title}</a></li>`)}</ul></section>`;
+      })}
+      <section class="card ksec"><h2>Archive</h2><p class="muted small">${archive.length} watches that have passed through the collection – each with its original write-up.</p>
+        <a class="btn" href="#/archive" style="justify-self:start">Browse the archive →</a></section>
+      <section class="card ksec"><h2>Links</h2><p class="muted small">Market places, strap shops, forums and brand directories.</p>
+        <a class="btn" href="#/links" style="justify-self:start">See all links →</a></section>
+    </div>
+  `);
+  const anchor = location.hash.split("#")[2];
+  if (anchor) document.getElementById(anchor)?.scrollIntoView();
+}
+
+function renderArchive() {
+  const d = state.data;
+  const pages = d.pages.filter((p) => p.kind === "watch" && !p.watch)
+    .sort((a, b) => (a.specs.brand || "").localeCompare(b.specs.brand || "") || a.title.localeCompare(b.title));
+  set(main(), html`
+    <div style="margin-bottom:18px"><h1>Archive</h1><p class="muted" style="margin-top:6px">${pages.length} watches previously in the collection – sold, traded or gifted, but not forgotten.</p></div>
+    <div class="card"><div class="wgrid">${pages.map(pageCard)}</div></div>
+  `);
+}
+
+function renderLinks() {
+  const groups = state.data.resources;
+  set(main(), html`
+    <div style="margin-bottom:18px"><h1>Links</h1><p class="muted" style="margin-top:6px">Hand-picked places to buy, learn and look up watches.</p></div>
+    ${groups.map((g) => html`<div class="section-title"><h2>${g.title}</h2><span class="muted small">${g.items.length}</span></div>
+      <div class="rgrid">${g.items.map((it) => html`<a class="linkcard" href="${it.url}" target="_blank" rel="noopener"><span class="lc-t">${it.name}</span>${it.note ? html`<span class="small muted">${it.note}</span>` : ""}<span class="lc-h">${hostOf(it.url)} ↗</span></a>`)}</div>`)}
+  `);
+}
+
+function renderAbout() {
+  set(main(), html`<article class="article prose" style="margin-top:0">
+    <h1>About this site</h1>
+    <p>${state.data.site.intro}</p>
+    <p>The site was rebuilt in 2026 from WordPress into a fast, static site. All content – the collection, every write-up and every photo – lives as plain data (YAML and Markdown) in a GitHub repository, and the site is rebuilt and published automatically on every change.</p>
+    <p>Tip: press <kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> anywhere to search, and use <kbd>←</kbd> <kbd>→</kbd> to step through watches.</p>
+  </article>`);
+}
+
+function renderNotFound() {
+  set(main(), html`<div class="card empty"><h2>This page has stopped</h2><p class="muted">We couldn't find it. <a href="#/">Back to the collection</a> or press <kbd>⌘K</kbd> to search.</p></div>`);
+}
+
+// ------------------------------------------------------------------ overlays
+function openOverlay(content, cls = "") {
+  closeOverlay();
+  const o = document.createElement("div");
+  o.className = "overlay " + cls;
+  o.setAttribute("role", "dialog");
+  o.setAttribute("aria-modal", "true");
+  o.innerHTML = fmt(content);
+  o.addEventListener("click", (e) => { if (e.target === o || e.target.closest("[data-close]")) closeOverlay(); });
+  $("#overlay-root").append(o);
+  openOverlay.prevFocus = document.activeElement;
+  document.body.style.overflow = "hidden";
+  return o;
+}
+function closeOverlay() {
+  const o = $("#overlay-root .overlay");
+  if (!o) return;
+  o.remove();
+  document.body.style.overflow = "";
+  openOverlay.prevFocus?.focus?.();
+}
+
+function openLightbox(imgs, start, alt, onChange) {
+  let n = start;
+  const o = openOverlay(html`<figure><img src="${imgs[n]}" alt="${alt}"><figcaption>${n + 1} / ${imgs.length}</figcaption></figure>
+    <button class="lb-btn lb-close" data-close aria-label="Close">✕</button>
+    ${imgs.length > 1 ? html`<button class="lb-btn lb-prev" aria-label="Previous image">‹</button><button class="lb-btn lb-next" aria-label="Next image">›</button>` : ""}`, "lightbox");
+  const go = (d) => {
+    n = (n + d + imgs.length) % imgs.length;
+    $("img", o).src = imgs[n];
+    $("figcaption", o).textContent = `${n + 1} / ${imgs.length}`;
+    onChange?.(n);
+  };
+  $(".lb-prev", o)?.addEventListener("click", () => go(-1));
+  $(".lb-next", o)?.addEventListener("click", () => go(1));
+  o.dataset.kind = "lightbox";
+  o._go = go;
+  $(".lb-close", o).focus();
+}
+
+function openPdf(url, name) {
+  const o = openOverlay(html`<div class="pdfview"><div class="card-head"><strong>${name || "Document"}</strong><span class="spacer"></span>
+    <a class="btn btn-sm" href="${url}" target="_blank" rel="noopener">Open in new tab</a><button class="btn btn-sm btn-ghost" data-close>Close</button></div>
+    <iframe src="${url}" title="${name || "PDF"}"></iframe></div>`);
+  o.style.placeItems = "center";
+}
+
+// ------------------------------------------------------------------ kommandopalette
+function searchItems() {
+  if (searchItems.cache) return searchItems.cache;
+  const d = state.data;
+  const items = [];
+  for (const w of d.watches) items.push({ kind: "Watch", t: title(w), s: `${w.year} · ${w.caliber} · ${w.type}`, href: `#/w/${w.id}`, img: thumb(w),
+    hay: norm([w.brand, w.model, w.year, w.caliber, w.type, ...(w.notes || [])].join(" ")), boost: 3 - RANK[w.rating] * 0.5 });
+  for (const b of d.brands) items.push({ kind: "Brand", t: b, s: plural(d.watches.filter((w) => w.brand === b).length, "watch", "watches"), href: `#/?brand=${encodeURIComponent(b)}`, icon: "◎", hay: norm(b), boost: 4 });
+  for (const p of d.pages) {
+    if (p.watch) continue;
+    items.push(p.kind === "watch"
+      ? { kind: "Archive", t: p.title, s: [p.specs.year, p.specs.caliber].filter(Boolean).join(" · "), href: `#/p/${p.slug}`, img: p.thumb, hay: norm(`${p.title} ${p.specs.caliber || ""} ${p.specs.year || ""}`), boost: 0 }
+      : { kind: "Article", t: p.title, s: p.excerpt, href: `#/p/${p.slug}`, icon: "¶", hay: norm(`${p.title} ${p.excerpt}`), boost: 2 });
+  }
+  const cals = new Map();
+  for (const w of d.watches) { const k = w.caliber; cals.set(k, (cals.get(k) || 0) + 1); }
+  for (const [c, n] of cals) items.push({ kind: "Caliber", t: c, s: plural(n, "watch", "watches"), href: `#/?q=${encodeURIComponent(c)}`, icon: "⚙", hay: norm(c), boost: 1 });
+  for (const [h, t] of [["#/timeline", "Timeline"], ["#/brands", "Brands"], ["#/knowledge", "Knowledge"], ["#/archive", "Archive"], ["#/links", "Links"], ["#/?rating=%2BA", "Masterpieces (+A)"]])
+    items.push({ kind: "Go to", t, s: "", href: h, icon: "→", hay: norm(t), boost: 5 });
+  return (searchItems.cache = items);
+}
+
+function runSearch(q) {
+  const toks = norm(q).split(/\s+/).filter(Boolean);
+  if (!toks.length) return searchItems().filter((i) => i.kind === "Go to").concat(searchItems().filter((i) => i.kind === "Watch" && i.boost >= 3).slice(0, 6));
+  const out = [];
+  for (const it of searchItems()) {
+    if (!toks.every((t) => it.hay.includes(t))) continue;
+    const tt = norm(it.t);
+    const score = it.boost + (tt.startsWith(toks[0]) ? 6 : 0) + (tt.includes(toks.join(" ")) ? 3 : 0) - tt.length / 60;
+    out.push([score, it]);
+  }
+  return out.sort((a, b) => b[0] - a[0]).slice(0, 40).map(([, it]) => it);
+}
+
+function openPalette() {
+  const o = openOverlay(html`<div class="palette" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+    <input type="text" placeholder="Search watches, brands, calibers, articles…" aria-label="Search" aria-controls="pal-list" autocomplete="off">
+    <ul id="pal-list" role="listbox"></ul>
+    <div class="hint"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>esc</kbd> close</span></div>
+  </div>`);
+  const input = $("input", o);
+  const ul = $("ul", o);
+  let sel = 0, res = [];
+  const draw = () => {
+    res = runSearch(input.value);
+    sel = Math.min(sel, Math.max(res.length - 1, 0));
+    let last = "";
+    set(ul, res.length ? res.map((it, i) => {
+      const g = it.kind !== last ? html`<li class="group" role="presentation">${it.kind}</li>` : "";
+      last = it.kind;
+      return html`${g}<li role="option" aria-selected="${i === sel}"><a href="${it.href}" data-i="${i}" aria-selected="${i === sel}">
+        ${it.img ? img(it.img, "") : html`<span class="pic">${it.icon || "•"}</span>`}
+        <span><div class="t">${it.t}</div>${it.s ? html`<div class="s">${it.s}</div>` : ""}</span><span class="k">${it.kind}</span></a></li>`;
+    }) : html`<li class="group">No results</li>`);
+    $(`a[data-i="${sel}"]`, ul)?.scrollIntoView({ block: "nearest" });
+  };
+  input.addEventListener("input", () => { sel = 0; draw(); });
+  input.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { sel = Math.min(sel + 1, res.length - 1); draw(); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { sel = Math.max(sel - 1, 0); draw(); e.preventDefault(); }
+    else if (e.key === "Enter" && res[sel]) { e.preventDefault(); closeOverlay(); location.hash = res[sel].href; }
+  });
+  ul.addEventListener("click", (e) => { if (e.target.closest("a")) closeOverlay(); });
+  draw();
+  input.focus();
+}
+
+// ------------------------------------------------------------------ globale genveje
+document.addEventListener("keydown", (e) => {
+  const o = $("#overlay-root .overlay");
+  if (e.key === "Escape" && o) { closeOverlay(); return; }
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); o ? closeOverlay() : openPalette(); return; }
+  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement?.tagName);
+  if (o?._go && (e.key === "ArrowLeft" || e.key === "ArrowRight")) { o._go(e.key === "ArrowLeft" ? -1 : 1); return; }
+  if (o || typing) return;
+  if (e.key === "/") { e.preventDefault(); openPalette(); return; }
+  if (location.hash.startsWith("#/w/") && (e.key === "ArrowLeft" || e.key === "ArrowRight")) {
+    const a = $$(".pager a")[e.key === "ArrowLeft" ? 0 : 1];
+    if (a?.getAttribute("href")) location.hash = a.getAttribute("href");
+  }
+});
+
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("[data-action]");
+  if (!a) return;
+  if (a.dataset.action === "palette") openPalette();
+  if (a.dataset.action === "theme") {
+    const root = document.documentElement;
+    const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    try { localStorage.setItem("wo-theme", root.dataset.theme); } catch {}
+  }
+});
+$(".navtoggle").addEventListener("click", (e) => {
+  const nav = $("#mainnav");
+  nav.classList.toggle("open");
+  e.currentTarget.setAttribute("aria-expanded", nav.classList.contains("open"));
+});
+
+// ------------------------------------------------------------------ start
+window.addEventListener("hashchange", () => { if (location.hash !== state.route) route(); });
+loadData().then(route).catch((e) => set(main(), html`<div class="card empty"><h2>Could not load the collection</h2><p class="muted">${e.message}</p></div>`));

@@ -1,0 +1,181 @@
+"""Bygger det statiske site til _site/ (GitHub Pages).
+
+Output:
+  index.html, app.css, app.js       – frontend (fra site/, vanilla JS, ingen bundler)
+  data/index.json                   – samling, sideoversigt, ressourcer, site-tekster, facetter
+  data/pages/<slug>.json            – renderet HTML pr. side (hentes ved behov)
+  media/...                         – originaler (≤1400 px) + thumbs/*.webp (480 px)
+  404.html, robots.txt, sitemap.txt
+
+Bygget er deterministisk: samme indhold giver samme output (testes).
+"""
+from __future__ import annotations
+
+import html
+import json
+import re
+import shutil
+from pathlib import Path
+
+import markdown
+from PIL import Image, ImageOps
+
+from . import content as C
+
+THUMB = 480
+SITE_URL = "https://jaisper.github.io/WatchOut/"
+EMBED_HOSTS = ("jaisper.github.io",)
+
+_STANDALONE_RE = re.compile(r'<p>\s*<a href="([^"]+)">([^<]+)</a>\s*</p>')
+_YT_RE = re.compile(r"(?:youtube\.com/(?:embed/|watch\?v=)|youtu\.be/)([\w-]{6,})")
+
+
+def thumb_rel(rel: str) -> str:
+    """media/2019/05/x.jpg -> media/thumbs/2019/05/x.webp"""
+    p = Path(rel)
+    return str(Path("media/thumbs", *p.parts[1:]).with_suffix(".webp"))
+
+
+def make_thumb(src: Path, dest: Path) -> None:
+    if dest.exists() and dest.stat().st_mtime >= src.stat().st_mtime:
+        return
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    im = ImageOps.exif_transpose(Image.open(src))
+    w, h = im.size
+    s = min(w, h)  # kvadratisk beskæring omkring midten (urskiven)
+    im = im.crop(((w - s) // 2, (h - s) // 2, (w - s) // 2 + s, (h - s) // 2 + s))
+    im.thumbnail((THUMB, THUMB))
+    im.convert("RGB").save(dest, "WEBP", quality=78, method=6)
+
+
+def _host(url: str) -> str:
+    m = re.match(r"https?://(?:www\.)?([^/]+)", url)
+    return m.group(1) if m else url
+
+
+def enhance(body_html: str) -> str:
+    """Gør selvstændige links til rige blokke: YouTube (klik-for-at-afspille), PDF, egne embeds og linkkort."""
+
+    def repl(m: re.Match) -> str:
+        url, label = html.unescape(m.group(1)), html.unescape(m.group(2)).strip()
+        e = html.escape
+        yt = _YT_RE.search(url)
+        if yt:
+            vid = yt.group(1)
+            return (f'<figure class="embed yt" data-yt="{e(vid)}"><button type="button" class="yt-play" '
+                    f'aria-label="Play video: {e(label)}" style="background-image:url(https://i.ytimg.com/vi/{e(vid)}/hqdefault.jpg)">'
+                    f'<span class="yt-icon" aria-hidden="true"></span></button>'
+                    f'<figcaption><a href="https://www.youtube.com/watch?v={e(vid)}" target="_blank" rel="noopener">{e(label)} ↗</a></figcaption></figure>')
+        if url.lower().endswith(".pdf"):
+            name = label.removesuffix(".pdf").replace("_", " ").replace("-", " ")
+            return (f'<div class="doc"><span class="doc-ic" aria-hidden="true">PDF</span><div class="doc-t"><strong>{e(name)}</strong>'
+                    f'<span class="muted small">{e(_host(url)) if url.startswith("http") else "PDF document"}</span></div>'
+                    f'<a class="btn btn-sm" href="{e(url)}" target="_blank" rel="noopener">Open</a>'
+                    f'<button type="button" class="btn btn-sm btn-ghost" data-pdf="{e(url)}">Preview</button></div>')
+        if url.startswith("http") and _host(url) in EMBED_HOSTS:
+            return (f'<figure class="embed frame"><iframe src="{e(url)}" title="{e(label)}" loading="lazy" allowfullscreen></iframe>'
+                    f'<figcaption><a href="{e(url)}" target="_blank" rel="noopener">Open “{e(label)}” in a new tab ↗</a></figcaption></figure>')
+        if url.startswith("http"):
+            return (f'<a class="linkcard" href="{e(url)}" target="_blank" rel="noopener"><span class="lc-t">{e(label)}</span>'
+                    f'<span class="lc-h">{e(_host(url))} ↗</span></a>')
+        return m.group(0)
+
+    return _STANDALONE_RE.sub(repl, body_html)
+
+
+def render_body(md_text: str) -> str:
+    out = markdown.markdown(md_text, extensions=["tables", "sane_lists"], output_format="html")
+    out = out.replace('href="../../#/"', 'href="#/"')
+    out = re.sub(r'(href|src)="\.\./\.\./(media/[^"]+)"', r'\1="\2"', out)
+    out = re.sub(r'href="([a-z0-9-]+)\.md"', r'href="#/p/\1"', out)
+    out = re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', out)
+    out = re.sub(r"<img ", '<img loading="lazy" ', out)
+    out = re.sub(r"<table>", '<div class="tablewrap"><table>', out).replace("</table>", "</table></div>")
+    return enhance(out)
+
+
+def excerpt(md_text: str, n: int = 220) -> str:
+    t = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", md_text)
+    t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", t)
+    t = re.sub(r"[#*_>`|-]+", " ", t)
+    t = re.sub(r"\s+", " ", t).strip()
+    return t if len(t) <= n else t[: n - 1].rsplit(" ", 1)[0] + "…"
+
+
+def build_index(c: C.Content) -> dict:
+    by_page = {w["page"]: w["id"] for w in c.watches if w.get("page")}
+    pages = []
+    for slug, p in c.pages.items():
+        imgs = p.meta.get("images") or []
+        pages.append({
+            "slug": slug,
+            "title": p.title,
+            "kind": p.kind,
+            "section": p.meta.get("section"),
+            "specs": p.meta.get("specs") or {},
+            "image": imgs[0] if imgs else None,
+            "thumb": thumb_rel(imgs[0]) if imgs else None,
+            "watch": by_page.get(slug),  # id i samlingen, hvis uret stadig er i samlingen
+            "excerpt": excerpt(p.body),
+            "modified": (p.meta.get("source") or {}).get("modified"),
+        })
+    pages.sort(key=lambda x: x["title"].lower())
+    watches = []
+    for w in c.watches:
+        page = c.pages.get(w.get("page") or "")
+        imgs = list((page.meta.get("images") if page else None) or [])
+        if w.get("image") and w["image"] not in imgs:
+            imgs.insert(0, w["image"])
+        watches.append({**w, "thumb": thumb_rel(w["image"]) if w.get("image") else None,
+                        "images": imgs, "specs": (page.meta.get("specs") if page else None) or {},
+                        "links": (page.meta.get("links") if page else None) or []})
+    return {
+        "site": c.site,
+        "rating_legend": c.collection.get("rating_legend", {}),
+        "ratings": C.RATINGS,
+        "types": C.TYPES,
+        "watches": watches,
+        "pages": pages,
+        "resources": c.resources.get("groups", []),
+    }
+
+
+def build(out: Path, root: Path = C.ROOT) -> dict:
+    c = C.load(root)
+    errs = C.validate(c)
+    if errs:
+        raise SystemExit("Indholdet er ugyldigt:\n  " + "\n  ".join(errs))
+
+    out.mkdir(parents=True, exist_ok=True)
+    for f in ("index.html", "app.css", "app.js"):
+        shutil.copy2(root / "site" / f, out / f)
+    shutil.copy2(root / "site" / "index.html", out / "404.html")
+    (out / ".nojekyll").write_text("")
+
+    # medier: kopiér + thumbnails
+    media_out = out / "media"
+    for src in sorted((root / "media").rglob("*")):
+        if src.is_file():
+            dest = media_out / src.relative_to(root / "media")
+            if not dest.exists() or dest.stat().st_size != src.stat().st_size:
+                dest.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copy2(src, dest)
+    index = build_index(c)
+    needed = {w["image"] for w in c.watches if w.get("image")} | {p["image"] for p in index["pages"] if p["image"]}
+    for w in index["watches"]:
+        needed.update(w["images"])
+    for rel in sorted(needed):
+        if rel.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
+            make_thumb(root / rel, out / thumb_rel(rel))
+
+    data = out / "data"
+    (data / "pages").mkdir(parents=True, exist_ok=True)
+    (data / "index.json").write_text(json.dumps(index, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+    for slug, p in c.pages.items():
+        payload = {"slug": slug, "meta": p.meta, "html": render_body(p.body)}
+        (data / "pages" / f"{slug}.json").write_text(json.dumps(payload, ensure_ascii=False, sort_keys=True), encoding="utf-8")
+
+    urls = [SITE_URL] + [f"{SITE_URL}#/w/{w['id']}" for w in c.watches] + [f"{SITE_URL}#/p/{s}" for s in c.pages]
+    (out / "sitemap.txt").write_text("\n".join(urls) + "\n")
+    (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.txt\n")
+    return {"watches": len(c.watches), "pages": len(c.pages), "thumbs": len(needed)}

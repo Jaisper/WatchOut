@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Watch Out · A world of watches</title>
+  <meta name="description" content="A private collector's watch collection – vintage Certina, Seiko, Omega and more – with articles on movements, history and repair.">
+  <meta name="theme-color" content="#12202e">
+  <script>
+    // Tema sættes før CSS for at undgå blink.
+    (function () { try { var t = localStorage.getItem("wo-theme"); if (t) document.documentElement.dataset.theme = t; } catch (e) {} })();
+  </script>
+  <link rel="stylesheet" href="app.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2312202e'/%3E%3Ccircle cx='16' cy='16' r='10' fill='none' stroke='%23c9a35b' stroke-width='2.2'/%3E%3Cpath d='M16 9.5V16l4.5 3' fill='none' stroke='%23f6f4ef' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="Watch Out – collection">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="30" height="30"><circle cx="16" cy="16" r="11" fill="none" stroke="currentColor" stroke-width="2.2"/><g stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M16 6.5v2M16 23.5v2M6.5 16h2M23.5 16h2"/></g><path class="hand-h" d="M16 16V10.5" stroke="#f6f4ef" stroke-width="2.2" stroke-linecap="round"/><path class="hand-m" d="M16 16l5 3" stroke="#f6f4ef" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="16" r="1.6" fill="currentColor"/></svg>
+      </span>
+      <span class="brand-text"><span>Watch Out</span><span class="brand-sub">A world of watches</span></span>
+    </a>
+    <button class="navtoggle" aria-expanded="false" aria-controls="mainnav" aria-label="Menu">☰</button>
+    <nav class="mainnav" id="mainnav" aria-label="Main">
+      <a href="#/" data-nav="collection">Collection</a>
+      <a href="#/timeline" data-nav="timeline">Timeline</a>
+      <a href="#/brands" data-nav="brands">Brands</a>
+      <a href="#/knowledge" data-nav="knowledge">Knowledge</a>
+      <a href="#/archive" data-nav="archive">Archive</a>
+      <a href="#/links" data-nav="links">Links</a>
+    </nav>
+    <button class="searchbtn" data-action="palette" aria-label="Search (Ctrl+K)">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Search</span><kbd>⌘K</kbd>
+    </button>
+    <button class="iconbtn" data-action="theme" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg>
+    </button>
+  </header>
+  <main id="main" tabindex="-1"><div class="loading"><span class="spinner" aria-hidden="true"></span>Winding up…</div></main>
+  <footer class="footer">
+    <span>Watch Out · a private collector's treasures</span>
+    <span class="spacer"></span>
+    <a href="#/about">About this site</a>
+    <a href="https://github.com/Jaisper/WatchOut" target="_blank" rel="noopener">Source on GitHub</a>
+  </footer>
+  <div id="overlay-root"></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">This site needs JavaScript to browse the collection.</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+groups:
+- id: markets
+  title: Watch markets & straps
+  items:
+  - name: Cheapestnatostraps
+    url: https://www.cheapestnatostraps.com/
+    note: What can you say.. cheapest on both nato and leather ! And they have Kvarnsjö!
+  - name: Chrono24
+    url: https://www.chrono24.com/
+    note: THE marketplace for watches
+  - name: Catawiki
+    url: https://www.catawiki.com/c/333-watches
+    note: Auction site
+  - name: FindUret
+    url: https://www.finduret.dk/
+    note: DK search site
+  - name: Henry’s
+    url: https://www.henrys.de/index.php?pc=catalog&rt=av&spc=list&tid=37&bg=06.01.20%252017.00&terms=on&pg=1
+    note: DE auction site
+  - name: Kaplans
+    url: https://www.kaplans.se/en
+    note: Swedish auction site, many watches
+  - name: Russian-watches
+    url: https://www.russian-watches.info/category/russian-vintage-watches/
+    note: Russian watches, many vintage, this is awesome !
+  - name: Studio Tokei
+    url: https://studiotokei.com/
+    note: Seiko and Citizen vintage, from NL
+  - name: Timefactors
+    url: https://www.timefactors.com/
+    note: Eddie’s place.. his Nato straps are a favourite of mine
+  - name: Uhrenbandversand
+    url: https://www.uhrenarmband-versand.de/shop-Uhrenbandversand.html
+    note: German web site. ALL in straps and also various tools and accessories
+  - name: Vintageseiko
+    url: https://vintageseiko.nl/
+    note: Great Dutch site with many vintage Seikos – and more
+  - name: Watch tools
+    url: http://www.watch-tools.de/
+    note: German web site with tools and supplies
+  - name: Watchband24
+    url: https://www.watchband24.de/bak4el9r0qdrkgfn152q89o9r2,3,1,1,3120,0,Reptiles_Exotic.html
+    note: Watch bands
+  - name: Watch Charts
+    url: https://watchcharts.com/watch/18656/seiko-automatic-world-time-6117-6010
+    note: Watch prices on used watches
+  - name: Web-horloger
+    url: https://www.web-horloger.fr/
+    note: French web site with tools and supplies
+  - name: Den Blå Avis
+    url: https://www.dba.dk/
+    note: Danish version of ebay
+  - name: ebay
+    url: https://www.ebay.com/
+    note: ebay.com – the Original
+  - name: Lauritz
+    url: https://www.lauritz.com/da/auktioner/ure/c45/?FLId=1
+    note: Danish auction site, also auctions in Sweden and Germany
+  - name: Wrist Chronology
+    url: http://www.wristchronology.com/k%C3%B8b-vintage-ur/vintage-watches/tissot/
+    note: Great site with sale of vintage watches
+- id: links
+  title: Recommended sites
+  items:
+  - name: electric-watches.co.uk
+    url: http://electric-watches.co.uk/
+    note: Great web site dedicated to Electric watches
+  - name: explainthatstuff.com
+    url: https://www.explainthatstuff.com/quartzclockwatch.html
+    note: How quartz clocks work
+  - name: elitetimepieces.com
+    url: http://www.elitetimepieces.com/research.html
+    note: Serial number/year on many brands
+  - name: watchspace.co.uk
+    url: https://watchspace.co.uk/about/
+    note: A fellow watch fans web pages – great ! – see e.g links to serial nr/years
+  - name: omegaforums.net
+    url: https://omegaforums.net/
+    note: Omega Forum
+  - name: theseikoguy.com
+    url: https://www.theseikoguy.com/
+    note: The Seiko guy – great site
+  - name: plus9time.com
+    url: https://www.plus9time.com/
+    note: Seiko and other Japanese watches
+  - name: watchhunter.org
+    url: https://www.watchhunter.org/watch-catalog-reference-library/seiko-watch-catalog-pdf-library
+    note: Seiko catalogues from 66’ up to today!
+  - name: timeline.watch
+    url: https://www.timeline.watch/?year_filter=1971
+    note: Dan Henry, collector, great watch timeline
+  - name: watkinsr.id.au
+    url: https://www.watkinsr.id.au/index.html
+    note: A watch nerds place; this is low level!
+- id: brands
+  title: Brand directories
+  items:
+  - name: Watchuseek
+    url: https://www.watchuseek.com/site/brandslist.htm
+  - name: H. Moser & Cie
+    url: https://www.h-moser.com/en/
+  - name: Schaumburg Watch
+    url: http://www.schaumburgwatch.com/
+  - name: en.wikipedia.org
+    url: https://en.wikipedia.org/wiki/List_of_watch_manufacturers
+  - name: watch-wiki.net
+    url: https://www.watch-wiki.net/index.php?title=Main_Page
