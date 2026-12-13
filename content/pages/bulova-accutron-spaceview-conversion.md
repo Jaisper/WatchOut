@@ -4,10 +4,9 @@ kind: watch
 specs:
   brand: Bulova
   model: Accutron Spaceview · (conversion model – not org.)
-  year: 1963 (M3)
+  year: '1963 (M3)'
   caliber: Cal 214
-  details: Size 34/xx/18 (w/h/lugs mm) · Battery SR936SW – downside up! · Accutron 214 may be set only by turning · the hands
-    in a forward direction. · 11.352.960.000 beats pr. year.
+  details: Size 34/xx/18 (w/h/lugs mm) · Battery SR936SW – downside up! · Accutron 214 may be set only by turning · the hands in a forward direction. · 11.352.960.000 beats pr. year.
 links:
 - label: Cal 214
   url: https://ranfft.org/caliber/1484-Bulova-214
