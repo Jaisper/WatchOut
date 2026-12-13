@@ -1,7 +1,6 @@
 ---
 title: How does a Mechanical Watch work ?
 kind: article
-section: history
 source:
   wordpress_id: 46
   url: https://watchout.onlinewebshop.net/home/my-collection/other-links-2/other-links/

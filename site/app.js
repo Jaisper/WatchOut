@@ -49,7 +49,7 @@ const rcls = (r) => "r-" + (r === "+A" ? "plusA" : r);
 const decade = (w) => (w.year_sort == null ? null : Math.floor(w.year_sort / 10) * 10);
 const title = (w) => [w.brand, w.model].filter(Boolean).join(" ");
 const thumb = (w) => w.thumb || w.image;
-const sections = () => Object.fromEntries((state.data.site.sections || []).map((s) => [s.id, s]));
+const fmtSize = (b) => (b >= 1048576 ? `${(b / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(b / 1024))} KB`);
 
 async function loadData() {
   const res = await fetch("data/index.json");
@@ -103,9 +103,10 @@ const ROUTES = {
   p: renderPage,
   timeline: renderTimeline,
   brands: renderBrands,
-  knowledge: renderKnowledge,
+  library: renderLibrary,
+  knowledge: () => location.replace("#/library"), // gamle menupunkter (før specs/003)
+  links: () => location.replace("#/library/links"),
   archive: renderArchive,
-  links: renderLinks,
   about: renderAbout,
 };
 
@@ -218,7 +219,7 @@ function renderCollection(_, params) {
         <div class="row">
           <a class="btn btn-primary" href="#/?rating=%2BA">See the masterpieces</a>
           <a class="btn" href="#/timeline">Walk the timeline</a>
-          <a class="btn" href="#/knowledge">Read & learn</a>
+          <a class="btn" href="#/library">Read & learn</a>
         </div>
         <div class="kpis">
           <a class="kpi" href="#/"><div class="v">${ws.length}</div><div class="l">watches in the collection</div></a>
@@ -453,7 +454,7 @@ function bindGallery(imgs, alt) {
 }
 
 function bindProse() {
-  $$(".prose .yt-play").forEach((b) => b.addEventListener("click", () => {
+  $$("[data-yt] .yt-play").forEach((b) => b.addEventListener("click", () => {
     const id = b.closest("[data-yt]").dataset.yt;
     const f = document.createElement("iframe");
     f.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1`;
@@ -462,7 +463,7 @@ function bindProse() {
     f.title = b.getAttribute("aria-label") || "Video";
     b.replaceWith(f);
   }));
-  $$(".prose [data-pdf]").forEach((b) => b.addEventListener("click", () => openPdf(b.dataset.pdf, b.closest(".doc")?.querySelector("strong")?.textContent)));
+  $$("[data-pdf]").forEach((b) => b.addEventListener("click", () => openPdf(b.dataset.pdf, b.closest(".doc")?.querySelector("strong")?.textContent)));
   const pics = $$(".prose img").filter((i) => !i.closest("a"));
   pics.forEach((im, n) => { im.style.cursor = "zoom-in"; im.addEventListener("click", () => openLightbox(pics.map((p) => p.src), n, "")); });
 }
@@ -472,10 +473,10 @@ async function renderPage([slug]) {
   const d = state.data;
   const slugs = d.pageBySlug;
   const meta = slugs.get(slug);
+  if (!meta && d.redirects?.[slug]) { location.replace(d.redirects[slug]); return; }
   if (!meta) return renderNotFound();
   if (meta.watch) { location.replace(`#/w/${meta.watch}`); return; }
   const page = await loadPage(slug);
-  const secs = sections();
   if (meta.kind === "watch") {
     const m = page.meta;
     const s = m.specs || {};
@@ -503,15 +504,14 @@ async function renderPage([slug]) {
     `);
     bindGallery(imgs, m.title);
   } else {
-    const sec = secs[meta.section];
-    const siblings = d.pages.filter((p) => p.kind === "article" && p.section === meta.section && p.slug !== slug);
+    const siblings = d.pages.filter((p) => p.kind === "article" && p.slug !== slug);
     set(main(), html`
-      <div class="crumbs"><a href="#/knowledge">Knowledge</a><span>›</span><a href="#/knowledge#${meta.section}">${sec?.title || meta.section}</a></div>
+      <div class="crumbs"><a href="#/library">Library</a><span>›</span><a href="#/library/guides">Guides</a></div>
       <article class="article prose solo">
         <h1>${page.meta.title}</h1>
         ${raw(page.html)}
       </article>
-      ${siblings.length ? html`<div class="section-title"><h2>More in ${sec?.title || "this section"}</h2></div>
+      ${siblings.length ? html`<div class="section-title"><h2>More guides</h2></div>
         <div class="kgrid">${siblings.map((p) => html`<a class="linkcard" href="#/p/${p.slug}"><span class="lc-t">${p.title}</span><span class="lc-h">→</span></a>`)}</div>` : ""}
     `);
   }
@@ -579,33 +579,97 @@ function renderBrands() {
   });
 }
 
-// ------------------------------------------------------------------ viden
-function renderKnowledge() {
+// ------------------------------------------------------------------ library (specs/003)
+const LIB_TABS = [
+  ["guides", "Guides"],
+  ["documents", "Documents"],
+  ["videos", "Videos"],
+  ["interactive", "Interactive"],
+  ["links", "Links"],
+];
+
+const LIB_INTRO = {
+  guides: "Write-ups on how watches work, their history and how to date them.",
+  documents: "Books, service manuals, brand stories and owner's manuals – read them here or download.",
+  videos: "Films collected across the site – from a 1949 Hamilton classic to the Accutron in slow motion.",
+  interactive: "Companion sites built from the collection.",
+  links: "Hand-picked places to buy, learn and look up watches.",
+};
+
+function libCounts(d) {
+  return {
+    guides: d.pages.filter((p) => p.kind === "article").length,
+    documents: d.documents.length,
+    videos: d.videos.length,
+    interactive: (d.site.projects || []).length,
+    links: d.resources.reduce((n, g) => n + g.items.length, 0),
+  };
+}
+
+function backlinks(pages) {
+  if (!pages?.length) return "";
+  return html`<span class="from small">From ${pages.map((p, i) => html`${i ? ", " : ""}<a href="#/p/${p.slug}">${p.title}</a>`)}</span>`;
+}
+
+function docRow(doc, hl) {
+  return html`<div class="doc libdoc${hl ? " hl" : ""}" id="doc-${doc.id}">
+    <span class="doc-ic" aria-hidden="true">PDF</span>
+    <div class="doc-t"><strong>${doc.title}</strong>
+      <span class="muted small">${[doc.brand, doc.author, fmtSize(doc.size)].filter(Boolean).join(" · ")}</span>
+      ${doc.note_html ? html`<div class="note small">${raw(doc.note_html)}</div>` : ""}
+      ${backlinks(doc.pages)}</div>
+    <div class="doc-a"><a class="btn btn-sm" href="${doc.file}" target="_blank" rel="noopener">Open</a>
+    <button type="button" class="btn btn-sm btn-ghost" data-pdf="${doc.file}">Preview</button></div>
+  </div>`;
+}
+
+function videoCard(v) {
+  return html`<figure class="card vcard embed yt" data-yt="${v.id}">
+    <button type="button" class="yt-play" aria-label="Play video: ${v.title}" style="background-image:url(https://i.ytimg.com/vi/${v.id}/hqdefault.jpg)"><span class="yt-icon" aria-hidden="true"></span></button>
+    <figcaption><strong>${v.title}</strong>
+      ${v.caption ? html`<span class="muted small">${v.caption}</span>` : ""}
+      ${backlinks(v.pages)}</figcaption>
+  </figure>`;
+}
+
+function renderLibrary([tab = "guides", focus]) {
   const d = state.data;
-  const site = d.site;
-  const archive = d.pages.filter((p) => p.kind === "watch" && !p.watch);
+  if (!LIB_TABS.some(([k]) => k === tab)) return renderNotFound();
+  const n = libCounts(d);
+  let body;
+  if (tab === "guides") {
+    body = html`<div class="kgrid">
+      ${d.pages.filter((p) => p.kind === "article").map((p) => html`<a class="card guide" href="#/p/${p.slug}"><h3>${p.title}</h3><p class="muted small">${p.excerpt}</p><span class="small more">Read →</span></a>`)}
+      ${(d.site.tips || []).map((t) => html`<div class="card tip"><h3>⚠ ${t.title}</h3><p class="muted small" style="margin-top:6px">${t.text}</p><ol class="small">${t.steps.map((s) => html`<li>${s}</li>`)}</ol></div>`)}
+    </div>`;
+  } else if (tab === "documents") {
+    body = d.doc_categories.map((c) => {
+      const docs = d.documents.filter((x) => x.category === c.id);
+      return docs.length ? html`<div class="section-title"><h2>${c.title}</h2><span class="muted small">${docs.length}</span></div>
+        <div class="doclist">${docs.map((x) => docRow(x, x.id === focus))}</div>` : "";
+    });
+  } else if (tab === "videos") {
+    body = html`<div class="vgrid">${d.videos.map(videoCard)}</div>`;
+  } else if (tab === "interactive") {
+    body = html`<div class="projects">
+      ${(d.site.projects || []).map((p) => html`<a class="card proj" href="${p.url}" target="_blank" rel="noopener"><span class="pill pill-gold">Interactive</span><h3>${p.title} ↗</h3><p class="muted small">${p.text}</p><span class="small muted">${hostOf(p.url)}</span></a>`)}
+    </div>`;
+  } else {
+    body = d.resources.map((g) => html`<div class="section-title"><h2>${g.title}</h2><span class="muted small">${g.items.length}</span></div>
+      <div class="rgrid">${g.items.map((it) => html`<a class="linkcard" href="${it.url}" target="_blank" rel="noopener"><span class="lc-t">${it.name}</span>${it.note ? html`<span class="small muted">${it.note}</span>` : ""}<span class="lc-h">${hostOf(it.url)} ↗</span></a>`)}</div>`);
+  }
   set(main(), html`
-    <div style="margin-bottom:18px"><h1>Knowledge</h1><p class="muted" style="margin-top:6px">Articles, manuals and references collected over the years – history, movements, repair and dating.</p></div>
-    <div class="projects">
-      ${(site.projects || []).map((p) => html`<a class="card proj" href="${p.url}" target="_blank" rel="noopener"><span class="pill pill-gold" style="justify-self:start">Interactive</span><h3>${p.title} ↗</h3><p class="muted small">${p.text}</p></a>`)}
-      ${(site.tips || []).map((t) => html`<div class="card tip"><h3>⚠ ${t.title}</h3><p class="muted small" style="margin-top:6px">${t.text}</p><ol class="small">${t.steps.map((s) => html`<li>${s}</li>`)}</ol></div>`)}
-    </div>
-    <div class="section-title"><h2>Library</h2></div>
-    <div class="kgrid">
-      ${(site.sections || []).map((s) => {
-        const items = d.pages.filter((p) => p.kind === "article" && p.section === s.id);
-        if (!items.length) return "";
-        return html`<section class="card ksec" id="${s.id}"><h2>${s.title}</h2><p class="muted small">${s.text}</p>
-          <ul>${items.map((p) => html`<li><a href="#/p/${p.slug}">${p.title}</a></li>`)}</ul></section>`;
-      })}
-      <section class="card ksec"><h2>Archive</h2><p class="muted small">${archive.length} watches that have passed through the collection – each with its original write-up.</p>
-        <a class="btn" href="#/archive" style="justify-self:start">Browse the archive →</a></section>
-      <section class="card ksec"><h2>Links</h2><p class="muted small">Market places, strap shops, forums and brand directories.</p>
-        <a class="btn" href="#/links" style="justify-self:start">See all links →</a></section>
-    </div>
+    <div style="margin-bottom:14px"><h1>Library</h1><p class="muted" style="margin-top:6px">${LIB_INTRO[tab]}</p></div>
+    <nav class="tabs" aria-label="Library sections">
+      ${LIB_TABS.map(([k, t]) => html`<a href="#/library/${k}" aria-current="${k === tab ? "page" : "false"}">${t}<span class="n">${n[k]}</span></a>`)}
+    </nav>
+    <div class="libbody">${body}</div>
   `);
-  const anchor = location.hash.split("#")[2];
-  if (anchor) document.getElementById(anchor)?.scrollIntoView();
+  bindProse();
+  if (focus) {
+    const el = document.getElementById(`doc-${focus}`);
+    if (el) requestAnimationFrame(() => el.scrollIntoView({ block: "center" }));
+  }
 }
 
 function renderArchive() {
@@ -615,15 +679,6 @@ function renderArchive() {
   set(main(), html`
     <div style="margin-bottom:18px"><h1>Archive</h1><p class="muted" style="margin-top:6px">${pages.length} watches previously in the collection – sold, traded or gifted, but not forgotten.</p></div>
     <div class="card"><div class="wgrid">${pages.map(pageCard)}</div></div>
-  `);
-}
-
-function renderLinks() {
-  const groups = state.data.resources;
-  set(main(), html`
-    <div style="margin-bottom:18px"><h1>Links</h1><p class="muted" style="margin-top:6px">Hand-picked places to buy, learn and look up watches.</p></div>
-    ${groups.map((g) => html`<div class="section-title"><h2>${g.title}</h2><span class="muted small">${g.items.length}</span></div>
-      <div class="rgrid">${g.items.map((it) => html`<a class="linkcard" href="${it.url}" target="_blank" rel="noopener"><span class="lc-t">${it.name}</span>${it.note ? html`<span class="small muted">${it.note}</span>` : ""}<span class="lc-h">${hostOf(it.url)} ↗</span></a>`)}</div>`)}
   `);
 }
 
@@ -699,12 +754,16 @@ function searchItems() {
     if (p.watch) continue;
     items.push(p.kind === "watch"
       ? { kind: "Archive", t: p.title, s: [p.specs.year, p.specs.caliber].filter(Boolean).join(" · "), href: `#/p/${p.slug}`, img: p.thumb, hay: norm(`${p.title} ${p.specs.caliber || ""} ${p.specs.year || ""}`), boost: 0 }
-      : { kind: "Article", t: p.title, s: p.excerpt, href: `#/p/${p.slug}`, icon: "¶", hay: norm(`${p.title} ${p.excerpt}`), boost: 2 });
+      : { kind: "Guide", t: p.title, s: p.excerpt, href: `#/p/${p.slug}`, icon: "¶", hay: norm(`${p.title} ${p.excerpt}`), boost: 2 });
   }
+  for (const x of d.documents) items.push({ kind: "Document", t: x.title, s: [x.brand, fmtSize(x.size)].filter(Boolean).join(" · "), href: `#/library/documents/${x.id}`, icon: "▤",
+    hay: norm(`${x.title} ${x.brand || ""} ${x.author || ""} pdf manual`), boost: 2 });
+  for (const v of d.videos) items.push({ kind: "Video", t: v.title, s: v.pages.map((p) => p.title).join(", "), href: `#/p/${v.pages[0].slug}`, icon: "▶",
+    hay: norm(`${v.title} ${v.caption} video`), boost: 1 });
   const cals = new Map();
   for (const w of d.watches) { const k = w.caliber; cals.set(k, (cals.get(k) || 0) + 1); }
   for (const [c, n] of cals) items.push({ kind: "Caliber", t: c, s: plural(n, "watch", "watches"), href: `#/?q=${encodeURIComponent(c)}`, icon: "⚙", hay: norm(c), boost: 1 });
-  for (const [h, t] of [["#/timeline", "Timeline"], ["#/brands", "Brands"], ["#/knowledge", "Knowledge"], ["#/archive", "Archive"], ["#/links", "Links"], ["#/?rating=%2BA", "Masterpieces (+A)"]])
+  for (const [h, t] of [["#/timeline", "Timeline"], ["#/brands", "Brands"], ["#/library", "Library"], ["#/library/documents", "Documents"], ["#/library/videos", "Videos"], ["#/archive", "Archive"], ["#/library/links", "Links"], ["#/?rating=%2BA", "Masterpieces (+A)"]])
     items.push({ kind: "Go to", t, s: "", href: h, icon: "→", hay: norm(t), boost: 5 });
   return (searchItems.cache = items);
 }

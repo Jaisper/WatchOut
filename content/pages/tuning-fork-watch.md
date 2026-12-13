@@ -1,7 +1,6 @@
 ---
 title: Tuning Fork Watches
 kind: article
-section: history
 source:
   wordpress_id: 1173
   url: https://watchout.onlinewebshop.net/home/my-collection/tuning-fork-watch/
@@ -57,4 +56,6 @@ In a Tuning Fork watch the power flow is the other way around. The fork drives t
 
 #### Video of a Tuning Fork in action
 
-[YouTube video](https://www.youtube.com/watch?v=CPS7aNCAwAA)
+The AMAZING Accutron – explaining in detail how it works and showing tuning fork action in slow-motion.
+
+[The amazing Bulova Accutron watch filmed in microscopic slow motion](https://www.youtube.com/watch?v=CPS7aNCAwAA)

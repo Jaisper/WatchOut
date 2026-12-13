@@ -1,7 +1,8 @@
 """Indlæsning og validering af indhold (content/ + media/).
 
 Indholdet er sandheden: collection.yaml (samlingen), pages/*.md (ure og artikler),
-resources.yaml (links) og site.yaml (forside, vidensektioner). Skemaet er beskrevet i
+resources.yaml (links), documents.yaml (PDF'er i Library), redirects.yaml (gamle slugs) og
+site.yaml (forside, tips, projekter). Skemaet er beskrevet i
 specs/001-wordpress-migration/data-model.md. `validate()` returnerer en liste af fejl;
 tom liste = gyldigt indhold. Bruges af både build og tests.
 """
@@ -46,11 +47,17 @@ class Content:
     collection: dict
     pages: dict[str, Page]
     resources: dict
+    documents: dict = field(default_factory=dict)
+    redirects: dict = field(default_factory=dict)
     errors: list[str] = field(default_factory=list)
 
     @property
     def watches(self) -> list[dict]:
         return self.collection.get("watches", [])
+
+    @property
+    def document_ids(self) -> set[str]:
+        return {d.get("id") for d in self.documents.get("documents", [])}
 
     def media_exists(self, rel: str) -> bool:
         return (self.root / rel).is_file()
@@ -63,6 +70,10 @@ def split_front_matter(text: str) -> tuple[dict, str]:
     return yaml.safe_load(fm) or {}, body.lstrip("\n")
 
 
+def _yaml(path: Path) -> dict:
+    return (yaml.safe_load(path.read_text(encoding="utf-8")) or {}) if path.is_file() else {}
+
+
 def load(root: Path = ROOT) -> Content:
     c = root / "content"
     pages = {}
@@ -71,11 +82,36 @@ def load(root: Path = ROOT) -> Content:
         pages[f.stem] = Page(f.stem, meta, body)
     return Content(
         root=root,
-        site=yaml.safe_load((c / "site.yaml").read_text(encoding="utf-8")) or {},
-        collection=yaml.safe_load((c / "collection.yaml").read_text(encoding="utf-8")) or {},
+        site=_yaml(c / "site.yaml"),
+        collection=_yaml(c / "collection.yaml"),
         pages=pages,
-        resources=yaml.safe_load((c / "resources.yaml").read_text(encoding="utf-8")) or {},
+        resources=_yaml(c / "resources.yaml"),
+        documents=_yaml(c / "documents.yaml"),
+        redirects=_yaml(c / "redirects.yaml"),
     )
+
+
+LIBRARY_TABS = ["guides", "documents", "videos", "interactive", "links"]
+
+
+def resolve_target(content: Content, target: str) -> str | None:
+    """Fejltekst hvis et internt mål ('#/p/..', '#/library/..') ikke findes, ellers None."""
+    if target.startswith("#/p/"):
+        slug = target[4:]
+        if slug in content.pages:
+            return None
+        if slug in content.redirects:
+            return resolve_target(content, content.redirects[slug]) if content.redirects[slug] != target else "løkke"
+        return f"manglende side {target}"
+    if target.startswith("#/library/"):
+        parts = target[len("#/library/"):].split("/")
+        if parts[0] not in LIBRARY_TABS:
+            return f"ukendt Library-fane {target}"
+        if len(parts) > 1 and (parts[0] != "documents" or parts[1] not in content.document_ids):
+            return f"manglende dokument {target}"
+        return None
+    return f"ukendt internt mål {target}"
+
 
 
 def _req(errs: list[str], where: str, obj: dict, *keys: str) -> None:
@@ -86,9 +122,6 @@ def _req(errs: list[str], where: str, obj: dict, *keys: str) -> None:
 
 def validate(content: Content) -> list[str]:
     errs: list[str] = []
-    sections = {s["id"] for s in content.site.get("sections", [])}
-    if not sections:
-        errs.append("site.yaml: mangler 'sections'")
 
     # --- samlingen
     seen: set[str] = set()
@@ -131,21 +164,21 @@ def validate(content: Content) -> list[str]:
         if p.kind == "watch":
             if not (p.meta.get("specs") or {}).get("brand"):
                 errs.append(f"{where}: ur-side mangler specs.brand")
-        elif p.meta.get("section") not in sections:
-            errs.append(f"{where}: ukendt section {p.meta.get('section')!r}")
+        elif "section" in p.meta:
+            errs.append(f"{where}: 'section' udgår (specs/003) – artikler grupperes i Library")
         for img in p.meta.get("images") or []:
             if not content.media_exists(img):
                 errs.append(f"{where}: billedet findes ikke: {img}")
         for link in p.meta.get("links") or []:
             url = str(link.get("url", ""))
-            if url.startswith("#/p/"):
-                if url[4:] not in content.pages:
-                    errs.append(f"{where}: link til manglende side {url}")
+            if url.startswith("#/"):
+                if (e := resolve_target(content, url)):
+                    errs.append(f"{where}: link til {e}")
             elif url.startswith("media/"):
                 if not content.media_exists(url):
                     errs.append(f"{where}: link til manglende fil {url}")
             elif not url.startswith(("http://", "https://")):
-                errs.append(f"{where}: link skal være http(s), #/p/<slug> eller media/…: {link}")
+                errs.append(f"{where}: link skal være http(s), #/p/<slug>, #/library/… eller media/…: {link}")
             elif "onlinewebshop.net" in url:
                 errs.append(f"{where}: link til det gamle WordPress-site: {url}")
         for target in MD_LINK_RE.findall(p.body):
@@ -153,10 +186,36 @@ def validate(content: Content) -> list[str]:
                 if not content.media_exists(target[len("../../"):]):
                     errs.append(f"{where}: henviser til manglende fil {target}")
             elif target.endswith(".md") and "/" not in target:
-                if target[:-3] not in content.pages:
-                    errs.append(f"{where}: henviser til manglende side {target}")
+                if (e := resolve_target(content, f"#/p/{target[:-3]}")):
+                    errs.append(f"{where}: henviser til {e}")
             elif "onlinewebshop.net" in target:
                 errs.append(f"{where}: link til det gamle WordPress-site: {target}")
+
+    # --- dokumenter
+    cats = {c.get("id") for c in content.documents.get("categories", [])}
+    seen_docs: set[str] = set()
+    for i, d in enumerate(content.documents.get("documents", [])):
+        where = f"documents.yaml[{i}] {d.get('id', '?')}"
+        _req(errs, where, d, "id", "title", "file", "category")
+        if not SLUG_RE.match(d.get("id") or ""):
+            errs.append(f"{where}: id skal være et slug")
+        if d.get("id") in seen_docs:
+            errs.append(f"{where}: dublet-id")
+        seen_docs.add(d.get("id"))
+        if d.get("category") not in cats:
+            errs.append(f"{where}: ukendt category {d.get('category')!r}")
+        f = str(d.get("file", ""))
+        if not (f.startswith("media/") and f.lower().endswith(".pdf") and content.media_exists(f)):
+            errs.append(f"{where}: filen findes ikke eller er ikke en PDF i media/: {f}")
+        if d.get("page") and d["page"] not in content.pages:
+            errs.append(f"{where}: siden findes ikke: {d['page']}")
+
+    # --- redirects
+    for old, target in content.redirects.items():
+        if old in content.pages:
+            errs.append(f"redirects.yaml {old}: siden findes stadig – slet siden eller redirecten")
+        elif (e := resolve_target(content, str(target))):
+            errs.append(f"redirects.yaml {old}: peger på {e}")
 
     # --- ressourcer
     for g in content.resources.get("groups", []):

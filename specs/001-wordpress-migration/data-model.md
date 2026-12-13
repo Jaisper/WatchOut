@@ -28,19 +28,19 @@ YAML front matter + Markdown. Filnavnet er sidens slug.
 ```yaml
 title: Certina Alarm
 kind: watch | article
-section: history            # kun article; en af site.yaml → sections[].id
 specs:                      # kun watch; brand påkrævet
   brand: Certina
   model: Alarm
   year: 1973-77
   caliber: Cal 681 (AS 5008)
   details: Size 39/14/20 (w/h/lug mm) · …   # " · " adskiller linjer
-links:                      # http(s), #/p/<slug> eller media/…
+links:                      # http(s), #/p/<slug>, #/library/… eller media/…
 - {label: …, url: …, kind: reference | search}   # kind valgfri
 images: [media/…]           # kun watch; galleri, første billede er hovedbillede
 source: {wordpress_id: 7125, url: …, modified: '2026-12-13'}  # sporbarhed til migreringen
 ```
-Brødtekst: relative links `andet-slug.md` og `../../media/…`. Et link alene i et afsnit bliver i buildet
+Artikler (`kind: article`) vises som Guides i Library. Brødtekst: relative links `andet-slug.md`
+(må pege på en redirect) og `../../media/…`. Et link alene i et afsnit bliver i buildet
 til en rig blok: YouTube → klik-for-at-afspille, `.pdf` → dokumentkort med forhåndsvisning,
 `jaisper.github.io` → indlejret, øvrige → linkkort.
 
@@ -48,7 +48,16 @@ til en rig blok: YouTube → klik-for-at-afspille, `.pdf` → dokumentkort med f
 `groups: [{id, title, items: [{name, url, note?}]}]`
 
 ## `content/site.yaml`
-`title, tagline, intro, tips[{title, text, steps[]}], projects[{title, text, url}], sections[{id, title, text}]`
+`title, tagline, intro, tips[{title, text, steps[]}], projects[{title, text, url}]` (`sections` udgik i specs/003)
+
+## `content/documents.yaml` (specs/003)
+`categories: [{id, title}]`, `documents: [{id, title, file: media/….pdf, category, brand?, author?, page?, note?}]`.
+Alle PDF'er i `media/` står her og vises under Library → Documents (`#/library/documents/<id>`).
+`note` er samlerens egen tekst (Markdown); `author` kun hvis den står i kilden.
+
+## `content/redirects.yaml` (specs/003)
+`gammel-slug: '#/p/<slug>' | '#/library/<fane>' | '#/library/documents/<id>'` – holder gamle links i live.
+En slug må ikke både være en side og en redirect. Videoer i Library udtrækkes automatisk af siderne.
 
 ## Afledte regler
 - Et ur er **i samlingen**, hvis det står i `collection.yaml`; en `kind: watch`-side uden række er **i arkivet**.

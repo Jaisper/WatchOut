@@ -1,0 +1,92 @@
+# Dokumenter i Library (PDF'er i media/). Titler og noter er samlerens egne fra det gamle site.
+# Felter: id (slug), title, file (media/...), category (se categories), brand, page (ur-side, valgfri),
+#         note (valgfri, samlerens tekst ordret, Markdown).
+# Forfatter angives kun, hvor den står i kilden.
+categories:
+- id: books
+  title: Books & history
+- id: service
+  title: Technical & service manuals
+- id: brand
+  title: Brand stories & references
+- id: owners
+  title: Owner's manuals
+documents:
+- id: origins-of-self-winding-watches
+  title: Origins of the Automatic Watch
+  file: media/2018/10/Watkins-TheOriginsOfSelf-WindingWatches.pdf
+  category: books
+  author: Richard Watkins
+  note: |-
+    MONSTER book on origins of the self-winding watch ! Many thanks to Richard Watkins.
+
+    Note: new edition is available for [DOWNLOAD](http://www.watkinsr.id.au/Origins.html). Not embedded here due to size (>17mb)
+- id: inventing-the-electronic-wristwatch
+  title: Inventing the Electronic Wristwatch
+  file: media/2018/10/Engineering-time-inventing-the-electronic-wristwatch.pdf
+  category: books
+- id: eta-6498-1
+  title: ETA 6498-1 Tech Manual
+  file: media/2018/12/ETA_CT_6498-1_FDE_482382_09.pdf
+  category: service
+  brand: ETA
+- id: eta-valjoux-7750
+  title: ETA/Valjoux 7750 Tech Manual
+  file: media/2018/12/ETA_CT_7750_FDE_465595_14.pdf
+  category: service
+  brand: ETA
+- id: omega-movements-1
+  title: Omega Movements Part 1
+  file: media/2018/10/Movement1.pdf
+  category: service
+  brand: Omega
+- id: omega-movements-2
+  title: Omega Movements Part 2
+  file: media/2018/10/Movement2.pdf
+  category: service
+  brand: Omega
+- id: omega-movements-3
+  title: Omega Movements Part 3
+  file: media/2018/10/Movement3.pdf
+  category: service
+  brand: Omega
+- id: omega-movements-4
+  title: Omega Movements Part 4
+  file: media/2018/10/Movement4.pdf
+  category: service
+  brand: Omega
+- id: story-of-seiko
+  title: Story of Seiko
+  file: media/2024/11/The-Story-of-Seiko.pdf
+  category: brand
+  brand: Seiko
+- id: omega-c-shape
+  title: Omega C-Shape
+  file: media/2018/10/C-Shape-OMega-Constellation.pdf
+  category: brand
+  brand: Omega
+  page: omega-constellation-2
+- id: last-pie-pan-constellation
+  title: Last Pie-Pan Constellation
+  file: media/2018/10/Last_Omega_Constellation_Pie_Pan.pdf
+  category: brand
+  brand: Omega
+- id: citizen-at8234-manual
+  title: Citizen AT8234 manual
+  file: media/2022/10/Citizen.pdf
+  category: owners
+  brand: Citizen
+  page: citizen-at8234
+- id: seiko-a159-instructions
+  title: Seiko A159 instructions
+  file: media/2022/11/Seiko-A159-instructions.pdf
+  category: owners
+  brand: Seiko
+  page: seiko-a159
+  note: Note page 2 is WIDE – scroll right
+- id: seiko-7a38-user-manual
+  title: Seiko 7A38 user manual (scan)
+  file: media/2024/12/Seiko7A38-UserManual-Scan.pdf
+  category: owners
+  brand: Seiko
+  page: seiko-chronograph-sports-100-royal-oak

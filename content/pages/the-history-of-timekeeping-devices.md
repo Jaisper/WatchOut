@@ -1,7 +1,6 @@
 ---
 title: The History Of Timekeeping Devices
 kind: article
-section: history
 source:
   wordpress_id: 3480
   url: https://watchout.onlinewebshop.net/home/my-collection/other-links-2/the-history-of-timekeeping-devices/

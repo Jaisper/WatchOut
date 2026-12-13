@@ -2,7 +2,7 @@
 
 Output:
   index.html, app.css, app.js       – frontend (fra site/, vanilla JS, ingen bundler)
-  data/index.json                   – samling, sideoversigt, ressourcer, site-tekster, facetter
+  data/index.json                   – samling, sideoversigt, ressourcer, dokumenter, videoer, redirects, site-tekster
   data/pages/<slug>.json            – renderet HTML pr. side (hentes ved behov)
   media/...                         – originaler (≤1400 px) + thumbs/*.webp (480 px)
   404.html, robots.txt, sitemap.txt
@@ -102,6 +102,65 @@ def excerpt(md_text: str, n: int = 220) -> str:
     return t if len(t) <= n else t[: n - 1].rsplit(" ", 1)[0] + "…"
 
 
+_MD_STANDALONE_RE = re.compile(r"^\[([^\]]+)\]\((\S+?)\)$")
+
+
+def _plain(md_text: str) -> str:
+    t = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", md_text)
+    return re.sub(r"\s+", " ", re.sub(r"[*_`]+", "", t)).strip()
+
+
+def extract_videos(c: C.Content) -> list[dict]:
+    """Alle YouTube-videoer i siderne. Billedtekst = samlerens afsnit lige før linket (hvis det er tekst)."""
+    videos: dict[str, dict] = {}
+    for slug, p in c.pages.items():
+        blocks = [b.strip() for b in re.split(r"\n\s*\n", p.body) if b.strip()]
+        for i, b in enumerate(blocks):
+            m = _MD_STANDALONE_RE.match(b)
+            yt = m and _YT_RE.search(m.group(2))
+            if not yt:
+                continue
+            prev = blocks[i - 1] if i else ""
+            caption = _plain(prev) if prev and not prev.startswith(("#", "-", "!", "|", "[", "*")) else ""
+            v = videos.setdefault(yt.group(1), {"id": yt.group(1), "title": _plain(m.group(1).replace("\\", "")),
+                                                "caption": caption, "pages": []})
+            if not v["caption"] and caption:
+                v["caption"] = caption
+            if slug not in [x["slug"] for x in v["pages"]]:
+                v["pages"].append({"slug": slug, "title": p.title, "kind": p.kind})
+        for link in p.meta.get("links") or []:  # videoer i sidens linkliste
+            yt = _YT_RE.search(str(link.get("url", "")))
+            if yt and yt.group(1) not in videos:
+                videos[yt.group(1)] = {"id": yt.group(1), "title": link.get("label") or p.title, "caption": "",
+                                       "pages": [{"slug": slug, "title": p.title, "kind": p.kind}]}
+    out = list(videos.values())
+    for v in out:
+        if v["title"].lower() in ("youtube video", "video", "youtube"):
+            v["title"] = v["pages"][0]["title"]
+    return sorted(out, key=lambda v: (v["pages"][0]["kind"] != "article", v["pages"][0]["title"].lower(), v["id"]))
+
+
+def build_documents(c: C.Content) -> list[dict]:
+    """Dokumenter med filstørrelse og de sider, der linker til filen."""
+    out = []
+    for d in c.documents.get("documents", []):
+        f = d["file"]
+        refs = (f, f"#/library/documents/{d['id']}")
+        used = sorted({s for s, p in c.pages.items()
+                       if f in p.body or any(l.get("url") in refs for l in p.meta.get("links") or [])}
+                      | ({d["page"]} if d.get("page") else set()))
+        out.append({**d, "note_html": render_note(d.get("note", "")), "size": (c.root / f).stat().st_size,
+                    "pages": [{"slug": s, "title": c.pages[s].title, "kind": c.pages[s].kind} for s in used]})
+    return out
+
+
+def render_note(md_text: str) -> str:
+    if not md_text:
+        return ""
+    out = markdown.markdown(md_text, output_format="html")
+    return re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', out)
+
+
 def build_index(c: C.Content) -> dict:
     by_page = {w["page"]: w["id"] for w in c.watches if w.get("page")}
     pages = []
@@ -111,7 +170,6 @@ def build_index(c: C.Content) -> dict:
             "slug": slug,
             "title": p.title,
             "kind": p.kind,
-            "section": p.meta.get("section"),
             "specs": p.meta.get("specs") or {},
             "image": imgs[0] if imgs else None,
             "thumb": thumb_rel(imgs[0]) if imgs else None,
@@ -137,6 +195,10 @@ def build_index(c: C.Content) -> dict:
         "watches": watches,
         "pages": pages,
         "resources": c.resources.get("groups", []),
+        "documents": build_documents(c),
+        "doc_categories": c.documents.get("categories", []),
+        "videos": extract_videos(c),
+        "redirects": c.redirects,
     }
 
 
@@ -175,7 +237,8 @@ def build(out: Path, root: Path = C.ROOT) -> dict:
         payload = {"slug": slug, "meta": p.meta, "html": render_body(p.body)}
         (data / "pages" / f"{slug}.json").write_text(json.dumps(payload, ensure_ascii=False, sort_keys=True), encoding="utf-8")
 
-    urls = [SITE_URL] + [f"{SITE_URL}#/w/{w['id']}" for w in c.watches] + [f"{SITE_URL}#/p/{s}" for s in c.pages]
+    urls = [SITE_URL] + [f"{SITE_URL}#/w/{w['id']}" for w in c.watches] + [f"{SITE_URL}#/p/{s}" for s in c.pages] \
+        + [f"{SITE_URL}#/library/{t}" for t in C.LIBRARY_TABS]
     (out / "sitemap.txt").write_text("\n".join(urls) + "\n")
     (out / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE_URL}sitemap.txt\n")
     return {"watches": len(c.watches), "pages": len(c.pages), "thumbs": len(needed)}

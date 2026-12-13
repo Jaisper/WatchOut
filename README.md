@@ -9,7 +9,8 @@ hurtigt statisk site på GitHub Pages og vedligeholdt med Claude Code efter spec
 ## Sitet
 - **Collection** – søg og filtrér på rating, bevægelse, årti, mærke og AI Top 75; gitter eller tabel; delbare links
 - **Watch** – galleri med lightbox, rating, specifikationer, links, hele teksten, relaterede ure, ←/→
-- **Timeline**, **Brands**, **Knowledge**, **Archive** (tidligere ejede), **Links**
+- **Timeline**, **Brands**, **Archive** (tidligere ejede)
+- **Library** – Guides, Documents (PDF med forhåndsvisning), Videos, Interactive og Links
 - **⌘K / Ctrl K** søger overalt · lys/mørk tilstand · mobil
 
 ## Kom i gang

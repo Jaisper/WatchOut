@@ -19,12 +19,14 @@ Watch Out – en privat ursamling som statisk site. Indhold som data i `content/
 - Ingen tredjeparts-scripts, tracking eller bundler (constitution IV–V).
 - Billeder: læg originalen i `media/ÅÅÅÅ/MM/`, max 1400 px på længste led, JPEG q≈80
   (`python scripts/add_photo.py <fil>` gør det). Thumbnails laves af buildet.
+- Slet eller omdøb en side → tilføj den gamle slug i `content/redirects.yaml`. Ny PDF → post i `documents.yaml`.
 - Kør ikke `scripts/import_wordpress.py` igen – den overskriver manuelle rettelser (specs/001 T-09).
 
 ## Struktur
 - `content/collection.yaml` – samlingen (én post pr. ur)
-- `content/pages/<slug>.md` – ur-sider (`kind: watch`) og artikler (`kind: article`, `section`)
-- `content/resources.yaml`, `content/site.yaml` – links, forsidetekst, vidensektioner, projekter
+- `content/pages/<slug>.md` – ur-sider (`kind: watch`) og artikler (`kind: article` → Library › Guides)
+- `content/documents.yaml` – PDF'er i Library › Documents; `content/redirects.yaml` – gamle slugs → ny placering
+- `content/resources.yaml`, `content/site.yaml` – links, forsidetekst, tips, projekter
 - `media/` – billeder og PDF'er (alle skal bruges – testes)
 - `src/watchout/` – `content.py` (indlæsning + validering), `build.py` (statisk site), `cli.py`
 - `site/` – frontend: `index.html`, `app.css` (designsystem), `app.js` (router, visninger, palette)

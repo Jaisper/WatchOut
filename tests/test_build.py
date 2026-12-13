@@ -26,7 +26,8 @@ def test_build_outputs(site):
 
 def test_index_json_shape(site):
     d = json.loads((site / "data/index.json").read_text())
-    assert {"site", "watches", "pages", "resources", "ratings", "types", "rating_legend"} <= set(d)
+    assert {"site", "watches", "pages", "resources", "ratings", "types", "rating_legend",
+            "documents", "doc_categories", "videos", "redirects"} <= set(d)
     assert len(d["watches"]) == len(C.load().watches)
     for w in d["watches"]:
         assert (site / w["thumb"]).exists(), w["thumb"]
@@ -46,7 +47,7 @@ def test_internal_links_resolve(site):
     for f in (site / "data/pages").glob("*.json"):
         h = json.loads(f.read_text())["html"]
         for slug in re.findall(r'href="#/p/([^"]+)"', h):
-            assert slug in c.pages, (f.name, slug)
+            assert slug in c.pages or slug in c.redirects, (f.name, slug)
         for rel in re.findall(r'(?:src|href|data-pdf)="(media/[^"]+)"', h):
             assert (site / rel).exists(), (f.name, rel)
         assert "onlinewebshop.net" not in h, f.name
@@ -103,3 +104,17 @@ def test_frontend_escapes_by_default():
     assert "function html(strings" in js and "const esc" in js
     # innerHTML må kun sættes via set()/fmt(), som escaper alt der ikke eksplicit er raw()
     assert js.count(".innerHTML =") <= 2
+
+
+def test_library_index(site):
+    """specs/003: dokumenter har størrelse og bagudlinks; videoer udtrækkes med samlerens billedtekst."""
+    d = json.loads((site / "data/index.json").read_text())
+    docs = {x["id"]: x for x in d["documents"]}
+    assert all(x["size"] > 0 and (site / x["file"]).exists() for x in docs.values())
+    assert [p["slug"] for p in docs["eta-valjoux-7750"]["pages"]] == ["montblanc-meisterstuck"]
+    vids = {v["id"]: v for v in d["videos"]}
+    assert len(vids) >= 10
+    assert vids["rL0_vOw6eCc"]["caption"].startswith("This golden old")
+    assert vids["CPS7aNCAwAA"]["pages"][0]["slug"] == "tuning-fork-watch"
+    assert "6wkS4Y1n4Iw" in vids  # video fra en sides linkliste
+    assert d["redirects"]["other-links"] == "#/p/how-a-mechanical-watch-works"

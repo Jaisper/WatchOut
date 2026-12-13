@@ -38,11 +38,38 @@ def test_no_links_to_old_wordpress_in_bodies(c):
             assert "onlinewebshop.net" not in link["url"], slug
 
 
-def test_every_article_has_known_section(c):
-    known = {s["id"] for s in c.site["sections"]}
-    for p in c.pages.values():
-        if p.kind == "article":
-            assert p.meta.get("section") in known, p.slug
+def test_articles_have_no_section(c):
+    """specs/003: artikler grupperes i Library – 'section' og site.sections er udgået."""
+    assert "sections" not in c.site
+    assert not [p.slug for p in c.pages.values() if "section" in p.meta]
+
+
+def test_documents_are_complete(c):
+    """Hver PDF i media/ er i Library, og hvert dokument har en kendt kategori."""
+    docs = c.documents["documents"]
+    files = {str(f.relative_to(c.root)) for f in (c.root / "media").rglob("*.pdf")}
+    assert {d["file"] for d in docs} == files
+    assert {d["category"] for d in docs} <= {k["id"] for k in c.documents["categories"]}
+
+
+def test_redirects_cover_removed_pages(c):
+    """Gamle slugs fra WordPress-migreringen må ikke give 404."""
+    for old in ("the-amazing-accutron", "other-links", "omega-serial-numbers", "tissot-serial-numbers-3",
+                "zenith-serial-numbers", "seiko-tree", "omega-movements-part-1", "eta-valjoux-7750-tech-manual"):
+        assert old in c.redirects and old not in c.pages, old
+        assert C.resolve_target(c, c.redirects[old]) is None, old
+
+
+def test_validator_catches_library_errors(c):
+    bad = C.Content(root=c.root, site=c.site, collection=c.collection, pages=c.pages, resources={},
+                    documents={"categories": [{"id": "books", "title": "Books"}], "documents": [
+                        {"id": "x", "title": "X", "file": "media/none.pdf", "category": "comics", "page": "nope"}]},
+                    redirects={"serial-numbers": "#/p/serial-numbers", "gone": "#/p/also-gone",
+                               "bad-doc": "#/library/documents/none", "bad-tab": "#/library/shop"})
+    errs = "\n".join(C.validate(bad))
+    for needle in ("ukendt category", "filen findes ikke", "siden findes ikke: nope", "siden findes stadig",
+                   "manglende side #/p/also-gone", "manglende dokument", "ukendt Library-fane"):
+        assert needle in errs, needle
 
 
 def test_watch_pages_have_specs(c):
@@ -71,6 +98,7 @@ def test_media_referenced_or_explained(c):
         used.update(p.meta.get("images") or [])
         used.update(link["url"] for link in p.meta.get("links") or [] if link["url"].startswith("media/"))
         used.update("media/" + m for m in re.findall(r"\(\.\./\.\./media/([^)\s]+)", p.body))
+    used.update(d["file"] for d in c.documents.get("documents", []))
     files = {str(f.relative_to(c.root)) for f in (c.root / "media").rglob("*") if f.is_file()}
     orphans = sorted(files - used)
     assert not orphans, f"ubrugte filer i media/: {orphans[:10]}"

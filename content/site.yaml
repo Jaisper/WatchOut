@@ -19,22 +19,3 @@ projects:
 - title: Seiko calibers
   text: Reference of Seiko calibers and their families.
   url: https://jaisper.github.io/seiko-calibers/
-sections:
-- id: history
-  title: History & how it works
-  text: From the first timekeeping devices to mechanical, automatic, electric and tuning-fork watches.
-- id: seiko
-  title: Seiko
-  text: The story of Seiko and a family tree of its mechanical movements.
-- id: omega
-  title: Omega
-  text: Movements, the C-shape Constellation and the last pie-pan dials.
-- id: repair
-  title: Watch repair
-  text: Technical manuals for classic Swiss movements.
-- id: serials
-  title: Serial numbers
-  text: Dating a watch from its case or movement serial number.
-- id: notes
-  title: Notes
-  text: Everything else.
