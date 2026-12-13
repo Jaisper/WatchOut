@@ -23,8 +23,6 @@ source:
 
 ![](../../media/2019/01/tissot_manufacturing_dates2.jpg)
 
-![](../../media/2018/11/0A8650A9-4302-4CA3-9BB9-F18F5603D852.jpeg)
-
 ## Zenith
 
 ![](../../media/2019/01/zenithnumeriserialiSept12011.jpg)

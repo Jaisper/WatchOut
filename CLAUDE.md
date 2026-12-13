@@ -9,8 +9,9 @@ Watch Out – en privat ursamling som statisk site. Indhold som data i `content/
    før der skrives kode. Brug `/speckit.*`-kommandoerne, hvis Spec Kit er installeret (`specify init --here --ai claude`).
 3. Implementér task for task, og markér `[X]` i `tasks.md`.
 4. Rene indholdsændringer (nyt ur, solgt ur, rettelser) kræver ingen spec – brug `/add-watch` og `/retire-watch`.
-   Samleren tilføjer selv ure på sitet via **Add a watch** (`#/add`, specs/004), som committer direkte til `main`
-   ("Nyt ur: … (tilføjet via sitet)"). Hent altid (`git pull`), før du arbejder videre.
+   Samleren tilføjer og redigerer selv ure på sitet – **Add a watch** (`#/add`, specs/004) og **✎ Edit** (`#/edit/<slug>`,
+   specs/005, inkl. flyt til/fra arkiv) – som committer direkte til `main` ("Nyt ur:/Ret ur:/Arkivér ur: … (via sitet)").
+   Hent altid (`git pull`), før du arbejder videre.
 
 ## Regler
 - Indhold ligger i `content/` – aldrig i `site/app.js` eller Python. Skema: `specs/001-wordpress-migration/data-model.md`.
@@ -32,7 +33,7 @@ Watch Out – en privat ursamling som statisk site. Indhold som data i `content/
 - `media/` – billeder og PDF'er (alle skal bruges – testes)
 - `src/watchout/` – `content.py` (indlæsning + validering), `build.py` (statisk site), `cli.py`
 - `site/` – frontend: `index.html`, `app.css` (designsystem), `app.js` (router, visninger, palette),
-  `add.js` (Add a watch: formular, billedskalering, commit via GitHub API – indlæses kun på `#/add`)
+  `add.js` (tilføj/redigér ur: formular, billedskalering, commit via GitHub API – indlæses kun på `#/add` og `#/edit`)
 - `scripts/import_wordpress.py` – engangsmigrering (specs/001); `scripts/add_photo.py` – nyt billede
 - `tests/` – indhold og build
 - `.github/workflows/` – `ci.yml` (validate + tests på PR) og `pages.yml` (build + deploy fra `main`)

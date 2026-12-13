@@ -11,7 +11,7 @@ hurtigt statisk site på GitHub Pages og vedligeholdt med Claude Code efter spec
 - **Watch** – galleri med lightbox, rating, specifikationer, links, hele teksten, relaterede ure, ←/→
 - **Timeline**, **Brands**, **Archive** (tidligere ejede)
 - **Library** – Guides, Documents (PDF med forhåndsvisning), Videos, Interactive og Links
-- **Add a watch** (`#/add`) – foto, stamdata og tekst direkte fra mobilen; gemmes som et commit i repoet
+- **Add a watch** (`#/add`) og **✎ Edit** – tilføj, ret eller flyt et ur til arkivet direkte fra mobilen; gemmes som et commit i repoet
 - **⌘K / Ctrl K** søger overalt · lys/mørk tilstand · mobil
 
 ## Kom i gang

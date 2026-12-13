@@ -1,24 +1,27 @@
-// Watch Out – "Add a watch" (specs/004). Indlæses kun på #/add.
+// Watch Out – tilføj og redigér ure fra sitet (specs/004 + 005). Indlæses kun på #/add og #/edit/<slug>.
 // Skriver direkte til repoet via GitHub API med ejerens fine-grained token (gemt lokalt på enheden).
-// Ét commit pr. ur: billeder i media/, content/pages/<id>.md og en post i content/collection.yaml.
+// Ét commit pr. gem: billeder i media/, content/pages/<slug>.md og content/collection.yaml.
 
 const TOKEN_KEY = "wo.gh.token";
 const DRAFT_KEY = "wo.add.draft";
 const MAX_PX = 1400;
 const API = "https://api.github.com";
 
-let ctx; // hjælpere fra app.js: html, raw, set, main, $, $$, state, toast, img, ratingBadge, typeChip
-let photos = []; // [{ name, url (objectURL), blob }]
-let draft;
+let ctx;         // hjælpere fra app.js
+let draft;       // formularens tilstand
+let photos = []; // [{ path } eksisterende | { blob, url } nye]
+let orig = null; // ved redigering: { w, slug, meta, md, hasPage, draft, photos }
 
 export const hasToken = () => !!localStorage.getItem(TOKEN_KEY);
 
-const EMPTY = () => ({ brand: "", model: "", year: "", caliber: "", type: "", rating: "", notes: "", details: "", links: [{ label: "", url: "" }], body: "" });
+const EMPTY = () => ({ brand: "", model: "", year: "", caliber: "", type: "", rating: "", notes: "", details: "",
+  links: [{ label: "", url: "" }], body: "", pModel: "", pYear: "", pCaliber: "", status: "collection" });
 
 // ------------------------------------------------------------------ rene funktioner (data)
 export function slugify(s) {
-  return String(s).replace(/[æÆ]/g, "ae").replace(/[øØœŒ]/g, "oe").replace(/ß/g, "ss").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase()
-    .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").replace(/-{2,}/g, "-");
+  return String(s).replace(/[æÆ]/g, "ae").replace(/[øØœŒ]/g, "oe").replace(/ß/g, "ss").normalize("NFD")
+    .replace(/[̀-ͯ]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "").replace(/-{2,}/g, "-");
 }
 
 export function uniqueId(base, taken) {
@@ -27,49 +30,87 @@ export function uniqueId(base, taken) {
   return id;
 }
 
-/** "1971" → {1971, exact}; "1970's" / "1973-77" / "ca. 1960" → {år, approx}; ukendt → null */
+/** "1971" → {1971, eksakt}; "1970's" / "1973-77" / "ca. 1960" → {år, ca.}; ukendt → null */
 export function yearSort(year) {
   const m = String(year).match(/(1[89]\d\d|20\d\d)/);
   if (!m) return { sort: null, approx: true };
   return { sort: Number(m[1]), approx: String(year).trim() !== m[1] };
 }
 
-const q = (s) => JSON.stringify(String(s)); // JSON-streng = gyldig YAML double-quoted scalar
 const lines = (s) => String(s).split("\n").map((x) => x.trim()).filter(Boolean);
-const cleanLinks = (d) => d.links.map((l) => ({ label: l.label.trim(), url: l.url.trim() })).filter((l) => l.url);
-
-export function collectionEntry(d, id, image) {
-  const ys = yearSort(d.year);
-  const out = [`- id: ${id}`, `  brand: ${q(d.brand.trim())}`];
-  if (d.model.trim()) out.push(`  model: ${q(d.model.trim())}`);
-  const notes = lines(d.notes);
-  if (notes.length) out.push("  notes:", ...notes.map((n) => `  - ${q(n)}`));
-  out.push(`  year: ${q(d.year.trim())}`);
-  if (ys.sort) out.push(`  year_sort: ${ys.sort}`);
-  out.push(`  year_approx: ${ys.approx}`, `  caliber: ${q(d.caliber.trim())}`, `  type: ${q(d.type)}`,
-    `  rating: ${q(d.rating)}`, "  top75: []", `  image: ${image}`, `  page: ${id}`);
-  return out.join("\n") + "\n";
+const RESERVED = /^(true|false|null|yes|no|on|off|y|n)$/i;
+/** YAML-skalar i samme stil som PyYAML (resten af filerne): plain når det er sikkert, ellers 'single'
+ *  og kun "dobbelt" ved linjeskift/kontroltegn. Plain skal starte med et bogstav (eller +bogstav),
+ *  så tal, datoer og YAML-indikatorer altid citeres. */
+function ys(v) {
+  if (typeof v === "number" || typeof v === "boolean") return String(v);
+  const s = String(v);
+  const plain = /^(?:[A-Za-z]|\+[A-Za-z])/.test(s) && !RESERVED.test(s) && !/[\x00-\x1f]/.test(s)
+    && !/\s$/.test(s) && !s.includes(": ") && !s.includes(" #") && !s.endsWith(":");
+  if (plain) return s;
+  return /[\x00-\x1f]/.test(s) ? JSON.stringify(s) : `'${s.replace(/'/g, "''")}'`;
 }
 
-export function pageMarkdown(d, images) {
-  const title = [d.brand.trim(), d.model.trim()].filter(Boolean).join(" ");
-  const fm = ["---", `title: ${q(title)}`, "kind: watch", "specs:", `  brand: ${q(d.brand.trim())}`];
-  if (d.model.trim()) fm.push(`  model: ${q(d.model.trim())}`);
-  fm.push(`  year: ${q(d.year.trim())}`, `  caliber: ${q(d.caliber.trim())}`);
-  const det = lines(d.details);
-  if (det.length) fm.push(`  details: ${q(det.join(" · "))}`);
-  const links = cleanLinks(d);
-  if (links.length) fm.push("links:", ...links.flatMap((l) => [`- label: ${q(l.label || hostOf(l.url))}`, `  url: ${q(l.url)}`]));
-  fm.push("images:", ...images.map((i) => `- ${i}`), "---", "");
-  return fm.join("\n") + "\n" + (d.body.trim() ? d.body.trim() + "\n" : "");
+/** Lille YAML-emitter til vores egne strukturer (skalarer, lister af skalarer/flade objekter, indlejrede objekter). */
+export function yaml(obj, ind = "") {
+  const out = [];
+  for (const [k, v] of Object.entries(obj)) {
+    if (v === undefined || v === null || v === "") continue;
+    if (Array.isArray(v)) {
+      if (!v.length) { out.push(`${ind}${k}: []`); continue; }
+      out.push(`${ind}${k}:`);
+      for (const it of v) {
+        if (it && typeof it === "object") {
+          Object.entries(it).filter(([, x]) => x !== undefined && x !== null && x !== "")
+            .forEach(([kk, vv], j) => out.push(`${ind}${j ? "  " : "- "}${kk}: ${ys(vv)}`));
+        } else out.push(`${ind}- ${ys(it)}`);
+      }
+    } else if (typeof v === "object") {
+      out.push(`${ind}${k}:`, ...yaml(v, ind + "  "));
+    } else out.push(`${ind}${k}: ${ys(v)}`);
+  }
+  return out;
 }
 
-/** Indsæt posten i collection.yaml i alfabetisk orden efter brand og år (samme orden som /add-watch). */
-export function insertEntry(yamlText, entry, brand, ys) {
+export function entryText(w) {
+  const order = ["id", "brand", "model", "notes", "year", "year_sort", "year_approx", "caliber", "type", "rating", "top75", "image", "page"];
+  const o = Object.fromEntries(order.filter((k) => k in w).map((k) => [k, w[k]]));
+  const L = yaml(o, "  ");
+  L[0] = "- " + L[0].slice(2);
+  return L.join("\n") + "\n";
+}
+
+export function pageText(meta, body) {
+  return ["---", ...yaml(meta), "---", ""].join("\n") + "\n" + (body.trim() ? body.trim() + "\n" : "");
+}
+
+const CHANGED_ELSEWHERE = "This watch was changed elsewhere since the page was built. Reload in a few minutes and try again.";
+
+/** [start, slut) for blokken "- id: <id>" i collection.yaml, eller null. */
+function findBlock(L, id) {
+  const starts = L.map((l, i) => (l.startsWith("- id:") ? i : -1)).filter((i) => i >= 0);
+  for (let k = 0; k < starts.length; k++) {
+    if (L[starts[k]].replace(/^- id:\s*/, "").replace(/^(['"])(.*)\1$/, "$2").trim() === id) return [starts[k], starts[k + 1] ?? L.length];
+  }
+  return null;
+}
+
+export function removeEntry(yamlText, id) {
+  const L = yamlText.split("\n");
+  const b = findBlock(L, id);
+  if (!b) throw new Error(CHANGED_ELSEWHERE);
+  let end = b[1];
+  if (end === L.length) while (end > b[0] + 1 && L[end - 1] === "") end--; // behold slut-linjeskift
+  L.splice(b[0], end - b[0]);
+  return L.join("\n");
+}
+
+/** Indsæt posten i alfabetisk orden efter brand og år (samme orden som /add-watch). */
+export function insertEntry(yamlText, entry, brand, sort) {
   const L = yamlText.replace(/\n*$/, "\n").split("\n");
   const key = (b, y) => [b, y ?? 9999];
   const cmp = (a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] - b[1]);
-  const mine = key(brand.trim(), ys);
+  const mine = key(brand.trim(), sort);
   const starts = L.map((l, i) => (l.startsWith("- id:") ? i : -1)).filter((i) => i >= 0);
   for (let k = 0; k < starts.length; k++) {
     const block = L.slice(starts[k], starts[k + 1] ?? L.length);
@@ -83,29 +124,46 @@ export function insertEntry(yamlText, entry, brand, ys) {
   return L.join("\n").replace(/\n*$/, "\n") + entry;
 }
 
+export function replaceEntry(yamlText, id, entry, brand, sort, moved) {
+  if (moved) return insertEntry(removeEntry(yamlText, id), entry, brand, sort);
+  const L = yamlText.split("\n");
+  const b = findBlock(L, id);
+  if (!b) throw new Error(CHANGED_ELSEWHERE);
+  let end = b[1];
+  while (end > b[0] + 1 && (L[end - 1].trim() === "" || L[end - 1].startsWith("#"))) end--; // behold tomme linjer/kommentarer
+  L.splice(b[0], end - b[0], ...entry.replace(/\n$/, "").split("\n"));
+  return L.join("\n");
+}
+
 export function problems(d, nPhotos, types, ratings) {
   const p = [];
   if (!nPhotos) p.push(["photo", "Add at least one photo"]);
   if (!d.brand.trim()) p.push(["brand", "Brand"]);
   if (!d.year.trim()) p.push(["year", "Year"]);
-  if (!d.caliber.trim()) p.push(["caliber", "Caliber"]);
-  if (!types.includes(d.type)) p.push(["type", "Movement type"]);
-  if (!ratings.includes(d.rating)) p.push(["rating", "Rating"]);
-  d.links.forEach((l, i) => { if (l.url.trim() && !/^https?:\/\/\S+$/.test(l.url.trim())) p.push([`link${i}`, `Link ${i + 1} must start with https://`]); });
+  if (d.status === "collection") {
+    if (!d.caliber.trim()) p.push(["caliber", "Caliber"]);
+    if (!types.includes(d.type)) p.push(["type", "Movement type"]);
+    if (!ratings.includes(d.rating)) p.push(["rating", "Rating"]);
+  }
+  d.links.forEach((l, i) => {
+    if (l.url.trim() && !/^(https?:\/\/\S+|#\/\S+|media\/\S+)$/.test(l.url.trim())) p.push([`link${i}`, `Link ${i + 1} must start with https://`]);
+  });
   return p;
 }
 
+const bodyMedia = (md) => [...String(md).matchAll(/\]\(\.\.\/\.\.\/(media\/[^)\s]+)\)/g)].map((m) => m[1]);
 function hostOf(u) { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } }
 
 /** Minimal, sikker Markdown-forhåndsvisning (alt escapes først). Det rigtige render sker i buildet. */
 function previewMd(md) {
   const e = (s) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  const inline = (s) => e(s).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>")
+  const inline = (s) => e(s).replace(/!\[[^\]]*\]\(\.\.\/\.\.\/(media\/[^)\s]+)\)/g, '<img src="$1" alt="">')
+    .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*(.+?)\*/g, "<em>$1</em>")
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
   return md.trim().split(/\n\s*\n/).map((b) => {
     const h = b.match(/^(#{1,6})\s+(.*)$/);
-    if (h) return `<h${Math.max(h[1].length, 2)}>${inline(h[2])}</h${Math.max(h[1].length, 2)}>`;
-    if (/^[-*] /m.test(b) && b.split("\n").every((l) => /^[-*] /.test(l))) return `<ul>${b.split("\n").map((l) => `<li>${inline(l.slice(2))}</li>`).join("")}</ul>`;
+    if (h) { const n = Math.max(h[1].length, 2); return `<h${n}>${inline(h[2])}</h${n}>`; }
+    if (b.split("\n").every((l) => /^[-*] /.test(l))) return `<ul>${b.split("\n").map((l) => `<li>${inline(l.slice(2))}</li>`).join("")}</ul>`;
     return `<p>${inline(b).replace(/\n/g, "<br>")}</p>`;
   }).join("");
 }
@@ -150,21 +208,24 @@ async function verifyToken(token, repo) {
   return r;
 }
 
-async function commitWatch(repo, files, message, onStep) {
+const rawFile = (repo, path, ref) => gh(`/repos/${repo}/contents/${path}?ref=${ref}`, { raw: true, headers: { Accept: "application/vnd.github.raw+json" } });
+
+/** Ét atomisk commit. plan = { binary:[{path,blob}], text:[{path,content}], remove:[path], collection?: fn, check?: async fn } */
+async function commit(repo, plan, message, onStep) {
   for (let attempt = 0; attempt < 3; attempt++) {
-    const ref = await gh(`/repos/${repo}/git/ref/heads/main`);
-    const head = ref.object.sha;
+    const head = (await gh(`/repos/${repo}/git/ref/heads/main`)).object.sha;
     const base = await gh(`/repos/${repo}/git/commits/${head}`);
-    const coll = await gh(`/repos/${repo}/contents/content/collection.yaml?ref=${head}`, { raw: true, headers: { Accept: "application/vnd.github.raw+json" } });
+    if (plan.check) await plan.check(head);
+    const text = [...plan.text];
+    if (plan.collection) text.push({ path: "content/collection.yaml", content: plan.collection(await rawFile(repo, "content/collection.yaml", head)) });
     onStep(1);
     const tree = [];
-    for (const f of files.binary) {
+    for (const f of plan.binary) {
       const blob = await gh(`/repos/${repo}/git/blobs`, { method: "POST", body: JSON.stringify({ content: await b64(f.blob), encoding: "base64" }) });
       tree.push({ path: f.path, mode: "100644", type: "blob", sha: blob.sha });
     }
-    for (const f of [...files.text, { path: "content/collection.yaml", content: files.collection(coll) }]) {
-      tree.push({ path: f.path, mode: "100644", type: "blob", content: f.content });
-    }
+    for (const f of text) tree.push({ path: f.path, mode: "100644", type: "blob", content: f.content });
+    for (const p of plan.remove || []) tree.push({ path: p, mode: "100644", type: "blob", sha: null });
     onStep(2);
     const t = await gh(`/repos/${repo}/git/trees`, { method: "POST", body: JSON.stringify({ base_tree: base.tree.sha, tree }) });
     const c = await gh(`/repos/${repo}/git/commits`, { method: "POST", body: JSON.stringify({ message, tree: t.sha, parents: [head] }) });
@@ -177,63 +238,117 @@ async function commitWatch(repo, files, message, onStep) {
   }
 }
 
-async function waitLive(id, onTick) {
+/** Live, når sitet har en anden build-version end den, siden blev åbnet med. */
+async function waitLive(onTick) {
   const t0 = Date.now();
   while (Date.now() - t0 < 8 * 60 * 1000) {
     await new Promise((r) => setTimeout(r, 10000));
     onTick(Math.round((Date.now() - t0) / 1000));
     try {
-      const d = await (await fetch(`data/index.json?live=${Date.now()}`, { cache: "no-store" })).json();
-      if (d.watches.some((w) => w.id === id)) return true;
+      const h = await (await fetch(`index.html?live=${Date.now()}`, { cache: "no-store" })).text();
+      const v = h.match(/<meta name="build" content="([^"]+)"/)?.[1];
+      if (v && v !== ctx.BUILD) return true;
     } catch { /* bygger stadig */ }
   }
   return false;
 }
 
-// ------------------------------------------------------------------ visning
-function saveDraft() { localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); }
-
+// ------------------------------------------------------------------ indgange
 export function renderAdd(helpers) {
   ctx = helpers;
-  const { html, set, main } = ctx;
-  draft = { ...EMPTY(), ...JSON.parse(localStorage.getItem(DRAFT_KEY) || "null") };
+  orig = null;
+  draft = { ...EMPTY(), ...JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"), status: "collection" };
   if (!draft.links?.length) draft.links = [{ label: "", url: "" }];
+  photos = photos.filter((p) => p.blob);
+  draw();
+}
+
+export async function renderEdit(helpers, slug) {
+  ctx = helpers;
+  const d = ctx.state.data;
+  const w = d.byId.get(slug) || null;
+  const pageSlug = w ? w.page || null : d.pageBySlug.get(slug)?.kind === "watch" ? slug : null;
+  if (!w && !pageSlug) return ctx.notFound();
+  const pg = pageSlug ? await ctx.loadPage(pageSlug) : null;
+  const meta = pg?.meta || {};
+  const s = meta.specs || {};
+  orig = { w, slug: pageSlug || w.id, meta, md: pg?.md ?? "", hasPage: !!pg };
+  const imgs = w ? [w.image, ...(meta.images || []).filter((i) => i !== w.image)] : meta.images || [];
+  draft = {
+    ...EMPTY(),
+    brand: w?.brand ?? s.brand ?? "", model: w ? w.model || "" : s.model || "", year: String(w?.year ?? s.year ?? ""),
+    caliber: w?.caliber ?? s.caliber ?? "", type: w?.type || "", rating: w?.rating || "", notes: (w?.notes || []).join("\n"),
+    details: String(s.details || "").split(" · ").filter(Boolean).join("\n"),
+    links: (meta.links || []).map((l) => ({ ...l })), body: orig.md,
+    pModel: pg ? s.model || "" : w?.model || "", pYear: pg ? String(s.year ?? "") : String(w?.year ?? ""),
+    pCaliber: pg ? s.caliber || "" : w?.caliber || "", status: w ? "collection" : "archive",
+  };
+  if (!draft.links.length) draft.links = [{ label: "", url: "" }];
+  orig.draft = JSON.parse(JSON.stringify(draft));
+  photos = imgs.filter(Boolean).map((p) => ({ path: p }));
+  orig.photos = photos.map((p) => p.path);
+  draw();
+}
+
+const isEdit = () => !!orig;
+const wasCollection = () => !!orig?.w;
+const photoSrc = (p) => p.url || p.path;
+
+// ------------------------------------------------------------------ visning
+function saveDraft() { if (!isEdit()) localStorage.setItem(DRAFT_KEY, JSON.stringify(draft)); }
+
+function draw() {
+  const { html, set, main } = ctx;
   const d = ctx.state.data;
   const calibers = [...new Set(d.watches.map((w) => w.caliber))].sort();
   const RT = d.rating_legend;
+  const name = isEdit() ? [orig.draft.brand, orig.draft.model || orig.draft.caliber].filter(Boolean).join(" ") : "";
+  const back = isEdit() ? (wasCollection() ? `#/w/${orig.w.id}` : `#/p/${orig.slug}`) : "#/";
 
   set(main(), html`
-    <div class="crumbs"><a href="#/">Collection</a><span>›</span><span>Add a watch</span></div>
-    <div class="addhead"><div><h1>Add a watch</h1><p class="muted" style="margin-top:6px">Photo, the basics and your story – it goes straight into the collection.</p></div>
+    <div class="crumbs">${isEdit()
+      ? html`<a href="${wasCollection() ? "#/" : "#/archive"}">${wasCollection() ? "Collection" : "Archive"}</a><span>›</span><a href="${back}">${name}</a><span>›</span><span>Edit</span>`
+      : html`<a href="#/">Collection</a><span>›</span><span>Add a watch</span>`}</div>
+    <div class="addhead"><div><h1>${isEdit() ? html`Edit <span class="muted">${name}</span>` : "Add a watch"}</h1>
+      <p class="muted" style="margin-top:6px">${isEdit() ? "Change anything – or move it to the archive when it leaves the collection." : "Photo, the basics and your story – it goes straight into the collection."}</p></div>
       <span class="spacer"></span><div id="ghstatus"></div></div>
     <div class="addgrid">
       <form class="addform" id="addform" novalidate autocomplete="off">
+        ${isEdit() ? html`<section class="card fsec">
+          <h2>Where is it?</h2>
+          <div class="statuspick" role="radiogroup" aria-label="Where is the watch">
+            <label class="sp"><input type="radio" name="status" value="collection"><span><strong>In the collection</strong><small>Shown with rating and filters</small></span></label>
+            <label class="sp"><input type="radio" name="status" value="archive"><span><strong>In the archive</strong><small>Sold, traded or gifted – page, photos and text stay on the site</small></span></label>
+          </div>
+          <p class="small note-move" id="movenote" hidden></p>
+        </section>` : ""}
+
         <section class="card fsec">
           <h2><span class="stepn">1</span>Photos</h2>
-          <label class="drop" id="drop" tabindex="-1">
+          <label class="drop" id="drop">
             <input type="file" id="files" accept="image/*" multiple>
             <svg class="drop-ic" aria-hidden="true" viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-            <strong>Take or choose photos</strong>
+            <strong>${isEdit() ? "Add more photos" : "Take or choose photos"}</strong>
             <span class="muted small">or drop them here · first photo is the main one</span>
           </label>
           <div class="phlist" id="phlist"></div>
-          <p class="muted small">Resized to ${MAX_PX} px in your browser – location and camera data are removed.</p>
+          <p class="muted small">New photos are resized to ${MAX_PX} px in your browser – location and camera data are removed.</p>
         </section>
 
         <section class="card fsec">
           <h2><span class="stepn">2</span>The basics</h2>
           <div class="frow">
-            <label class="field"><span>Brand <b class="req">*</b></span><input name="brand" list="dl-brands" placeholder="Seiko" required></label>
+            <label class="field"><span>Brand <b class="req">*</b></span><input name="brand" list="dl-brands" placeholder="Seiko"></label>
             <label class="field"><span>Model</span><input name="model" placeholder="5 Sports SKX007"></label>
           </div>
           <div class="frow">
-            <label class="field"><span>Year <b class="req">*</b></span><input name="year" placeholder="1971, 1970's, 1973-77" required><small class="hint" id="yearhint"></small></label>
-            <label class="field"><span>Caliber <b class="req">*</b></span><input name="caliber" list="dl-cals" placeholder="Cal 7S26" required></label>
+            <label class="field"><span>Year <b class="req">*</b></span><input name="year" placeholder="1971, 1970's, 1973-77"><small class="hint" id="yearhint"></small></label>
+            <label class="field"><span>Caliber <b class="req" data-coll>*</b></span><input name="caliber" list="dl-cals" placeholder="Cal 7S26"></label>
           </div>
-          <fieldset class="field"><legend>Movement <b class="req">*</b></legend>
-            <div class="choice" id="types">${d.types.map((t) => html`<label class="ch ${`t-${t.replace(/[\s-]/g, "")}`}"><input type="radio" name="type" value="${t}"><span>${t}</span></label>`)}</div>
+          <fieldset class="field" data-coll><legend>Movement <b class="req">*</b></legend>
+            <div class="choice">${d.types.map((t) => html`<label class="ch ${`t-${t.replace(/[\s-]/g, "")}`}"><input type="radio" name="type" value="${t}"><span>${t}</span></label>`)}</div>
           </fieldset>
-          <fieldset class="field"><legend>Rating <b class="req">*</b></legend>
+          <fieldset class="field" data-coll><legend>Rating <b class="req">*</b></legend>
             <div class="ratings">${d.ratings.map((r) => html`<label class="rt"><input type="radio" name="rating" value="${r}">${ctx.ratingBadge(r)}<span class="small">${RT[r]}</span></label>`)}</div>
           </fieldset>
           <datalist id="dl-brands">${d.brands.map((b) => html`<option value="${b}">`)}</datalist>
@@ -242,7 +357,14 @@ export function renderAdd(helpers) {
 
         <section class="card fsec">
           <h2><span class="stepn">3</span>Details</h2>
-          <label class="field"><span>Short notes <em class="muted">– shown on the card, one per line</em></span><textarea name="notes" rows="2" placeholder="Rotating inside bezel"></textarea></label>
+          <label class="field" data-coll><span>Short notes <em class="muted">– shown on the card, one per line</em></span><textarea name="notes" rows="2" placeholder="Rotating inside bezel"></textarea></label>
+          ${isEdit() && wasCollection() ? html`<div class="pagespecs">
+            <p class="small muted"><strong>On the watch page</strong> – often more detailed than the card. Follows the basics above unless you change it here.</p>
+            <div class="frow3">
+              <label class="field"><span>Model</span><input name="pModel"></label>
+              <label class="field"><span>Year</span><input name="pYear"></label>
+              <label class="field"><span>Caliber</span><input name="pCaliber"></label>
+            </div></div>` : ""}
           <label class="field"><span>Specifications <em class="muted">– one per line</em></span><textarea name="details" rows="3" placeholder="Size 38/12/20 (w/h/lug mm)&#10;Org box and papers"></textarea></label>
           <div class="field"><span>Links & references</span><div id="links"></div>
             <button type="button" class="btn btn-sm btn-ghost" id="addlink">+ Add link</button></div>
@@ -251,17 +373,18 @@ export function renderAdd(helpers) {
         <section class="card fsec">
           <h2><span class="stepn">4</span>The story</h2>
           <div class="seg mdtabs" role="tablist"><button type="button" role="tab" data-md="write" aria-pressed="true">Write</button><button type="button" role="tab" data-md="preview" aria-pressed="false">Preview</button></div>
-          <textarea name="body" id="body" rows="10" placeholder="How you found it, what makes it special…&#10;&#10;## Heading   **bold**   [link](https://…)   - list"></textarea>
+          <textarea name="body" id="body" rows="${isEdit() ? 14 : 10}" placeholder="How you found it, what makes it special…&#10;&#10;## Heading   **bold**   [link](https://…)   - list"></textarea>
           <div class="prose mdprev" id="mdprev" hidden></div>
         </section>
       </form>
 
       <aside class="addside">
         <div class="card sticky">
-          <div class="card-head"><h3>Preview</h3><span class="spacer"></span><button type="button" class="btn btn-sm btn-ghost" id="reset">Clear</button></div>
+          <div class="card-head"><h3>Preview</h3><span class="spacer"></span><button type="button" class="btn btn-sm btn-ghost" id="reset">${isEdit() ? "Undo changes" : "Clear"}</button></div>
           <div class="pv" id="pv"></div>
           <div class="checklist" id="check"></div>
-          <div class="pubbar"><button type="button" class="btn btn-primary btn-lg" id="publish">Publish watch</button></div>
+          <div class="pubbar"><button type="button" class="btn btn-primary btn-lg" id="publish"></button>
+            ${isEdit() ? html`<a class="btn btn-ghost" href="${back}">Cancel</a>` : ""}</div>
         </div>
       </aside>
     </div>
@@ -269,7 +392,7 @@ export function renderAdd(helpers) {
 
   const form = ctx.$("#addform");
   for (const [k, v] of Object.entries(draft)) {
-    if (k === "type" || k === "rating") { const r = form.querySelector(`input[name="${k}"][value="${CSS.escape(v)}"]`); if (r) r.checked = true; }
+    if (["type", "rating", "status"].includes(k)) { const r = v && form.querySelector(`input[name="${k}"][value="${CSS.escape(v)}"]`); if (r) r.checked = true; }
     else if (form.elements[k] && typeof v === "string") form.elements[k].value = v;
   }
   drawLinks(); drawPhotos(); update();
@@ -277,10 +400,15 @@ export function renderAdd(helpers) {
   form.addEventListener("input", (e) => {
     const t = e.target;
     if (t.dataset.link != null) draft.links[t.dataset.link][t.dataset.k] = t.value;
-    else if (t.name && t.name in draft) draft[t.name] = t.value;
+    else if (t.name && t.name in draft) {
+      // Sidens felter følger kortets, så længe de var ens (mange sider har mere detaljerede værdier).
+      const pk = { model: "pModel", year: "pYear", caliber: "pCaliber" }[t.name];
+      if (pk && draft[pk] === draft[t.name]) { draft[pk] = t.value; if (form.elements[pk]) form.elements[pk].value = t.value; }
+      draft[t.name] = t.value;
+    }
     saveDraft(); update();
   });
-  ctx.$("#addlink").addEventListener("click", () => { draft.links.push({ label: "", url: "" }); saveDraft(); drawLinks(); ctx.$(`#links [data-link="${draft.links.length - 1}"]`).focus(); });
+  ctx.$("#addlink").addEventListener("click", () => { draft.links.push({ label: "", url: "" }); saveDraft(); drawLinks(); update(); ctx.$(`#links [data-link="${draft.links.length - 1}"]`).focus(); });
   ctx.$("#links").addEventListener("click", (e) => {
     const b = e.target.closest("[data-rmlink]"); if (!b) return;
     draft.links.splice(Number(b.dataset.rmlink), 1);
@@ -303,15 +431,16 @@ export function renderAdd(helpers) {
   ctx.$("#phlist").addEventListener("click", (e) => {
     const b = e.target.closest("button"); if (!b) return;
     const i = Number(b.dataset.i);
-    if (b.dataset.act === "rm") { URL.revokeObjectURL(photos[i].url); photos.splice(i, 1); }
+    if (b.dataset.act === "rm") { if (photos[i].url) URL.revokeObjectURL(photos[i].url); photos.splice(i, 1); }
     if (b.dataset.act === "main") photos.unshift(...photos.splice(i, 1));
     drawPhotos(); update();
   });
 
   ctx.$("#reset").addEventListener("click", () => {
-    if (!confirm("Clear the form and photos?")) return;
-    localStorage.removeItem(DRAFT_KEY); photos.forEach((p) => URL.revokeObjectURL(p.url)); photos = [];
-    renderAdd(ctx);
+    if (!confirm(isEdit() ? "Undo all changes?" : "Clear the form and photos?")) return;
+    photos.forEach((p) => p.url && URL.revokeObjectURL(p.url)); photos = [];
+    if (isEdit()) return renderEdit(ctx, orig.w ? orig.w.id : orig.slug);
+    localStorage.removeItem(DRAFT_KEY); renderAdd(ctx);
   });
   ctx.$("#publish").addEventListener("click", publish);
   drawStatus();
@@ -335,48 +464,72 @@ async function addFiles(list) {
 function drawPhotos() {
   const { html, set } = ctx;
   set(ctx.$("#phlist"), photos.map((p, i) => html`<figure class="ph ${i === 0 ? "main" : ""}">
-    <img src="${p.url}" alt="Photo ${i + 1}">
+    <img src="${photoSrc(p)}" alt="Photo ${i + 1}">
     ${i === 0 ? html`<span class="tag">Main</span>` : html`<button type="button" class="mk" data-act="main" data-i="${i}" title="Make main photo">★</button>`}
     <button type="button" class="rm" data-act="rm" data-i="${i}" aria-label="Remove photo ${i + 1}">×</button>
-    <figcaption>${Math.round(p.blob.size / 1024)} KB</figcaption></figure>`));
+    ${p.blob ? html`<figcaption>New · ${Math.round(p.blob.size / 1024)} KB</figcaption>` : ""}</figure>`));
 }
 
 function drawLinks() {
   const { html, set } = ctx;
   set(ctx.$("#links"), draft.links.map((l, i) => html`<div class="linkrow">
     <input data-link="${i}" data-k="label" value="${l.label}" placeholder="Label (e.g. Cal 7S26 on ranfft)" aria-label="Link ${i + 1} label">
-    <input data-link="${i}" data-k="url" value="${l.url}" type="url" inputmode="url" placeholder="https://…" aria-label="Link ${i + 1} address">
+    <input data-link="${i}" data-k="url" value="${l.url}" inputmode="url" placeholder="https://…" aria-label="Link ${i + 1} address">
     <button type="button" class="btn btn-sm btn-ghost" data-rmlink="${i}" aria-label="Remove link ${i + 1}">×</button></div>`));
 }
 
-function currentId() {
+function newId() {
   const d = ctx.state.data;
   const taken = new Set([...d.watches.map((w) => w.id), ...d.pages.map((p) => p.slug), ...Object.keys(d.redirects || {})]);
   return uniqueId(slugify([draft.brand, draft.model || draft.year].join(" ")), taken);
 }
 
+function changed() {
+  if (!isEdit()) return true;
+  return JSON.stringify(draft) !== JSON.stringify(orig.draft) || JSON.stringify(photos.map((p) => p.path || p.url)) !== JSON.stringify(orig.photos);
+}
+
+function buttonLabel(n) {
+  if (n) return `${isEdit() ? "Save" : "Publish watch"} · ${n} missing`;
+  if (!isEdit()) return "Publish watch";
+  if (!changed()) return "No changes yet";
+  if (wasCollection() && draft.status === "archive") return "Move to archive";
+  if (!wasCollection() && draft.status === "collection") return "Move to collection";
+  return "Save changes";
+}
+
 function update() {
   const { html, set } = ctx;
   const d = ctx.state.data;
+  const coll = draft.status === "collection";
+  ctx.$$("[data-coll]").forEach((el) => (el.hidden = !coll));
+  const note = ctx.$("#movenote");
+  if (note) {
+    note.hidden = wasCollection() === coll;
+    note.textContent = coll ? "It will join the collection – choose movement type and rating below."
+      : "It leaves the collection and appears under Archive with its page, photos and text. Short notes move to the specifications; the rating is not kept.";
+  }
   const ys = yearSort(draft.year);
   ctx.$("#yearhint").textContent = draft.year.trim() ? (ys.sort ? `Sorted as ${ys.sort}${ys.approx ? " (approx.)" : ""}` : "No year found – sorted last") : "";
   const w = { brand: draft.brand.trim() || "Brand", model: draft.model.trim(), year: draft.year.trim() || "Year", caliber: draft.caliber.trim() || "Caliber",
-    rating: d.ratings.includes(draft.rating) ? draft.rating : null, type: draft.type, notes: lines(draft.notes) };
+    rating: coll && d.ratings.includes(draft.rating) ? draft.rating : null, type: coll ? draft.type : "" };
+  const addr = isEdit() ? (coll ? `#/w/${orig.w?.id || orig.slug}` : `#/p/${orig.slug}`) : draft.brand.trim() ? `#/w/${newId()}` : "";
   set(ctx.$("#pv"), html`<div class="wcard pvcard">
-    <div class="ph">${photos[0] ? html`<img src="${photos[0].url}" alt="">` : html`<span class="pvempty">No photo yet</span>`}</div>
+    <div class="ph">${photos[0] ? html`<img src="${photoSrc(photos[0])}" alt="">` : html`<span class="pvempty">No photo yet</span>`}</div>
     ${w.rating ? ctx.ratingBadge(w.rating) : ""}
     <div class="bd"><span class="b">${w.brand}</span><span class="m">${w.model || w.caliber}</span><span class="s">${w.year} · ${w.caliber}</span>
-      ${w.type ? html`<span class="row">${ctx.typeChip(w.type)}</span>` : ""}</div></div>
-    ${draft.brand.trim() ? html`<p class="muted small pvpath">Address: <code>#/w/${currentId()}</code></p>` : ""}`);
+      <span class="row">${w.type ? ctx.typeChip(w.type) : ""}${coll ? "" : html`<span class="pill">Archive</span>`}</span></div></div>
+    ${addr ? html`<p class="muted small pvpath">Address: <code>${addr}</code></p>` : ""}`);
   const probs = problems(draft, photos.length, d.types, d.ratings);
-  const req = ["photo", "brand", "year", "caliber", "type", "rating"];
+  const req = coll ? ["photo", "brand", "year", "caliber", "type", "rating"] : ["photo", "brand", "year"];
   const labels = { photo: "Photo", brand: "Brand", year: "Year", caliber: "Caliber", type: "Movement type", rating: "Rating" };
   const missing = new Set(probs.map(([k]) => k));
   set(ctx.$("#check"), html`<ul>${req.map((k) => html`<li class="${missing.has(k) ? "" : "ok"}">${labels[k]}</li>`)}
     ${probs.filter(([k]) => k.startsWith("link")).map(([, m]) => html`<li class="bad">${m}</li>`)}</ul>`);
   const btn = ctx.$("#publish");
-  btn.disabled = probs.length > 0;
-  btn.textContent = probs.length ? `Publish watch · ${probs.length} missing` : "Publish watch";
+  btn.disabled = probs.length > 0 || !changed();
+  btn.textContent = buttonLabel(probs.length);
+  btn.classList.toggle("btn-warn", isEdit() && wasCollection() && !coll);
 }
 
 function drawStatus() {
@@ -396,7 +549,7 @@ function connect(then) {
   const o = ctx.openOverlay(html`<div class="card connect" role="dialog" aria-labelledby="cn-t">
     <div class="card-head"><h3 id="cn-t">Connect this device to GitHub</h3><span class="spacer"></span><button class="btn btn-sm btn-ghost" data-close aria-label="Close">×</button></div>
     <div class="card-pad">
-      <p class="muted small">New watches are saved straight into the site's repository. This needs a personal token – once per device. Only the owner of <b>${repo}</b> can make one.</p>
+      <p class="muted small">Watches are saved straight into the site's repository. This needs a personal token – once per device. Only the owner of <b>${repo}</b> can make one.</p>
       <ol class="steps">
         <li><a class="btn btn-sm" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token on GitHub ↗</a></li>
         <li>Name it e.g. <i>Watch Out – phone</i>. <b>Repository access:</b> Only select repositories → <b>${repo.split("/")[1]}</b>.</li>
@@ -422,51 +575,130 @@ function connect(then) {
   tok.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
 }
 
+// ------------------------------------------------------------------ gem
+function cleanLinks() {
+  return draft.links.map((l) => ({ label: l.label.trim() || hostOf(l.url.trim()), url: l.url.trim(), kind: l.kind || undefined })).filter((l) => l.url);
+}
+
+/** Specifikationer; ved arkivering flyttes kortets noter med, så samlerens tekst ikke går tabt. */
+function detailLines(coll) {
+  const det = lines(draft.details);
+  if (coll || !wasCollection()) return det;
+  return [...lines(draft.notes).filter((n) => !det.includes(n)), ...det];
+}
+
+/** Commit-planen ud fra formularen. */
+function buildPlan(d, now = new Date()) {
+  const coll = draft.status === "collection";
+  const edit = isEdit();
+  const slug = edit ? orig.slug : newId();
+  const id = edit ? orig.w?.id || (d.byId.has(slug) ? uniqueId(slug, new Set(d.watches.map((w) => w.id))) : slug) : slug;
+  const dir = `media/${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, "0")}`;
+  const stamp = now.getTime().toString(36);
+  let n = 0;
+  const binary = [];
+  const images = photos.map((p) => {
+    if (p.path) return p.path;
+    const path = edit ? `${dir}/${slug}-${stamp}${++n}.jpg` : `${dir}/${slug}-${++n}.jpg`;
+    binary.push({ path, blob: p.blob });
+    return path;
+  });
+
+  // ursiden – for ure fra samlingen har siden sine egne (ofte mere detaljerede) felter
+  const own = edit && wasCollection();
+  const pModel = (own ? draft.pModel : draft.model).trim();
+  const pYear = (own ? draft.pYear : draft.year).trim();
+  const pCal = (own ? draft.pCaliber : draft.caliber).trim();
+  const oldTitle = orig?.meta?.title;
+  const oldAuto = orig ? [orig.draft.brand, own ? orig.draft.pModel : orig.draft.model].filter(Boolean).join(" ") : null;
+  const autoTitle = [draft.brand.trim(), pModel].filter(Boolean).join(" ");
+  const meta = {
+    title: oldTitle && oldTitle !== oldAuto ? oldTitle : autoTitle || draft.brand.trim(),
+    kind: "watch",
+    specs: { brand: draft.brand.trim(), model: pModel, year: pYear, caliber: pCal, details: detailLines(coll).join(" · ") },
+    links: cleanLinks().length ? cleanLinks() : undefined,
+    images,
+    source: orig?.meta?.source ? { wordpress_id: orig.meta.source.wordpress_id, url: orig.meta.source.url, modified: orig.meta.source.modified } : undefined,
+  };
+  const text = [{ path: `content/pages/${slug}.md`, content: pageText(meta, draft.body) }];
+
+  // samlingen
+  const ys = yearSort(draft.year);
+  const keepSort = edit && orig.w && String(orig.w.year) === draft.year.trim(); // bevar samlerens sorteringsår
+  const sort = keepSort ? orig.w.year_sort ?? null : ys.sort;
+  const notes = lines(draft.notes);
+  const entry = coll ? entryText({
+    id, brand: draft.brand.trim(), model: draft.model.trim() || undefined, notes: notes.length ? notes : undefined,
+    year: draft.year.trim(), year_sort: sort ?? undefined, year_approx: keepSort ? orig.w.year_approx : ys.approx,
+    caliber: draft.caliber.trim(), type: draft.type, rating: draft.rating, top75: orig?.w?.top75 ?? [], image: images[0], page: slug,
+  }) : null;
+  let collection = null;
+  if (!edit) collection = (t) => insertEntry(t, entry, draft.brand, sort);
+  else if (wasCollection() && coll) {
+    const moved = orig.w.brand !== draft.brand.trim() || (orig.w.year_sort ?? null) !== (sort ?? null);
+    collection = (t) => replaceEntry(t, orig.w.id, entry, draft.brand, sort, moved);
+  } else if (wasCollection() && !coll) collection = (t) => removeEntry(t, orig.w.id);
+  else if (coll) collection = (t) => { if (findBlock(t.split("\n"), id)) throw new Error("Already in the collection – reload the page."); return insertEntry(t, entry, draft.brand, sort); };
+
+  // billeder, der ikke længere bruges, slettes – medmindre et andet ur eller dokument også bruger dem
+  const refs = (imgs, md, links) => new Set([...imgs, ...bodyMedia(md), ...links.map((l) => String(l.url)).filter((u) => u.startsWith("media/"))]);
+  const remove = [];
+  if (edit) {
+    const before = refs([...orig.photos, ...(orig.meta.images || [])], orig.md, orig.meta.links || []);
+    const after = refs(images, draft.body, meta.links || []);
+    const shared = new Set(d.shared_media || []);
+    for (const p of before) if (!after.has(p) && !shared.has(p)) remove.push(p);
+  }
+
+  const title = [draft.brand.trim(), (coll ? draft.model.trim() : pModel)].filter(Boolean).join(" ");
+  const message = !edit ? `Nyt ur: ${title} (tilføjet via sitet)`
+    : wasCollection() && !coll ? `Arkivér ur: ${title} (via sitet)`
+      : !wasCollection() && coll ? `Flyt til samlingen: ${title} (via sitet)` : `Ret ur: ${title} (via sitet)`;
+  return { id, slug, coll, title, message, plan: { binary, text, remove, collection }, target: coll ? `#/w/${id}` : `#/p/${slug}` };
+}
+
 async function publish() {
   if (!hasToken()) return connect(publish);
   const { html, set } = ctx;
-  const d = ctx.state.data;
-  const repo = d.site.repo;
-  const id = currentId();
-  const now = new Date();
-  const dir = `media/${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, "0")}`;
-  const imgs = photos.map((_, i) => `${dir}/${id}-${i + 1}.jpg`);
-  const ys = yearSort(draft.year);
-  const title = [draft.brand.trim(), draft.model.trim()].filter(Boolean).join(" ");
-  const files = {
-    binary: photos.map((p, i) => ({ path: imgs[i], blob: p.blob })),
-    text: [{ path: `content/pages/${id}.md`, content: pageMarkdown(draft, imgs) }],
-    collection: (text) => insertEntry(text, collectionEntry(draft, id, imgs[0]), draft.brand, ys.sort),
-  };
+  const repo = ctx.state.data.site.repo;
+  const job = buildPlan(ctx.state.data);
+  if (isEdit() && orig.hasPage) {
+    // Stop, hvis siden er ændret et andet sted, siden denne version af sitet blev bygget.
+    job.plan.check = async (head) => {
+      const cur = await rawFile(repo, `content/pages/${orig.slug}.md`, head);
+      if (cur.split(/^---[ \t]*$/m).slice(2).join("---").trim() !== orig.md.trim()) throw new Error(CHANGED_ELSEWHERE);
+    };
+  }
+  const verb = !isEdit() ? "Publishing" : job.coll === wasCollection() ? "Saving" : job.coll ? "Moving to the collection:" : "Moving to the archive:";
   const steps = ["Reading the collection", "Uploading photos", "Saving to GitHub", "Building the site", "Live"];
   const o = ctx.openOverlay(html`<div class="card publishing" role="dialog" aria-live="polite">
-    <div class="card-pad"><h3>Publishing ${title}</h3>
+    <div class="card-pad"><h3>${verb} ${job.title}</h3>
       <ol class="pubsteps">${steps.map((s, i) => html`<li data-s="${i}">${s}</li>`)}</ol>
       <p class="muted small" id="pubmsg"></p><div class="row" id="pubact"></div></div></div>`);
   o.dataset.locked = "1";
   const step = (n) => ctx.$$(".pubsteps li", o).forEach((li) => { const s = Number(li.dataset.s); li.className = s < n ? "done" : s === n ? "now" : ""; });
   step(0);
   try {
-    await commitWatch(repo, files, `Nyt ur: ${title} (tilføjet via sitet)`, (n) => step(n));
+    await commit(repo, job.plan, job.message, step);
     step(3);
     delete o.dataset.locked; // gemt – nu må vinduet gerne lukkes, mens sitet bygger
-    localStorage.removeItem(DRAFT_KEY);
-    const live = await waitLive(id, (s) => { ctx.$("#pubmsg", o).textContent = `GitHub is building the site… ${s} s (usually 2–3 minutes). You can close this – it will appear by itself.`; });
+    if (!isEdit()) localStorage.removeItem(DRAFT_KEY);
+    photos = [];
+    const live = await waitLive((s) => { ctx.$("#pubmsg", o).textContent = `GitHub is building the site… ${s} s (usually 2–3 minutes). You can close this – it will update by itself.`; });
     if (live) {
       step(5);
-      ctx.$("#pubmsg", o).textContent = `${title} is now in the collection.`;
-      set(ctx.$("#pubact", o), html`<a class="btn btn-primary" href="#/w/${id}" id="view">View the watch</a><a class="btn" href="#/add" id="another">Add another</a>`);
+      ctx.$("#pubmsg", o).textContent = `${job.title} is ${job.coll ? "in the collection" : "in the archive"}.`;
+      set(ctx.$("#pubact", o), html`<a class="btn btn-primary" href="${job.target}" id="view">View the watch</a>${isEdit() ? "" : html`<a class="btn" href="#/add" id="another">Add another</a>`}`);
       // Hent de nye data: skift adresse og genindlæs.
-      ctx.$("#view", o).addEventListener("click", (e) => { e.preventDefault(); location.hash = `#/w/${id}`; location.reload(); });
+      ctx.$("#view", o).addEventListener("click", (e) => { e.preventDefault(); location.hash = job.target; location.reload(); });
+      ctx.$("#another", o)?.addEventListener("click", (e) => { e.preventDefault(); location.hash = "#/add"; location.reload(); });
     } else {
       ctx.$("#pubmsg", o).textContent = "Saved to GitHub, but the build is taking longer than usual.";
       set(ctx.$("#pubact", o), html`<a class="btn" href="https://github.com/${repo}/actions" target="_blank" rel="noopener">See the build on GitHub ↗</a>`);
     }
-    photos = [];
-    ctx.$("#another", o)?.addEventListener("click", () => { ctx.closeOverlay(); renderAdd(ctx); });
   } catch (e) {
     delete o.dataset.locked;
-    ctx.$("#pubmsg", o).textContent = e.message + " Nothing was changed – your draft is kept.";
+    ctx.$("#pubmsg", o).textContent = e.message + " Nothing was changed – your edits are kept.";
     ctx.$$(".pubsteps li.now", o).forEach((li) => (li.className = "fail"));
     set(ctx.$("#pubact", o), html`<button class="btn" data-close>Back to the form</button>`);
     if (e.status === 401) { localStorage.removeItem(TOKEN_KEY); drawStatus(); }

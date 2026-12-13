@@ -110,6 +110,7 @@ const ROUTES = {
   brands: renderBrands,
   library: renderLibrary,
   add: renderAddRoute,
+  edit: renderEditRoute,
   knowledge: () => location.replace("#/library"), // gamle menupunkter (før specs/003)
   links: () => location.replace("#/library/links"),
   archive: renderArchive,
@@ -401,6 +402,7 @@ async function renderWatch([id]) {
       <aside class="side">
         <div class="titleblock">
           <div class="row"><span class="b">${w.brand}</span><span class="spacer"></span>
+            ${editButton(w.id)}
             <div class="pager">
               <a class="btn btn-sm btn-ghost" ${prev ? raw(`href="#/w/${esc(prev)}"`) : raw('aria-disabled="true"')} title="Previous (←)">←</a>
               <a class="btn btn-sm btn-ghost" ${next ? raw(`href="#/w/${esc(next)}"`) : raw('aria-disabled="true"')} title="Next (→)">→</a>
@@ -497,7 +499,7 @@ async function renderPage([slug]) {
           ${imgs.length > 1 ? html`<div class="thumbs">${imgs.map((src, n) => html`<button data-thumb="${n}" aria-current="${n === 0}">${img(src, "")}</button>`)}</div>` : ""}
         </div>
         <aside class="side">
-          <div class="titleblock"><span class="b">${s.brand}</span><h1>${m.title}</h1>
+          <div class="titleblock"><div class="row"><span class="b">${s.brand}</span><span class="spacer"></span>${editButton(slug)}</div><h1>${m.title}</h1>
             <div class="row"><span class="pill">Previously in the collection</span>${s.year ? html`<span class="pill">${s.year}</span>` : ""}</div></div>
           <div class="card"><dl class="specs">
             ${Object.entries(s).filter(([k]) => k !== "details").map(([k, v]) => html`<dt>${k[0].toUpperCase() + k.slice(1)}</dt><dd>${v}</dd>`)}
@@ -591,10 +593,18 @@ function renderBrands() {
 const loadAdd = () => import(`./add.js?v=${BUILD}`);
 const OWNER = () => !!localStorage.getItem("wo.gh.token");
 
+const editorCtx = () => ({ html, raw, set, main, $, $$, state, toast, ratingBadge, typeChip, openOverlay, closeOverlay, loadPage, BUILD, notFound: renderNotFound });
+
 async function renderAddRoute() {
-  const m = await loadAdd();
-  m.renderAdd({ html, raw, set, main, $, $$, state, toast, ratingBadge, typeChip, openOverlay, closeOverlay });
+  (await loadAdd()).renderAdd(editorCtx());
 }
+
+async function renderEditRoute([slug]) {
+  if (!slug) return renderNotFound();
+  await (await loadAdd()).renderEdit(editorCtx(), slug);
+}
+
+const editButton = (slug) => (OWNER() ? html`<a class="btn btn-sm editbtn" href="#/edit/${slug}" title="Edit this watch">✎ Edit</a>` : "");
 
 // ------------------------------------------------------------------ library (specs/003)
 const LIB_TABS = [

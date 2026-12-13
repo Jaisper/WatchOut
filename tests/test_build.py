@@ -134,3 +134,15 @@ def test_sanitize_removes_active_content():
     low = h.lower()
     assert "<script" not in low and "onerror" not in low and "javascript:" not in low and "<iframe" not in low
     assert sanitize('<p class="x">ok</p>') == '<p class="x">ok</p>'
+
+
+def test_editor_data(site):
+    """specs/005: editoren får rå Markdown pr. side og en liste over delte medier (slettes aldrig)."""
+    c = C.load()
+    p = json.loads((site / "data/pages/serial-numbers.json").read_text())
+    assert p["md"] == c.pages["serial-numbers"].body
+    d = json.loads((site / "data/index.json").read_text())
+    shared = set(d["shared_media"])
+    assert "media/2022/10/Citizen.pdf" in shared  # både urside og dokument
+    for w in d["watches"]:
+        assert w["image"] not in shared or sum(w["image"] in (x.get("images") or []) for x in d["watches"]) > 1

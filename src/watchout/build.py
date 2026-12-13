@@ -174,6 +174,30 @@ def render_note(md_text: str) -> str:
     return re.sub(r'<a href="(https?://[^"]+)"', r'<a href="\1" target="_blank" rel="noopener"', out)
 
 
+def shared_media(c: C.Content) -> list[str]:
+    """Mediefiler, der bruges af mere end ét ur/side/dokument. Editoren (specs/005) sletter aldrig disse,
+    når et billede fjernes fra et ur. Et ur i samlingen og dets side tæller som én ejer."""
+    owners: dict[str, set[str]] = {}
+
+    def add(path: str, owner: str) -> None:
+        owners.setdefault(path, set()).add(owner)
+
+    for slug, p in c.pages.items():
+        for m in p.meta.get("images") or []:
+            add(m, slug)
+        for link in p.meta.get("links") or []:
+            if str(link.get("url", "")).startswith("media/"):
+                add(link["url"], slug)
+        for m in re.findall(r"\(\.\./\.\./(media/[^)\s]+)", p.body):
+            add(m, slug)
+    for w in c.watches:
+        if w.get("image"):
+            add(w["image"], w.get("page") or f"w:{w['id']}")
+    for d in c.documents.get("documents", []):
+        add(d["file"], f"doc:{d['id']}")
+    return sorted(m for m, o in owners.items() if len(o) > 1)
+
+
 def build_index(c: C.Content) -> dict:
     by_page = {w["page"]: w["id"] for w in c.watches if w.get("page")}
     pages = []
@@ -212,6 +236,7 @@ def build_index(c: C.Content) -> dict:
         "doc_categories": c.documents.get("categories", []),
         "videos": extract_videos(c),
         "redirects": c.redirects,
+        "shared_media": shared_media(c),
     }
 
 
@@ -246,7 +271,8 @@ def build(out: Path, root: Path = C.ROOT) -> dict:
     (data / "pages").mkdir(parents=True, exist_ok=True)
     (data / "index.json").write_text(json.dumps(index, ensure_ascii=False, sort_keys=True), encoding="utf-8")
     for slug, p in c.pages.items():
-        payload = {"slug": slug, "meta": p.meta, "html": render_body(p.body)}
+        # md = rå Markdown, så editoren (specs/005) kan redigere teksten uden at gætte den ud fra HTML
+        payload = {"slug": slug, "meta": p.meta, "html": render_body(p.body), "md": p.body}
         (data / "pages" / f"{slug}.json").write_text(json.dumps(payload, ensure_ascii=False, sort_keys=True), encoding="utf-8")
 
     # Cache-busting: GitHub Pages lader browsere cache i 10 min. Alle filer, index.html henter,
