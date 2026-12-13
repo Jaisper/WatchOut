@@ -21,10 +21,13 @@ den faktisk fanger fejl.
 
 ### IV. Statisk, hurtigt, uden afhængigheder i browseren
 Sitet er statiske filer på GitHub Pages: vanilla JS (ES-moduler), én CSS-fil, ingen bundler, ingen
-tredjeparts-scripts. Billeder leveres som nedskalerede originaler (≤1400 px) og WebP-thumbnails.
+tredjeparts-scripts. Undtagelse (1.1.0): "Add a watch" (`#/add`) kalder api.github.com direkte fra
+ejerens egen browser for at committe nyt indhold – der er ingen server. Billeder leveres som nedskalerede originaler (≤1400 px) og WebP-thumbnails.
 
 ### V. Privatliv og sikkerhed
-Ingen tracking, cookies eller analytics. YouTube indlæses først ved klik (youtube-nocookie). Al tekst
+Ingen tracking, cookies eller analytics. Ejerens GitHub-token (fine-grained, kun dette repo, Contents)
+gemmes kun i browserens localStorage på ejerens enhed og sendes kun til api.github.com. Billeder
+skaleres i browseren, før de uploades, så EXIF/GPS aldrig når repoet. YouTube indlæses først ved klik (youtube-nocookie). Al tekst
 escapes i frontend via `html```; kun HTML renderet af vores eget build fra repoets Markdown indsættes
 rå. Eksterne links åbnes med `rel="noopener"`.
 
@@ -46,4 +49,4 @@ Samme indhold giver samme output (testes). Links mellem sider er relative Markdo
 ## Governance
 Constitution går forud for øvrige konventioner. Ændringer kræver begrundelse i PR og versionsbump.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-13 | **Last Amended**: 2026-12-13
+**Version**: 1.1.0 | **Ratified**: 2026-12-13 | **Last Amended**: 2026-12-13 (specs/004: Add a watch)

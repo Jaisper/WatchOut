@@ -191,6 +191,10 @@ def validate(content: Content) -> list[str]:
             elif "onlinewebshop.net" in target:
                 errs.append(f"{where}: link til det gamle WordPress-site: {target}")
 
+    # --- site
+    if not re.match(r"^[\w.-]+/[\w.-]+$", str(content.site.get("repo", ""))):
+        errs.append("site.yaml: 'repo' skal være <ejer>/<repo> (bruges af Add a watch, specs/004)")
+
     # --- dokumenter
     cats = {c.get("id") for c in content.documents.get("categories", [])}
     seen_docs: set[str] = set()

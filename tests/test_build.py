@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from watchout import content as C
-from watchout.build import build, enhance, render_body, thumb_rel
+from watchout.build import build, enhance, render_body, sanitize, thumb_rel
 
 ROOT = C.ROOT
 
@@ -126,3 +126,11 @@ def test_assets_are_versioned(site):
     v = re.search(r'<meta name="build" content="([0-9a-f]{12})">', h).group(1)
     assert f'src="app.js?v={v}"' in h and f'href="app.css?v={v}"' in h
     assert (site / "404.html").read_text() == h
+
+
+def test_sanitize_removes_active_content():
+    """specs/004: fri tekst fra Add a watch kan ikke indsætte scripts – og stopper ikke buildet."""
+    h = render_body('Hi <script>alert(1)</script> <img src="x.jpg" onerror="alert(2)"> [a](javascript:alert(3)) <iframe src="//x"></iframe>')
+    low = h.lower()
+    assert "<script" not in low and "onerror" not in low and "javascript:" not in low and "<iframe" not in low
+    assert sanitize('<p class="x">ok</p>') == '<p class="x">ok</p>'

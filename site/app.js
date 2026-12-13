@@ -109,6 +109,7 @@ const ROUTES = {
   timeline: renderTimeline,
   brands: renderBrands,
   library: renderLibrary,
+  add: renderAddRoute,
   knowledge: () => location.replace("#/library"), // gamle menupunkter (før specs/003)
   links: () => location.replace("#/library/links"),
   archive: renderArchive,
@@ -249,6 +250,7 @@ function renderCollection(_, params) {
         <select class="select" data-f="brand" aria-label="Brand"><option value="">All brands</option>${d.brands.map((b) => html`<option ${b === state.f.brand ? "selected" : ""}>${b}</option>`)}</select>
         <select class="select" data-f="sort" aria-label="Sort">${Object.entries(SORTS).map(([k, s]) => html`<option value="${k}" ${k === state.f.sort ? "selected" : ""}>${s.label}</option>`)}</select>
         <span class="spacer"></span>
+        ${OWNER() ? html`<a class="btn btn-primary btn-sm" href="#/add">+ Add watch</a>` : ""}
         <div class="seg" role="group" aria-label="View">
           <button data-view="grid" aria-pressed="${state.f.view === "grid"}">▦ Grid</button>
           <button data-view="table" aria-pressed="${state.f.view === "table"}">☰ Table</button>
@@ -584,6 +586,16 @@ function renderBrands() {
   });
 }
 
+// ------------------------------------------------------------------ tilføj ur (specs/004)
+// add.js indlæses først, når siden bruges, og får app.js' hjælpere med (én modul-instans).
+const loadAdd = () => import(`./add.js?v=${BUILD}`);
+const OWNER = () => !!localStorage.getItem("wo.gh.token");
+
+async function renderAddRoute() {
+  const m = await loadAdd();
+  m.renderAdd({ html, raw, set, main, $, $$, state, toast, ratingBadge, typeChip, openOverlay, closeOverlay });
+}
+
 // ------------------------------------------------------------------ library (specs/003)
 const LIB_TABS = [
   ["guides", "Guides"],
@@ -716,7 +728,7 @@ function openOverlay(content, cls = "") {
 }
 function closeOverlay() {
   const o = $("#overlay-root .overlay");
-  if (!o) return;
+  if (!o || o.dataset.locked) return; // fx mens et nyt ur gemmes (specs/004)
   o.remove();
   document.body.style.overflow = "";
   openOverlay.prevFocus?.focus?.();
@@ -768,7 +780,7 @@ function searchItems() {
   const cals = new Map();
   for (const w of d.watches) { const k = w.caliber; cals.set(k, (cals.get(k) || 0) + 1); }
   for (const [c, n] of cals) items.push({ kind: "Caliber", t: c, s: plural(n, "watch", "watches"), href: `#/?q=${encodeURIComponent(c)}`, icon: "⚙", hay: norm(c), boost: 1 });
-  for (const [h, t] of [["#/timeline", "Timeline"], ["#/brands", "Brands"], ["#/library", "Library"], ["#/library/documents", "Documents"], ["#/library/videos", "Videos"], ["#/archive", "Archive"], ["#/library/links", "Links"], ["#/?rating=%2BA", "Masterpieces (+A)"]])
+  for (const [h, t] of [["#/timeline", "Timeline"], ["#/brands", "Brands"], ["#/library", "Library"], ["#/library/documents", "Documents"], ["#/library/videos", "Videos"], ["#/archive", "Archive"], ["#/library/links", "Links"], ["#/?rating=%2BA", "Masterpieces (+A)"], ["#/add", "Add a watch"]])
     items.push({ kind: "Go to", t, s: "", href: h, icon: "→", hay: norm(t), boost: 5 });
   return (searchItems.cache = items);
 }

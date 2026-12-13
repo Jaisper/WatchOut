@@ -48,7 +48,7 @@ til en rig blok: YouTube → klik-for-at-afspille, `.pdf` → dokumentkort med f
 `groups: [{id, title, items: [{name, url, note?}]}]`
 
 ## `content/site.yaml`
-`title, tagline, intro, tips[{title, text, steps[]}], projects[{title, text, url}]` (`sections` udgik i specs/003)
+`title, repo (ejer/repo, som Add a watch skriver til), tagline, intro, tips[{title, text, steps[]}], projects[{title, text, url}]` (`sections` udgik i specs/003)
 
 ## `content/documents.yaml` (specs/003)
 `categories: [{id, title}]`, `documents: [{id, title, file: media/….pdf, category, brand?, author?, page?, note?}]`.
