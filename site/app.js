@@ -406,14 +406,14 @@ async function renderWatch([id]) {
       </div>
       <aside class="side">
         <div class="titleblock">
-          <div class="row"><span class="b">${w.brand}</span><span class="spacer"></span>
+          <div class="row"><span class="spacer"></span>
             ${editButton(w.id)}
             <div class="pager">
               <a class="btn btn-sm btn-ghost" ${prev ? raw(`href="#/w/${esc(prev)}"`) : raw('aria-disabled="true"')} title="Previous (←)">←</a>
               <a class="btn btn-sm btn-ghost" ${next ? raw(`href="#/w/${esc(next)}"`) : raw('aria-disabled="true"')} title="Next (→)">→</a>
             </div>
           </div>
-          <h1>${w.model || w.caliber}</h1>
+          <h1>${brandTitle(w.brand, w.model || w.caliber)}</h1>
           <div class="row">${typeChip(w.type)}<span class="pill">${w.year}</span><span class="pill mono">${w.caliber}</span>${aiMarks(w)}</div>
         </div>
         ${w.notes?.length ? html`<ul class="notes">${w.notes.map((n) => html`<li>${n}</li>`)}</ul>` : ""}
@@ -504,7 +504,7 @@ async function renderPage([slug]) {
           ${imgs.length > 1 ? html`<div class="thumbs">${imgs.map((src, n) => html`<button data-thumb="${n}" aria-current="${n === 0}">${img(src, "")}</button>`)}</div>` : ""}
         </div>
         <aside class="side">
-          <div class="titleblock"><div class="row"><span class="b">${s.brand}</span><span class="spacer"></span>${editButton(slug)}</div><h1>${m.title}</h1>
+          <div class="titleblock"><div class="row"><span class="spacer"></span>${editButton(slug)}</div><h1>${brandTitle(s.brand, m.title)}</h1>
             <div class="row"><span class="pill">Previously in the collection</span>${s.year ? html`<span class="pill">${s.year}</span>` : ""}</div></div>
           <div class="card"><dl class="specs">
             ${Object.entries(s).filter(([k]) => k !== "details").map(([k, v]) => html`<dt>${k[0].toUpperCase() + k.slice(1)}</dt><dd>${v}</dd>`)}
@@ -607,6 +607,14 @@ async function renderAddRoute() {
 async function renderEditRoute([slug]) {
   if (!slug) return renderNotFound();
   await (await loadAdd()).renderEdit(editorCtx(), slug);
+}
+
+/** Mærke og model i samme titel og størrelse – mærket fremhævet i farve. Titler, der allerede starter med mærket, gentager det ikke. */
+function brandTitle(brand, name) {
+  const b = String(brand || "");
+  const n = String(name || "");
+  const rest = b && n.toLowerCase().startsWith(b.toLowerCase() + " ") ? n.slice(b.length + 1) : n === b ? "" : n;
+  return html`<span class="hb">${b}</span>${rest ? " " + rest : ""}`;
 }
 
 const editButton = (slug) => (OWNER() ? html`<a class="btn btn-sm editbtn" href="#/edit/${slug}" title="Edit this watch">✎ Edit</a>` : "");
