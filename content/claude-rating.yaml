@@ -11,6 +11,7 @@
 #   - Revurdering af samlerens +A-ure under top 50: Samurai SBDA001 S6 (udgået original titanium-Samurai);
 #     Bell-matic 4006A K6 (27-stens automatisk alarm, reviewet kalder K5 for lav; 7012 med mismatch undtaget);
 #     Fortis Marinemaster chrono K7 (2892-2 med kronografmodul); Cortébert-noten uden "rare" (S5).
+#   - Seiko 6309-7310 tropical S5→6: ægte tropical/spider-skiver er eftersøgte og hver især unikke (reviewets tvivl gælder originalitet, ikke knaphed).
 #   - "Last in-house"-noten på Certina DS-4 fjernet (kan ikke dokumenteres).
 # score = (history×3,5 + rarity×2,5 + quality×2) / 0,8 (maks. 100); rank 1 = højest (ved lige score: reviewets rækkefølge).
 # condition (fra fotoet) indgår ikke i scoren. review: deep (Top 50) eller individual; confidence: high/medium/low.
@@ -676,8 +677,18 @@ watches:
   confidence: high
   review: individual
   note: German in-house
-- id: cortebert-subaqua
+- id: seiko-5-tropical-dial
   rank: 69
+  score: 53.125
+  history: 5
+  rarity: 6
+  quality: 5
+  condition: 5
+  confidence: medium
+  review: individual
+  note: Tropical 'spider' dial – no two alike; the 6309 Turtle is a classic Seiko diver
+- id: cortebert-subaqua
+  rank: 70
   score: 52.5
   history: 5
   rarity: 5
@@ -687,7 +698,7 @@ watches:
   review: individual
   note: Vintage Cortébert diver
 - id: certina-2
-  rank: 70
+  rank: 71
   score: 52.5
   history: 5
   rarity: 5
@@ -697,7 +708,7 @@ watches:
   review: individual
   note: Large 1950s case
 - id: favre-leuba-harpoon-77
-  rank: 71
+  rank: 72
   score: 52.5
   history: 5
   rarity: 5
@@ -706,7 +717,7 @@ watches:
   confidence: low
   review: individual
 - id: certina-argonaut-280
-  rank: 72
+  rank: 73
   score: 52.5
   history: 5
   rarity: 5
@@ -715,15 +726,6 @@ watches:
   confidence: low
   review: individual
 - id: zenith-movado-museum
-  rank: 73
-  score: 52.5
-  history: 5
-  rarity: 5
-  quality: 6
-  condition: 8
-  confidence: medium
-  review: individual
-- id: seiko-business-a
   rank: 74
   score: 52.5
   history: 5
@@ -732,8 +734,17 @@ watches:
   condition: 8
   confidence: medium
   review: individual
-- id: tissot-seastar-516-gl
+- id: seiko-business-a
   rank: 75
+  score: 52.5
+  history: 5
+  rarity: 5
+  quality: 6
+  condition: 8
+  confidence: medium
+  review: individual
+- id: tissot-seastar-516-gl
+  rank: 76
   score: 52.5
   history: 5
   rarity: 5
@@ -742,7 +753,7 @@ watches:
   confidence: high
   review: individual
 - id: tissot-t-12-seastar-automatic
-  rank: 76
+  rank: 77
   score: 52.5
   history: 5
   rarity: 5
@@ -751,7 +762,7 @@ watches:
   confidence: low
   review: individual
 - id: seiko-bell-matic-2
-  rank: 77
+  rank: 78
   score: 52.5
   history: 5
   rarity: 5
@@ -760,7 +771,7 @@ watches:
   confidence: medium
   review: individual
 - id: certina-ds-4
-  rank: 78
+  rank: 79
   score: 51.875
   history: 5
   rarity: 4
@@ -769,7 +780,7 @@ watches:
   confidence: low
   review: individual
 - id: certina-president
-  rank: 79
+  rank: 80
   score: 51.875
   history: 5
   rarity: 4
@@ -778,7 +789,7 @@ watches:
   confidence: low
   review: individual
 - id: seiko-prospex-spb257
-  rank: 80
+  rank: 81
   score: 51.875
   history: 5
   rarity: 4
@@ -787,7 +798,7 @@ watches:
   confidence: medium
   review: individual
 - id: bulova-accutron-2
-  rank: 81
+  rank: 82
   score: 50.625
   history: 6
   rarity: 3
@@ -796,21 +807,12 @@ watches:
   confidence: high
   review: individual
 - id: fortis-marinemaster-vintage-limited
-  rank: 82
+  rank: 83
   score: 50.625
   history: 4
   rarity: 5
   quality: 7
   condition: 9
-  confidence: medium
-  review: individual
-- id: seiko-5-tropical-dial
-  rank: 83
-  score: 50
-  history: 5
-  rarity: 5
-  quality: 5
-  condition: 5
   confidence: medium
   review: individual
 - id: seiko-monster
