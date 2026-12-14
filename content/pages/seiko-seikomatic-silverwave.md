@@ -3,7 +3,7 @@ title: Seiko Seikomatic SilverWave
 kind: watch
 specs:
   brand: Seiko
-  model: Seikomatic SilverWave · J12082 · Seikos first diver · Amazing SD dial – white gold indices
+  model: Seikomatic SilverWave · J12082 · Early Seiko water-resistant model (before the 62MAS diver) · Amazing SD dial – white gold indices
   year: 1960’s – early
   caliber: Cal 603
   details: Size 37/10/18 (w/h/lug)
