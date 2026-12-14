@@ -506,7 +506,9 @@ watches:
   page: citizen-at8234
 - id: citizen-promaster-fugu-limited-2020
   brand: Citizen
-  model: Promaster Fugu LIMITED
+  model: Promaster Fugu
+  notes:
+  - Limited edition
   year: '2020'
   year_sort: 2020
   year_approx: false
@@ -515,7 +517,7 @@ watches:
   rating: A
   top75: []
   image: media/2026/03/20260309_124412.jpg
-  page: null
+  page: citizen-promaster-fugu-limited-2020
 - id: cortebert-sport-grand-prix-2
   brand: Cortébert
   model: Sport Grand Prix
