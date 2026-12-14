@@ -433,8 +433,8 @@ async function renderWatch([id]) {
         </ul></div>` : ""}
         <div class="row"><button class="btn btn-sm" data-action="share">⧉ Copy link</button>${page?.meta?.source?.modified ? html`<span class="muted tiny">Write-up last updated ${page.meta.source.modified}</span>` : ""}</div>
       </aside>
+      ${page && page.html.trim() ? html`<article class="article prose">${raw(page.html)}</article>` : ""}
     </div>
-    ${page && page.html.trim() ? html`<article class="article prose">${raw(page.html)}</article>` : ""}
     ${sameBrand.length ? html`<div class="section-title"><h2>More ${w.brand}</h2><a href="#/?brand=${encodeURIComponent(w.brand)}">See all ${sameBrand.length + 1} →</a></div>
       <div class="rail">${sameBrand.sort(SORTS.oldest.fn).map(watchCard)}</div>` : ""}
     ${sameCal.length ? html`<div class="section-title"><h2>Same caliber, other brands</h2></div><div class="rail">${sameCal.map(watchCard)}</div>` : ""}
@@ -513,8 +513,8 @@ async function renderPage([slug]) {
           ${m.links?.length ? html`<div class="card"><div class="card-head"><h3>Links & references</h3></div><ul class="links">
             ${m.links.map(linkItem)}</ul></div>` : ""}
         </aside>
+        ${page.html.trim() ? html`<article class="article prose">${raw(page.html)}</article>` : ""}
       </div>
-      ${page.html.trim() ? html`<article class="article prose">${raw(page.html)}</article>` : ""}
     `);
     bindGallery(imgs, m.title);
   } else {

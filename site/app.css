@@ -240,7 +240,13 @@ table.grid td img { width: 44px; height: 44px; border-radius: 8px; object-fit: c
 .wname { font-weight: 650; }
 
 /* ---------- detalje ---------- */
-.detail { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr); gap: 28px; align-items: start; }
+.detail { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(320px, .9fr); grid-template-rows: auto 1fr;
+  grid-template-areas: "gallery side" "article side"; gap: 28px; align-items: start; }
+/* Brødteksten starter lige under billederne – boksene i højre side fylder ved siden af */
+.detail > .gallery { grid-area: gallery; }
+.detail > .side { grid-area: side; }
+.detail > .article { grid-area: article; margin-top: 4px; }
+.detail > .article > :first-child { margin-top: 0; }
 .gallery .main { position: relative; aspect-ratio: 4/5; max-height: 74vh; width: 100%; border-radius: 14px; overflow: hidden; background: var(--surface-2); cursor: zoom-in; border: 1px solid var(--line); display: block; padding: 0; }
 .gallery .main img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .gallery .count { position: absolute; right: 12px; bottom: 12px; background: rgba(11,22,32,.7); color: #fff; font-size: 12px; font-weight: 650; padding: 3px 9px; border-radius: 999px; }
@@ -541,6 +547,7 @@ table.grid td img { width: 44px; height: 44px; border-radius: 8px; object-fit: c
 /* ---------- responsivt ---------- */
 @media (max-width: 1100px) {
   .hero, .detail { grid-template-columns: 1fr; }
+  .detail { grid-template-rows: none; grid-template-areas: "gallery" "side" "article"; }
   .side { position: static; }
   .searchbtn { min-width: 0; } .searchbtn span, .searchbtn kbd { display: none; }
 }
