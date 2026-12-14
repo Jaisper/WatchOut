@@ -16,7 +16,6 @@ watches:
   caliber: Cal 681             # påkrævet
   type: Automatic              # en af TYPES
   rating: +A                   # +A | A | B | C
-  top75: [Gemini, OpenAI]      # delmængde af TOP75
   image: media/2026/12/x.jpg   # påkrævet, skal findes
   page: certina-alarm          # valgfri; skal være en side med kind: watch
 ```
@@ -43,6 +42,11 @@ Artikler (`kind: article`) vises som Guides i Library-emnerne (specs/006). Brød
 (må pege på en redirect) og `../../media/…`. Et link alene i et afsnit bliver i buildet
 til en rig blok: YouTube → klik-for-at-afspille, `.pdf` → dokumentkort med forhåndsvisning,
 `jaisper.github.io` → indlejret, øvrige → linkkort.
+
+## `content/claude-rating.yaml` (specs/007)
+`method: {history|rarity|quality|condition|trend_2046: {weight, text}}`,
+`watches: [{id, rank, score, history, rarity, quality, condition?, trend_2046?, score_2046?, rank_2046?, note?}]`.
+Claudes rating fra samlerens Excel (erstatter `top75`). score = (history×3,5 + rarity×2,5 + quality×2)/0,8.
 
 ## `content/library.yaml` (specs/006)
 `topics: [{id, title, icon, text, guides?[artikel-slug], documents?[dokument-id], videos?[YouTube-id],

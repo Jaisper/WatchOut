@@ -264,18 +264,21 @@ def build_index(c: C.Content) -> dict:
             "modified": (p.meta.get("source") or {}).get("modified"),
         })
     pages.sort(key=lambda x: x["title"].lower())
+    claude = {e["id"]: {k: v for k, v in e.items() if k != "id"} for e in c.claude.get("watches", [])}
     watches = []
     for w in c.watches:
         page = c.pages.get(w.get("page") or "")
         imgs = list((page.meta.get("images") if page else None) or [])
         if w.get("image") and w["image"] not in imgs:
             imgs.insert(0, w["image"])
-        watches.append({**w, "thumb": thumb_rel(w["image"]) if w.get("image") else None,
+        cr = claude.get(w["id"])
+        watches.append({**w, "claude": cr, "thumb": thumb_rel(w["image"]) if w.get("image") else None,
                         "images": imgs, "specs": (page.meta.get("specs") if page else None) or {},
                         "links": (page.meta.get("links") if page else None) or []})
     return {
         "site": c.site,
         "rating_legend": c.collection.get("rating_legend", {}),
+        "claude_method": c.claude.get("method", {}),
         "ratings": C.RATINGS,
         "types": C.TYPES,
         "watches": watches,

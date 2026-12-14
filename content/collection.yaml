@@ -16,7 +16,6 @@ watches:
   caliber: NH34
   type: Automatic
   rating: B
-  top75: []
   image: media/2025/04/Screenshot_20250421_094901_Photos_Original.jpeg
   page: null
 - id: angelus-electric
@@ -32,9 +31,6 @@ watches:
   caliber: Landeron 4750
   type: Electric
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2021/02/20210206_134920.jpg
   page: angelus-electric
 - id: archimede-pilot
@@ -50,9 +46,6 @@ watches:
   caliber: Junghans 687
   type: Manual
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2022/01/9F1DC699-4C30-4D76-B2F2-F7CCC482FABD.jpeg
   page: archimede-pilot
 - id: bulova-accutron-spaceview-conversion
@@ -66,9 +59,6 @@ watches:
   caliber: Cal 214
   type: Tuning Fork
   rating: B
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/06/20190625_1306252.jpg
   page: bulova-accutron-spaceview-conversion
 - id: bulova-accutron-2
@@ -80,7 +70,6 @@ watches:
   caliber: Cal 2181F
   type: Tuning Fork
   rating: C
-  top75: []
   image: media/2020/03/20200321_074954.jpg
   page: bulova-accutron-2
 - id: cwc-w10-navigator
@@ -94,9 +83,6 @@ watches:
   caliber: Cal 2824
   type: Automatic
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2023/06/20230611_211046.jpg
   page: cwc-w10-navigator
 - id: casio-ga-2100-2020
@@ -110,7 +96,6 @@ watches:
   caliber: –
   type: Digital
   rating: C
-  top75: []
   image: media/2022/09/20220917_110857.jpg
   page: null
 - id: certina-2
@@ -124,8 +109,6 @@ watches:
   caliber: Cal 330
   type: Manual
   rating: A
-  top75:
-  - Gemini
   image: media/2020/07/60166C8B-3EC4-4137-8A16-95392779D500.jpeg
   page: certina-2
 - id: certina-ds-5
@@ -140,9 +123,6 @@ watches:
   caliber: Cal 25-45
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2020/08/20200829_142130.jpg
   page: certina-ds-5
 - id: certina-ds-6
@@ -157,9 +137,6 @@ watches:
   caliber: Cal 25-451
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2021/02/20210215_135228.jpg
   page: certina-ds-6
 - id: certina-ds-2-automatic-date-5
@@ -173,7 +150,6 @@ watches:
   caliber: Cal 25-651?
   type: Automatic
   rating: C
-  top75: []
   image: media/2025/09/IMG_0054.jpeg
   page: certina-ds-2-automatic-date-5
 - id: certina-ds
@@ -187,9 +163,6 @@ watches:
   caliber: Cal 25-66
   type: Manual
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2018/12/20181225_130719.jpg
   page: certina-ds
 - id: certina-ds-7
@@ -203,9 +176,6 @@ watches:
   caliber: Cal 25-66
   type: Manual
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2024/03/IMG_1147.jpeg
   page: certina-ds-7
 - id: certina-ds-date
@@ -217,7 +187,6 @@ watches:
   caliber: Cal 25-651
   type: Automatic
   rating: B
-  top75: []
   image: media/2019/03/20190301_122309.jpg
   page: certina-ds-date
 - id: certina-ds-2-date
@@ -229,9 +198,6 @@ watches:
   caliber: Cal 25-661
   type: Manual
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/02/20190216_124622.jpg
   page: certina-ds-2-date
 - id: certina-ds-2-automatic-day-date
@@ -243,9 +209,6 @@ watches:
   caliber: Cal 25-652
   type: Automatic
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/02/20190216_144734.jpg
   page: certina-ds-2-automatic-day-date
 - id: certina-ds-2-automatic-date
@@ -259,9 +222,6 @@ watches:
   caliber: Cal 25-651
   type: Automatic
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/01/20190112_101207-1-e1547291589576.jpg
   page: certina-ds-2-automatic-date
 - id: certina-president
@@ -275,9 +235,6 @@ watches:
   caliber: Cal 25-651
   type: Automatic
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2025/09/IMG_0055.jpeg
   page: certina-president
 - id: certina-ds-2
@@ -291,9 +248,6 @@ watches:
   caliber: Cal 25-66
   type: Manual
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2018/12/03675217-4F14-4392-821E-BE422492821C.jpeg
   page: certina-ds-2
 - id: certina-new-art
@@ -305,7 +259,6 @@ watches:
   caliber: Cal 25-651
   type: Automatic
   rating: B
-  top75: []
   image: media/2020/09/20200915_122940.jpg
   page: certina-new-art
 - id: certina-ds-2-automatic-date-4
@@ -320,9 +273,6 @@ watches:
   caliber: Cal 25-651
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2021/03/CD7FC1CE-36F3-4FC3-B727-0960AEB006FD.jpeg
   page: certina-ds-2-automatic-date-4
 - id: certina-argonaut-280
@@ -336,8 +286,6 @@ watches:
   caliber: Cal 25-66
   type: Manual
   rating: A
-  top75:
-  - Gemini
   image: media/2025/01/IMG_0046_Original.jpeg
   page: certina-argonaut-280
 - id: certina-alarm
@@ -351,7 +299,6 @@ watches:
   caliber: Cal 681
   type: Automatic
   rating: +A
-  top75: []
   image: media/2026/12/20261212_1523512.jpg
   page: certina-alarm
 - id: certina-ds-3
@@ -363,9 +310,6 @@ watches:
   caliber: Cal 919-1
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2024/01/20240107_111644.jpg
   page: certina-ds-3
 - id: certina-ds-4
@@ -380,8 +324,6 @@ watches:
   caliber: Cal 853-1
   type: Manual
   rating: A
-  top75:
-  - Gemini
   image: media/2019/08/20190807_201101.jpg
   page: certina-ds-4
 - id: certina-argonaut-285
@@ -393,7 +335,6 @@ watches:
   caliber: Cal 919-1
   type: Automatic
   rating: B
-  top75: []
   image: media/2019/08/20190827_184017.jpg
   page: certina-argonaut-285
 - id: certina-ds-8
@@ -408,7 +349,6 @@ watches:
   caliber: Cal 919-1
   type: Automatic
   rating: A
-  top75: []
   image: media/2026/05/20260531_111754.jpg
   page: certina-ds-8
 - id: certina-blue-ribbon-volvo
@@ -422,7 +362,6 @@ watches:
   caliber: Cal 25-011
   type: Automatic
   rating: B
-  top75: []
   image: media/2020/09/20200929_125829.jpg
   page: certina-blue-ribbon-volvo
 - id: christian-lass-special
@@ -436,8 +375,6 @@ watches:
   caliber: Cal 6497
   type: Manual
   rating: A
-  top75:
-  - Gemini
   image: media/2020/02/20200202_143356.jpg
   page: christian-lass-special
 - id: citizen-homer-parawater
@@ -451,8 +388,6 @@ watches:
   caliber: Cal 0201
   type: Manual
   rating: B
-  top75:
-  - OpenAI
   image: media/2020/02/20200209_152606-scaled.jpg
   page: citizen-homer-parawater
 - id: citizen-alarm-date
@@ -466,9 +401,6 @@ watches:
   caliber: Cal 3102
   type: Manual
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2020/05/20200512_065516.jpg
   page: citizen-alarm-date
 - id: citizen-7-star
@@ -483,8 +415,6 @@ watches:
   caliber: Cal 8200A
   type: Automatic
   rating: B
-  top75:
-  - OpenAI
   image: media/2025/10/IMG_0058.jpeg
   page: citizen-7-star
 - id: citizen-at8234
@@ -499,9 +429,6 @@ watches:
   caliber: Cal H800
   type: Eco-Drive
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2022/11/A4AE020E-7769-4F16-A6F5-E0DCE7FBC4AB.jpeg
   page: citizen-at8234
 - id: citizen-promaster-fugu-limited-2020
@@ -515,7 +442,6 @@ watches:
   caliber: Cal 8203
   type: Automatic
   rating: A
-  top75: []
   image: media/2026/03/20260309_124412.jpg
   page: citizen-promaster-fugu-limited-2020
 - id: cortebert-sport-grand-prix-2
@@ -530,8 +456,6 @@ watches:
   caliber: Cal 678
   type: Manual
   rating: A
-  top75:
-  - OpenAI
   image: media/2019/06/20190604_180541.jpg
   page: cortebert-sport-grand-prix-2
 - id: cortebert-subaqua
@@ -546,9 +470,6 @@ watches:
   caliber: Cal 286
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2022/07/20220703_152002.jpg
   page: cortebert-subaqua
 - id: enicar-sherpa
@@ -560,9 +481,6 @@ watches:
   caliber: Cal 1034
   type: Automatic
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/06/20190609_143309.jpg
   page: enicar-sherpa
 - id: enicar-ultrasonic-supertest
@@ -576,7 +494,6 @@ watches:
   caliber: Cal 1125
   type: Automatic
   rating: B
-  top75: []
   image: media/2019/05/20190526_151958.jpg
   page: enicar-ultrasonic-supertest
 - id: eterna-matic
@@ -591,9 +508,6 @@ watches:
   caliber: Cal 1412
   type: Automatic
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2021/01/20210114_092607.jpg
   page: eterna-matic
 - id: favre-leuba-harpoon-77
@@ -605,9 +519,6 @@ watches:
   caliber: Cal 1134
   type: Automatic
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2018/10/20181020_154244-2.jpg
   page: favre-leuba-harpoon-77
 - id: fortis-flieger-2
@@ -619,8 +530,6 @@ watches:
   caliber: Cal 2824
   type: Automatic
   rating: A
-  top75:
-  - OpenAI
   image: media/2024/03/IMG_1150.jpeg
   page: fortis-flieger-2
 - id: fortis-marinemaster-vintage-limited
@@ -635,9 +544,6 @@ watches:
   caliber: ETA 2892-2
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/10/20191002_081427.jpg
   page: fortis-marinemaster-vintage-limited
 - id: geckota-g-02-sea-hunter
@@ -649,7 +555,6 @@ watches:
   caliber: ETA 2824-2
   type: Automatic
   rating: B
-  top75: []
   image: media/2022/08/20220828_175207.jpg
   page: geckota-g-02-sea-hunter
 - id: genfa
@@ -663,8 +568,6 @@ watches:
   caliber: AS 1130
   type: Manual
   rating: B
-  top75:
-  - OpenAI
   image: media/2019/11/20191123_103228.jpg
   page: genfa
 - id: h-g-p-diver-gmt
@@ -679,7 +582,6 @@ watches:
   caliber: NH34
   type: Automatic
   rating: A
-  top75: []
   image: media/2024/09/IMG_1265.jpeg
   page: h-g-p-diver-gmt
 - id: helson-sharkdiver-300
@@ -693,7 +595,6 @@ watches:
   caliber: ETA 2824
   type: Automatic
   rating: A
-  top75: []
   image: media/2024/01/IMG_1124.jpeg
   page: helson-sharkdiver-300
 - id: hugex-chronograph
@@ -705,7 +606,6 @@ watches:
   caliber: Valjoux 92
   type: Manual
   rating: B
-  top75: []
   image: media/2019/05/20190507_191453.jpg
   page: hugex-chronograph
 - id: jeanrichard
@@ -719,9 +619,6 @@ watches:
   caliber: AS 1581
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2021/01/20210130_093410.jpg
   page: jeanrichard
 - id: longines
@@ -733,9 +630,6 @@ watches:
   caliber: Cal 30L
   type: Manual
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/02/20190225_093926.jpg
   page: longines
 - id: longines-flagship
@@ -749,9 +643,6 @@ watches:
   caliber: Cal 30L
   type: Manual
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/02/20190201_090345.jpg
   page: longines-flagship
 - id: longines-hydroconquest
@@ -763,7 +654,6 @@ watches:
   caliber: ETA 2824
   type: Automatic
   rating: A
-  top75: []
   image: media/2024/08/20240803_142250-1.jpg
   page: longines-hydroconquest
 - id: lucius-atelier-seiko-mod
@@ -775,7 +665,6 @@ watches:
   caliber: NH35
   type: Automatic
   rating: C
-  top75: []
   image: media/2021/05/20210517_070919.jpg
   page: lucius-atelier-seiko-mod
 - id: montblanc-meisterstuck
@@ -789,8 +678,6 @@ watches:
   caliber: Valjoux 7750
   type: Automatic
   rating: A
-  top75:
-  - OpenAI
   image: media/2019/01/20190112_124246.jpg
   page: montblanc-meisterstuck
 - id: mora-atlet
@@ -806,7 +693,6 @@ watches:
   caliber: AS 1130
   type: Manual
   rating: C
-  top75: []
   image: media/2019/05/E4FD59C9-31DB-4663-8793-5C1420E499A8.jpeg
   page: mora-atlet
 - id: zenith-movado-museum
@@ -818,7 +704,6 @@ watches:
   caliber: Cal 2572 C
   type: Manual
   rating: B
-  top75: []
   image: media/2023/01/20230115_122753.jpg
   page: zenith-movado-museum
 - id: nethuns-scuba-500
@@ -830,7 +715,6 @@ watches:
   caliber: NH35
   type: Automatic
   rating: B
-  top75: []
   image: media/2022/08/F6B9D756-13FE-4E11-8B93-960523EB26D6.jpeg
   page: nethuns-scuba-500
 - id: nomos-metro-38-date
@@ -844,9 +728,6 @@ watches:
   caliber: DUW 4101
   type: Manual
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2025/01/IMG_0040_Original.jpeg
   page: nomos-metro-38-date
 - id: norst-monster-homage
@@ -860,7 +741,6 @@ watches:
   caliber: NH36
   type: Automatic
   rating: C
-  top75: []
   image: media/2022/08/20220809_193821.jpg
   page: norst-monster-homage
 - id: omega
@@ -872,9 +752,6 @@ watches:
   caliber: Cal 265
   type: Manual
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/05/20190505_110154.jpg
   page: omega
 - id: omega-cal-266
@@ -886,8 +763,6 @@ watches:
   caliber: Cal 266
   type: Manual
   rating: A
-  top75:
-  - OpenAI
   image: media/2019/05/20190504_123449.jpg
   page: omega-cal-266
 - id: omega-constellation-2
@@ -901,9 +776,6 @@ watches:
   caliber: Cal 564
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2021/02/20210206_140230.jpg
   page: omega-constellation-2
 - id: omega-constellation-pie-pan
@@ -917,9 +789,6 @@ watches:
   caliber: Cal 564
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2024/03/IMG_1143.jpeg
   page: omega-constellation-pie-pan
 - id: omega-seamaster-cosmic
@@ -931,9 +800,6 @@ watches:
   caliber: Cal 613
   type: Manual
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/04/20190411_170656.jpg
   page: omega-seamaster-cosmic
 - id: omega-constellation-3
@@ -947,8 +813,6 @@ watches:
   caliber: Cal 1011
   type: Automatic
   rating: A
-  top75:
-  - OpenAI
   image: media/2019/01/20190112_124127.jpg
   page: omega-constellation-3
 - id: omega-geneve-f300hz
@@ -960,9 +824,6 @@ watches:
   caliber: Cal 1260 / ESA 9164
   type: Tuning Fork
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/04/20190411_172204.jpg
   page: omega-geneve-f300hz
 - id: omega-speedmaster-moonwatch
@@ -976,9 +837,6 @@ watches:
   caliber: Cal 1861
   type: Manual
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/01/20190112_124700.jpg
   page: omega-speedmaster-moonwatch
 - id: orator
@@ -990,9 +848,6 @@ watches:
   caliber: Cal AS 1201
   type: Manual
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2020/03/EE0F15BA-0B36-4831-A11D-382E609D7471.jpeg
   page: orator
 - id: osco-aquatic
@@ -1017,7 +872,6 @@ watches:
   caliber: ST1902
   type: Manual
   rating: B
-  top75: []
   image: media/2025/01/20250127_141601.jpg
   page: phylida-chronograph-st19
 - id: phylida-no-time-to-die
@@ -1029,7 +883,6 @@ watches:
   caliber: PT5000
   type: Automatic
   rating: A
-  top75: []
   image: media/2025/06/IMG_0053_Original.jpeg
   page: phylida-no-time-to-die
 - id: precista-prs-20c
@@ -1043,7 +896,6 @@ watches:
   caliber: ETA 6497
   type: Manual
   rating: A
-  top75: []
   image: media/2025/05/IMG_0050_Original.jpeg
   page: precista-prs-20c
 - id: precista-prs-10
@@ -1057,7 +909,6 @@ watches:
   caliber: Ronda 715Li
   type: Quartz
   rating: A
-  top75: []
   image: media/2023/06/20230611_211206.jpg
   page: precista-prs-10
 - id: proxima-mm300-homage
@@ -1071,7 +922,6 @@ watches:
   caliber: NH38
   type: Automatic
   rating: C
-  top75: []
   image: media/2022/08/ADA37BD4-5CEB-4C42-A4AC-DF389A0DD1D1.jpeg
   page: proxima-mm300-homage
 - id: rolex-sea-dweller
@@ -1083,9 +933,6 @@ watches:
   caliber: Cal 3135
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2020/06/20200609_184021-scaled.jpg
   page: rolex-sea-dweller
 - id: ruhla-digital-digi-73
@@ -1099,8 +946,6 @@ watches:
   caliber: Cal 24-34
   type: Manual
   rating: B
-  top75:
-  - OpenAI
   image: media/2018/12/233D0DF1-BB8B-40B6-8ACE-8FC63A67C009.jpeg
   page: ruhla-digital-digi-73
 - id: seals-model-a
@@ -1114,7 +959,6 @@ watches:
   caliber: Miyota 9015
   type: Automatic
   rating: C
-  top75: []
   image: media/2023/11/20231119_111443.jpg
   page: seals-model-a
 - id: tactical-frog-doxa-sub-homage
@@ -1128,7 +972,6 @@ watches:
   caliber: NH35
   type: Automatic
   rating: B
-  top75: []
   image: media/2023/01/20230115_121144.jpg
   page: tactical-frog-doxa-sub-homage
 - id: seestern-gmt-2025
@@ -1142,7 +985,6 @@ watches:
   caliber: NH34
   type: Automatic
   rating: A
-  top75: []
   image: media/2026/09/20260911_152339.jpg
   page: null
 - id: seiko-seikomatic-silverwave
@@ -1157,9 +999,6 @@ watches:
   caliber: Cal 603
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2024/08/20240826_072135.jpg
   page: seiko-seikomatic-silverwave
 - id: seiko-seikomatic-selfdater
@@ -1173,9 +1012,6 @@ watches:
   caliber: Cal 394
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2025/03/20250328_150341-1.jpg
   page: seiko-seikomatic-selfdater
 - id: seiko-cronos-special
@@ -1190,7 +1026,6 @@ watches:
   caliber: Cal 810
   type: Manual
   rating: +A
-  top75: []
   image: media/2026/06/20260605_131230.jpg
   page: seiko-cronos-special
 - id: seiko-champion-calendar-860
@@ -1204,7 +1039,6 @@ watches:
   caliber: Cal 860
   type: Manual
   rating: A
-  top75: []
   image: media/2022/12/20221211_105751.jpg
   page: seiko-champion-calendar-860
 - id: seiko-seikomatic
@@ -1218,9 +1052,6 @@ watches:
   caliber: Cal 603
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2024/10/20241019_125055.jpg
   page: seiko-seikomatic
 - id: seiko-seikomatic-2
@@ -1234,9 +1065,6 @@ watches:
   caliber: Cal 6218
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2025/06/IMG_0052_Original.jpeg
   page: seiko-seikomatic-2
 - id: seiko-business-a
@@ -1250,7 +1078,6 @@ watches:
   caliber: Cal 8346
   type: Automatic
   rating: A
-  top75: []
   image: media/2021/05/20210520_184500.jpg
   page: seiko-business-a
 - id: seiko-r-100
@@ -1266,7 +1093,6 @@ watches:
   caliber: Cal 1944
   type: Automatic
   rating: A
-  top75: []
   image: media/2022/11/20221119_112335.jpg
   page: seiko-r-100
 - id: seiko-44ks
@@ -1281,7 +1107,6 @@ watches:
   caliber: Cal 44A
   type: Manual
   rating: +A
-  top75: []
   image: media/2026/09/IMG_2155_Original.jpeg
   page: seiko-44ks
 - id: seiko-seikomatic-p
@@ -1295,9 +1120,6 @@ watches:
   caliber: Cal 5106
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2020/08/20200805_192100.jpg
   page: seiko-seikomatic-p
 - id: seiko-ks-4502
@@ -1312,9 +1134,6 @@ watches:
   caliber: Cal 45
   type: Manual
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2025/06/IMG_0051_Original.jpeg
   page: seiko-ks-4502
 - id: seiko-ks-45
@@ -1329,9 +1148,6 @@ watches:
   caliber: Cal 45
   type: Manual
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2023/08/20230813_080607.jpg
   page: seiko-ks-45
 - id: seiko-skyliner
@@ -1345,7 +1161,6 @@ watches:
   caliber: Cal 6102
   type: Manual
   rating: A
-  top75: []
   image: media/2024/05/20240522_123357-1.jpg
   page: seiko-skyliner
 - id: seiko-willard
@@ -1359,9 +1174,6 @@ watches:
   caliber: Cal 6105
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2023/09/20230930_1651172.jpg
   page: seiko-willard
 - id: seiko-king-seiko
@@ -1375,9 +1187,6 @@ watches:
   caliber: Cal 5625
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/05/20190514_211538.jpg
   page: seiko-king-seiko
 - id: grand-seiko
@@ -1392,9 +1201,6 @@ watches:
   caliber: Cal 5646
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2021/03/20210319_170607.jpg
   page: grand-seiko
 - id: seiko-bell-matic-3
@@ -1408,7 +1214,6 @@ watches:
   caliber: Cal 4006A
   type: Automatic
   rating: A
-  top75: []
   image: media/2023/03/20230318_153224.jpg
   page: seiko-bell-matic-3
 - id: seiko-bell-matic-1971
@@ -1423,7 +1228,6 @@ watches:
   caliber: Cal 4006A
   type: Automatic
   rating: B
-  top75: []
   image: media/2026/08/IMG_2107.jpeg
   page: null
 - id: seiko-pogue
@@ -1438,9 +1242,6 @@ watches:
   caliber: Cal 6139
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/04/20190421_131032.jpg
   page: seiko-pogue
 - id: seiko-bell-matic
@@ -1454,7 +1255,6 @@ watches:
   caliber: Cal 4006A
   type: Automatic
   rating: B
-  top75: []
   image: media/2019/05/20190514_190052.jpg
   page: seiko-bell-matic
 - id: seiko-world-time
@@ -1468,9 +1268,6 @@ watches:
   caliber: Cal 6117
   type: Automatic
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2020/01/20200111_134106.jpg
   page: seiko-world-time
 - id: seiko-speedtimer-pvd
@@ -1486,9 +1283,6 @@ watches:
   caliber: Cal 6139
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2025/11/20251103_104021.jpg
   page: seiko-speedtimer-pvd
 - id: seiko-ghost-panda-1972
@@ -1503,7 +1297,6 @@ watches:
   caliber: Cal 6139
   type: Automatic
   rating: +A
-  top75: []
   image: media/2026/07/IMG_2062.png
   page: null
 - id: seiko-chronograph
@@ -1518,9 +1311,6 @@ watches:
   caliber: Cal 6139
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/09/Screenshot_20190907-103506_DBA.jpg
   page: seiko-chronograph
 - id: seiko-5
@@ -1534,7 +1324,6 @@ watches:
   caliber: Cal 6119
   type: Automatic
   rating: B
-  top75: []
   image: media/2021/02/20210206_135517.jpg
   page: seiko-5
 - id: seiko-lord-matic
@@ -1548,7 +1337,6 @@ watches:
   caliber: Cal 5606
   type: Automatic
   rating: B
-  top75: []
   image: media/2021/04/9E123525-72CD-4A71-96D7-3015418EFD1A.jpeg
   page: seiko-lord-matic
 - id: seiko-bell-matic-2
@@ -1562,9 +1350,6 @@ watches:
   caliber: Cal 4006A
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2021/02/20210206_135653.jpg
   page: seiko-bell-matic-2
 - id: seiko-aquatimer
@@ -1579,8 +1364,6 @@ watches:
   caliber: Cal 6139
   type: Automatic
   rating: A
-  top75:
-  - Gemini
   image: media/2019/04/20190413_084341-2.jpg
   page: seiko-aquatimer
 - id: seiko-automatic
@@ -1592,7 +1375,6 @@ watches:
   caliber: Cal 6309
   type: Automatic
   rating: B
-  top75: []
   image: media/2020/01/Screenshot_20200125-140531_DBA.jpg
   page: seiko-automatic
 - id: seiko-king-quartz
@@ -1606,9 +1388,6 @@ watches:
   caliber: Cal 852
   type: Quartz
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2023/12/IMG_1092.jpeg
   page: seiko-king-quartz
 - id: seiko-lord-marvel-1976
@@ -1624,7 +1403,6 @@ watches:
   caliber: Cal 5740C
   type: Manual
   rating: +A
-  top75: []
   image: media/2026/06/Screenshot_20260614_130045.jpg
   page: null
 - id: seiko-helmet-darth-vader
@@ -1639,7 +1417,6 @@ watches:
   caliber: Cal 6139
   type: Automatic
   rating: A
-  top75: []
   image: media/2021/01/20210123_094401.jpg
   page: seiko-helmet-darth-vader
 - id: seiko-a159
@@ -1654,8 +1431,6 @@ watches:
   caliber: Cal A159
   type: Digital
   rating: B
-  top75:
-  - Gemini
   image: media/2022/11/E9594E66-6E30-469F-9EFA-DF7B0A398E12.jpeg
   page: seiko-a159
 - id: seiko-c359-5010-1979
@@ -1669,7 +1444,6 @@ watches:
   caliber: Cal C359
   type: Digital
   rating: B
-  top75: []
   image: media/2024/12/IMG_0010_Original.jpeg
   page: null
 - id: seiko-grand-quartz
@@ -1683,8 +1457,6 @@ watches:
   caliber: Cal 9940
   type: Quartz
   rating: A
-  top75:
-  - Gemini
   image: media/2019/08/20190807_082042.jpg
   page: seiko-grand-quartz
 - id: seiko-silverwave-quartz
@@ -1699,7 +1471,6 @@ watches:
   caliber: Cal 6030
   type: Quartz
   rating: A
-  top75: []
   image: media/2026/06/Screenshot_20260606_180731.jpg
   page: seiko-silverwave-quartz
 - id: seiko-5-tropical-dial
@@ -1713,7 +1484,6 @@ watches:
   caliber: Cal 6309
   type: Automatic
   rating: A
-  top75: []
   image: media/2026/03/IMG_1722.jpeg
   page: seiko-5-tropical-dial
 - id: seiko-chronograph-sports-100-royal-oak
@@ -1728,9 +1498,6 @@ watches:
   caliber: Cal 7A38
   type: Quartz
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2024/12/20241215_122240.jpg
   page: seiko-chronograph-sports-100-royal-oak
 - id: seiko-diver-2
@@ -1744,7 +1511,6 @@ watches:
   caliber: Cal 6309
   type: Automatic
   rating: B
-  top75: []
   image: media/2022/01/20220117_091736.jpg
   page: seiko-diver-2
 - id: seiko-diver-3
@@ -1758,7 +1524,6 @@ watches:
   caliber: Cal 6309
   type: Automatic
   rating: B
-  top75: []
   image: media/2024/11/20241104_100923.jpg
   page: seiko-diver-3
 - id: seiko-ags-titanium-diver
@@ -1773,7 +1538,6 @@ watches:
   caliber: 5M43
   type: Kinetic
   rating: A
-  top75: []
   image: media/2026/06/20260627_143331.jpg
   page: seiko-ags-titanium-diver
 - id: seiko-monster
@@ -1788,7 +1552,6 @@ watches:
   caliber: Cal 7S26
   type: Automatic
   rating: A
-  top75: []
   image: media/2022/08/20220814_173815.jpg
   page: seiko-monster
 - id: seiko-diver-skx007
@@ -1802,8 +1565,6 @@ watches:
   caliber: Cal 7S26
   type: Automatic
   rating: A
-  top75:
-  - OpenAI
   image: media/2023/02/20230212_143402.jpg
   page: seiko-diver-skx007
 - id: seiko-samurai-sbda001
@@ -1818,9 +1579,6 @@ watches:
   caliber: Cal 7S25
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2020/03/20200330_114415.jpg
   page: seiko-samurai-sbda001
 - id: seiko-marinemaster-sbdx001
@@ -1834,9 +1592,6 @@ watches:
   caliber: Cal 8L35
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2021/02/20210206_140500.jpg
   page: seiko-marinemaster-sbdx001
 - id: seiko-shogun-sbdc007
@@ -1850,7 +1605,6 @@ watches:
   caliber: Cal 6R15
   type: Automatic
   rating: +A
-  top75: []
   image: media/2020/03/20200323_160809.jpg
   page: seiko-shogun-sbdc007
 - id: seiko-blumo-sbdc033
@@ -1864,7 +1618,6 @@ watches:
   caliber: Cal 6R15
   type: Automatic
   rating: B
-  top75: []
   image: media/2021/02/20210206_135345.jpg
   page: seiko-blumo-sbdc033
 - id: seiko-prospex-spring-drive
@@ -1879,9 +1632,6 @@ watches:
   caliber: Cal 5R66
   type: Spring Drive
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2022/10/20221023_164658.jpg
   page: seiko-prospex-spring-drive
 - id: seiko-prospex-srpc49k1-black-ninja
@@ -1896,7 +1646,6 @@ watches:
   caliber: Cal 4R36
   type: Automatic
   rating: A
-  top75: []
   image: media/2021/02/FD4CCF8E-7ACB-4E37-8921-4442BC01B85B.jpeg
   page: seiko-prospex-srpc49k1-black-ninja
 - id: seiko-padi-mas
@@ -1910,7 +1659,6 @@ watches:
   caliber: Cal 6R15
   type: Automatic
   rating: A
-  top75: []
   image: media/2020/11/20201104_120930.jpg
   page: seiko-padi-mas
 - id: seiko-king-turtle
@@ -1924,7 +1672,6 @@ watches:
   caliber: Cal 4R36
   type: Automatic
   rating: B
-  top75: []
   image: media/2024/12/IMG_0036_Original.jpeg
   page: seiko-king-turtle
 - id: seiko-prospex-spb257
@@ -1938,7 +1685,6 @@ watches:
   caliber: Cal 6R35
   type: Automatic
   rating: A
-  top75: []
   image: media/2023/04/D6E53AD0-5891-4697-B1FE-FF22E0C4A051.jpeg
   page: seiko-prospex-spb257
 - id: sinn-8826-ti
@@ -1952,9 +1698,6 @@ watches:
   caliber: ETA 2892
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2024/07/Screenshot_20240721_202215_DBA2.jpg
   page: sinn-8826-ti
 - id: sinn-656-automatic
@@ -1969,9 +1712,6 @@ watches:
   caliber: ETA 2824-2
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2020/05/20200515_100903-1.jpg
   page: sinn-656-automatic
 - id: sinn-104-automatic
@@ -1983,8 +1723,6 @@ watches:
   caliber: SW 220-1
   type: Automatic
   rating: A
-  top75:
-  - OpenAI
   image: media/2020/09/20200915_134326.jpg
   page: sinn-104-automatic
 - id: steinhart-ocean-39-gmt
@@ -1996,7 +1734,6 @@ watches:
   caliber: ETA 2893-2
   type: Automatic
   rating: B
-  top75: []
   image: media/2025/09/IMG_0057.jpeg
   page: steinhart-ocean-39-gmt
 - id: suter-inter-chron
@@ -2008,7 +1745,6 @@ watches:
   caliber: Junghans 600.12
   type: Electric
   rating: C
-  top75: []
   image: media/2018/10/20181020_153854.jpg
   page: suter-inter-chron
 - id: tag-heuer-link-automatic
@@ -2022,8 +1758,6 @@ watches:
   caliber: Calibre 6
   type: Automatic
   rating: A
-  top75:
-  - OpenAI
   image: media/2023/02/20230204_082825.jpg
   page: tag-heuer-link-automatic
 - id: thiel
@@ -2035,7 +1769,6 @@ watches:
   caliber: '?'
   type: Manual
   rating: A
-  top75: []
   image: media/2024/04/IMG_1168.jpeg
   page: thiel
 - id: timefactors-baby-dreadnought-prs-52-2020-s
@@ -2047,7 +1780,6 @@ watches:
   caliber: Miyota 9015
   type: Automatic
   rating: A
-  top75: []
   image: media/2026/02/20260220_133644.jpg
   page: null
 - id: tisell-marine
@@ -2059,7 +1791,6 @@ watches:
   caliber: Miyota 90s5
   type: Automatic
   rating: B
-  top75: []
   image: media/2021/10/35DCA355-E623-4825-A450-6236E8CBCCB2.jpeg
   page: tisell-marine
 - id: tissot-lisboa-antimagnetique
@@ -2071,9 +1802,6 @@ watches:
   caliber: Cal 20
   type: Manual
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2018/10/20181020_153837.jpg
   page: tissot-lisboa-antimagnetique
 - id: tissot-pointer-date
@@ -2085,9 +1813,6 @@ watches:
   caliber: Cal 27-63
   type: Manual
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/01/20190126_104415.jpg
   page: tissot-pointer-date
 - id: tissot-antimagnetique
@@ -2099,9 +1824,6 @@ watches:
   caliber: Cal 27
   type: Manual
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2020/02/CC256158-F8C8-4E37-AF10-1E1B85AE5737.jpeg
   page: tissot-antimagnetique
 - id: tissot-seastar-2
@@ -2113,7 +1835,6 @@ watches:
   caliber: Cal 27B-2
   type: Manual
   rating: A
-  top75: []
   image: media/2019/04/20190427_135029.jpg
   page: tissot-seastar-2
 - id: tissot-t-12-seastar-automatic
@@ -2125,9 +1846,6 @@ watches:
   caliber: Cal 28.5R-21
   type: Automatic
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/01/20190112_122121.jpg
   page: tissot-t-12-seastar-automatic
 - id: tissot-seastar-4
@@ -2139,7 +1857,6 @@ watches:
   caliber: '781'
   type: Manual
   rating: B
-  top75: []
   image: media/2026/05/20260531_105223_Original.jpeg
   page: tissot-seastar-4
 - id: tissot-t-12-seastar-automatic-visodate
@@ -2151,7 +1868,6 @@ watches:
   caliber: Cal 784
   type: Automatic
   rating: B
-  top75: []
   image: media/2020/05/20200504_093916.jpg
   page: tissot-t-12-seastar-automatic-visodate
 - id: tissot-seastar-pr-516-visodate
@@ -2163,8 +1879,6 @@ watches:
   caliber: Cal 782-1
   type: Manual
   rating: A
-  top75:
-  - OpenAI
   image: media/2019/05/20190509_183833.jpg
   page: tissot-seastar-pr-516-visodate
 - id: tissot-seven-automatic
@@ -2178,8 +1892,6 @@ watches:
   caliber: Cal 2571
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
   image: media/2022/05/20220503_173320.jpg
   page: tissot-seven-automatic
 - id: tissot-seastar-516-gl
@@ -2191,8 +1903,6 @@ watches:
   caliber: Cal 794
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
   image: media/2021/02/20210206_141203.jpg
   page: tissot-seastar-516-gl
 - id: tissot-seastar-3
@@ -2204,7 +1914,6 @@ watches:
   caliber: Cal 782-1
   type: Manual
   rating: A
-  top75: []
   image: media/2020/06/20200613_092342.jpg
   page: tissot-seastar-3
 - id: tissot-tissonic
@@ -2218,9 +1927,6 @@ watches:
   caliber: ESA 9164
   type: Tuning Fork
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2018/11/8FF9A9D1-9D6E-47AD-BBDA-7146DB4FF78B.jpeg
   page: tissot-tissonic
 - id: tissot-seastar-automatic
@@ -2232,7 +1938,6 @@ watches:
   caliber: Cal 2481
   type: Automatic
   rating: B
-  top75: []
   image: media/2018/12/20181230_1054413.jpg
   page: tissot-seastar-automatic
 - id: tissot-heritage-150-year
@@ -2244,7 +1949,6 @@ watches:
   caliber: ETA 2895-1
   type: Automatic
   rating: B
-  top75: []
   image: media/2018/11/AB71A77A-18E6-4BF5-8EAE-084011D46972-e1541279075226.jpeg
   page: tissot-heritage-150-year
 - id: tudor-heritage-black-bay-chronograph
@@ -2256,9 +1960,6 @@ watches:
   caliber: MT5813 / Breitling B01
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/01/20190112_124724.jpg
   page: tudor-heritage-black-bay-chronograph
 - id: unimatic-u4-classic
@@ -2270,7 +1971,6 @@ watches:
   caliber: NH35
   type: Automatic
   rating: B
-  top75: []
   image: media/2024/01/20240107_111456.jpg
   page: unimatic-u4-classic
 - id: unimatic-u1s-mb
@@ -2284,8 +1984,6 @@ watches:
   caliber: SW200-1
   type: Automatic
   rating: A
-  top75:
-  - OpenAI
   image: media/2023/12/IMG_1097.jpeg
   page: unimatic-u1s-mb
 - id: universal-geneve
@@ -2299,9 +1997,6 @@ watches:
   caliber: Cal 129
   type: Manual
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2020/05/20200525_093345.jpg
   page: universal-geneve
 - id: vostok-amphibian
@@ -2313,7 +2008,6 @@ watches:
   caliber: Cal 2409
   type: Manual
   rating: B
-  top75: []
   image: media/2019/10/20191030_073916.jpg
   page: vostok-amphibian
 - id: zenith-sporto
@@ -2325,9 +2019,6 @@ watches:
   caliber: Cal 12-4-P-6
   type: Manual
   rating: A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/02/20190223_131807.jpg
   page: zenith-sporto
 - id: zenith-calatrava-style
@@ -2339,9 +2030,6 @@ watches:
   caliber: Cal 2532
   type: Manual
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/01/5DF0DA63-4CFD-4D6A-978F-C605A21E9A1B.jpeg
   page: zenith-calatrava-style
 - id: zenith-2600
@@ -2353,8 +2041,6 @@ watches:
   caliber: Cal 2532 PC
   type: Automatic
   rating: B
-  top75:
-  - OpenAI
   image: media/2020/02/20200209_152806-scaled.jpg
   page: zenith-2600
 - id: zenith-defy
@@ -2366,9 +2052,6 @@ watches:
   caliber: Cal 2572 PC
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2024/05/20240527_100834.jpg
   page: zenith-defy
 - id: zentra-safari
@@ -2382,7 +2065,6 @@ watches:
   caliber: ETA 9362
   type: Quartz
   rating: A
-  top75: []
   image: media/2022/05/20220530_175640.jpg
   page: zentra-safari
 - id: zodiac-sst-36000-automatic
@@ -2396,8 +2078,5 @@ watches:
   caliber: Cal 86
   type: Automatic
   rating: +A
-  top75:
-  - Gemini
-  - OpenAI
   image: media/2019/11/20191117_085836.jpg
   page: zodiac-sst-36000-automatic

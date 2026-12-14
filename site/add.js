@@ -73,7 +73,7 @@ export function yaml(obj, ind = "") {
 }
 
 export function entryText(w) {
-  const order = ["id", "brand", "model", "notes", "year", "year_sort", "year_approx", "caliber", "type", "rating", "top75", "image", "page"];
+  const order = ["id", "brand", "model", "notes", "year", "year_sort", "year_approx", "caliber", "type", "rating", "image", "page"];
   const o = Object.fromEntries(order.filter((k) => k in w).map((k) => [k, w[k]]));
   const L = yaml(o, "  ");
   L[0] = "- " + L[0].slice(2);
@@ -630,7 +630,7 @@ function buildPlan(d, now = new Date()) {
   const entry = coll ? entryText({
     id, brand: draft.brand.trim(), model: draft.model.trim() || undefined, notes: notes.length ? notes : undefined,
     year: draft.year.trim(), year_sort: sort ?? undefined, year_approx: keepSort ? orig.w.year_approx : ys.approx,
-    caliber: draft.caliber.trim(), type: draft.type, rating: draft.rating, top75: orig?.w?.top75 ?? [], image: images[0], page: slug,
+    caliber: draft.caliber.trim(), type: draft.type, rating: draft.rating, image: images[0], page: slug,
   }) : null;
   let collection = null;
   if (!edit) collection = (t) => insertEntry(t, entry, draft.brand, sort);

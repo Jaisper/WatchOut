@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 RATINGS = ["+A", "A", "B", "C"]
 TYPES = ["Automatic", "Manual", "Electric", "Tuning Fork", "Quartz", "Kinetic", "Eco-Drive",
          "Spring Drive", "Digital"]
-TOP75 = ["Gemini", "OpenAI"]
+CLAUDE_AXES = ("history", "rarity", "quality")
 KINDS = {"watch", "article"}
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 MD_LINK_RE = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
@@ -47,6 +47,7 @@ class Content:
     collection: dict
     pages: dict[str, Page]
     library: dict = field(default_factory=dict)
+    claude: dict = field(default_factory=dict)
     documents: dict = field(default_factory=dict)
     redirects: dict = field(default_factory=dict)
     errors: list[str] = field(default_factory=list)
@@ -94,6 +95,7 @@ def load(root: Path = ROOT) -> Content:
         collection=_yaml(c / "collection.yaml"),
         pages=pages,
         library=_yaml(c / "library.yaml"),
+        claude=_yaml(c / "claude-rating.yaml") if (c / "claude-rating.yaml").exists() else {},
         documents=_yaml(c / "documents.yaml"),
         redirects=_yaml(c / "redirects.yaml"),
     )
@@ -151,8 +153,8 @@ def validate(content: Content) -> list[str]:
             errs.append(f"{where}: ukendt rating {w.get('rating')!r} (tilladt: {RATINGS})")
         if w.get("type") not in TYPES:
             errs.append(f"{where}: ukendt type {w.get('type')!r} (tilladt: {TYPES})")
-        if not set(w.get("top75") or []) <= set(TOP75):
-            errs.append(f"{where}: top75 må kun indeholde {TOP75}")
+        if "top75" in w:
+            errs.append(f"{where}: top75 udgik i specs/007 – Claudes rating står i claude-rating.yaml")
         ys = w.get("year_sort")
         if ys is not None and not (1850 <= int(ys) <= 2100):
             errs.append(f"{where}: year_sort uden for interval")
@@ -230,6 +232,19 @@ def validate(content: Content) -> list[str]:
             errs.append(f"redirects.yaml {old}: siden findes stadig – slet siden eller redirecten")
         elif (e := resolve_target(content, str(target))):
             errs.append(f"redirects.yaml {old}: peger på {e}")
+
+    # --- Claudes rating (specs/007). Ukendte id'er tillades: et ur kan være flyttet til arkivet.
+    ranks: set = set()
+    for i, e in enumerate(content.claude.get("watches", [])):
+        where = f"claude-rating.yaml[{i}] {e.get('id', '?')}"
+        _req(errs, where, e, "id", "rank", "score", *CLAUDE_AXES)
+        if e.get("rank") in ranks:
+            errs.append(f"{where}: rank {e.get('rank')} er brugt to gange")
+        ranks.add(e.get("rank"))
+        if not all(isinstance(e.get(k), int) and 0 <= e[k] <= 10 for k in CLAUDE_AXES):
+            errs.append(f"{where}: history/rarity/quality skal være heltal 0–10")
+        elif abs((e["history"] * 3.5 + e["rarity"] * 2.5 + e["quality"] * 2) / 0.8 - float(e.get("score") or 0)) > 0.01:
+            errs.append(f"{where}: score passer ikke med formlen")
 
     # --- library (specs/006)
     seen_topics: set[str] = set()

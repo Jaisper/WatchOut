@@ -89,10 +89,10 @@ def test_validator_catches_errors(c):
         "rating_legend": c.collection["rating_legend"],
         "watches": [
             {"id": "Bad Id", "brand": "X", "year": "1960", "caliber": "c", "type": "Steam", "rating": "A+",
-             "image": "media/none.jpg", "page": "does-not-exist", "top75": ["Claude"]},
+             "image": "media/none.jpg", "page": "does-not-exist", "top75": ["Gemini"]},
         ]}, pages={})
     errs = "\n".join(C.validate(bad))
-    for needle in ("slug", "ukendt rating", "ukendt type", "top75", "billedet findes ikke", "siden findes ikke"):
+    for needle in ("slug", "ukendt rating", "ukendt type", "top75", "billedet findes ikke", "siden findes ikke", "top75 udgik"):
         assert needle in errs, needle
 
 
@@ -107,3 +107,17 @@ def test_media_referenced_or_explained(c):
     files = {str(f.relative_to(c.root)) for f in (c.root / "media").rglob("*") if f.is_file()}
     orphans = sorted(files - used)
     assert not orphans, f"ubrugte filer i media/: {orphans[:10]}"
+
+
+def test_claude_rating(c):
+    """specs/007: Claudes rating dækker hele samlingen, rangerne er entydige, og scoren følger formlen."""
+    rated = {e["id"]: e for e in c.claude["watches"]}
+    assert {w["id"] for w in c.watches} <= set(rated)
+    assert sorted(e["rank"] for e in rated.values()) == list(range(1, len(rated) + 1))
+    assert rated["seiko-pogue"]["rank"] == 3 and rated["seiko-pogue"]["history"] == 10
+    bad = C.Content(root=c.root, site=c.site, collection={"rating_legend": {}, "watches": []}, pages={},
+                    claude={"watches": [{"id": "x", "rank": 1, "score": 50, "history": 9, "rarity": 11, "quality": 1},
+                                        {"id": "y", "rank": 1, "score": 60, "history": 5, "rarity": 5, "quality": 5}]})
+    errs = "\n".join(C.validate(bad))
+    for needle in ("heltal 0–10", "brugt to gange", "passer ikke med formlen"):
+        assert needle in errs, needle

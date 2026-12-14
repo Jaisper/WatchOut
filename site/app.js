@@ -34,12 +34,13 @@ const state = {
   lastList: [],      // id'er i den aktuelle sortering (bruges af ← → på detaljesider)
   route: "",
 };
-const DEFAULT_F = () => ({ q: "", type: [], rating: [], era: [], brand: "", ai: [], sort: "brand", view: "grid" });
+const DEFAULT_F = () => ({ q: "", type: [], rating: [], era: [], brand: "", claude: [], sort: "brand", view: "grid" });
 const SORTS = {
   brand: { label: "Brand A–Z", fn: (a, b) => a.brand.localeCompare(b.brand) || (a.year_sort ?? 0) - (b.year_sort ?? 0) },
   oldest: { label: "Oldest first", fn: (a, b) => (a.year_sort ?? 9999) - (b.year_sort ?? 9999) || a.brand.localeCompare(b.brand) },
   newest: { label: "Newest first", fn: (a, b) => (b.year_sort ?? 0) - (a.year_sort ?? 0) || a.brand.localeCompare(b.brand) },
   rating: { label: "Rating", fn: (a, b) => RANK[a.rating] - RANK[b.rating] || a.brand.localeCompare(b.brand) },
+  claude: { label: "Claude rating", fn: (a, b) => (a.claude?.rank ?? 1e9) - (b.claude?.rank ?? 1e9) || a.brand.localeCompare(b.brand) },
   caliber: { label: "Caliber", fn: (a, b) => a.caliber.localeCompare(b.caliber, undefined, { numeric: true }) },
 };
 const RANK = { "+A": 0, A: 1, B: 2, C: 3 };
@@ -84,7 +85,7 @@ function fFromParams(p) {
   const f = DEFAULT_F();
   const list = (k) => (p.get(k) ? p.get(k).split(",").filter(Boolean) : []);
   f.q = p.get("q") || "";
-  f.type = list("type"); f.rating = list("rating"); f.era = list("era").map(Number); f.ai = list("ai");
+  f.type = list("type"); f.rating = list("rating"); f.era = list("era").map(Number); f.claude = list("claude").map(Number).filter((n) => CLAUDE_TOPS.includes(n));
   f.brand = p.get("brand") || "";
   f.sort = SORTS[p.get("sort")] ? p.get("sort") : "brand";
   f.view = p.get("view") === "table" ? "table" : "grid";
@@ -94,7 +95,7 @@ function fFromParams(p) {
 function fToHash(f) {
   const p = new URLSearchParams();
   if (f.q) p.set("q", f.q);
-  for (const k of ["type", "rating", "era", "ai"]) if (f[k].length) p.set(k, f[k].join(","));
+  for (const k of ["type", "rating", "era", "claude"]) if (f[k].length) p.set(k, f[k].join(","));
   if (f.brand) p.set("brand", f.brand);
   if (f.sort !== "brand") p.set("sort", f.sort);
   if (f.view !== "grid") p.set("view", f.view);
@@ -146,9 +147,32 @@ function ratingBadge(r, extra = "") {
   return html`<span class="rating ${rcls(r)} ${extra}" title="${RATING_TEXT[r] || ""}">${r}</span>`;
 }
 function typeChip(t) { return html`<span class="chip ${tcls(t)}">${t}</span>`; }
-function aiMarks(w) {
-  return (w.top75 || []).map((n) => html`<span class="ai-mark" title="In ${n}'s Top 75 (Feb 2026)">${n} 75</span>`);
+// Claudes rating (specs/007): rang i samlingen + score ud af 100
+const CLAUDE_TOPS = [25, 50, 75];
+function claudeMark(w) {
+  const c = w.claude;
+  return c ? html`<span class="ai-mark" title="Claude's rating: #${c.rank} in the collection, score ${fmtScore(c.score)}/100">Claude #${c.rank}</span>` : "";
 }
+const fmtScore = (x) => (Math.round(x * 10) / 10).toFixed(1).replace(/\.0$/, "");
+function claudeCard(w) {
+  const c = w.claude;
+  if (!c) return "";
+  const m = state.data.claude_method || {};
+  const total = Math.max(...state.data.watches.map((x) => x.claude?.rank || 0));
+  const axis = (k, label) => html`<div class="cax" title="${m[k]?.text || ""}"><span class="cl">${label}</span>
+    <span class="cbar" aria-hidden="true"><i style="width:${c[k] * 10}%"></i></span><span class="cv">${c[k]}<span class="muted">/10</span></span></div>`;
+  return html`<div class="card claudecard">
+    <div class="chead"><div><div class="k">Claude's rating</div><div class="v">#${c.rank} <span class="muted">of ${total}</span></div></div>
+      <div class="cscore"><strong>${fmtScore(c.score)}</strong><span class="muted small">/100</span></div></div>
+    ${axis("history", "History")}${axis("rarity", "Rarity")}${axis("quality", "Quality")}
+    ${c.note ? html`<p class="cnote small">${c.note}</p>` : ""}
+    <details class="cmethod small"><summary>How Claude scores</summary>
+      <p class="muted">Each axis is scored 0–10. Score = history 43.75% + rarity 31.25% + quality 25%, out of 100. The collector's own rating is not part of it.</p>
+      <dl>${[["history", "History"], ["rarity", "Rarity"], ["quality", "Quality"]].map(([k, l]) => html`<dt>${l}</dt><dd class="muted">${m[k]?.text || ""}</dd>`)}</dl>
+    </details>
+  </div>`;
+}
+
 function img(src, alt = "", cls = "") {
   return src ? html`<img src="${src}" alt="${alt}" loading="lazy" decoding="async" class="${cls}">` : "";
 }
@@ -161,7 +185,7 @@ function watchCard(w) {
       <span class="b">${w.brand}</span>
       <span class="m">${w.model || w.caliber}</span>
       <span class="s">${w.year} · ${w.caliber}</span>
-      <span class="ft">${typeChip(w.type)}${aiMarks(w)}</span>
+      <span class="ft">${typeChip(w.type)}${claudeMark(w)}</span>
     </div>
   </a>`;
 }
@@ -192,7 +216,7 @@ function matches(w, f, skip = "") {
   if (skip !== "rating" && f.rating.length && !f.rating.includes(w.rating)) return false;
   if (skip !== "era" && f.era.length && !f.era.includes(decade(w))) return false;
   if (skip !== "brand" && f.brand && w.brand !== f.brand) return false;
-  if (skip !== "ai" && f.ai.length && !f.ai.every((a) => (w.top75 || []).includes(a))) return false;
+  if (skip !== "claude" && f.claude.length && !f.claude.every((n) => (w.claude?.rank ?? 1e9) <= n)) return false;
   if (f.q) {
     const hay = norm([w.brand, w.model, w.year, w.caliber, w.type, ...(w.notes || []), w.specs?.details].join(" "));
     if (!norm(f.q).split(/\s+/).every((t) => hay.includes(t))) return false;
@@ -267,7 +291,7 @@ function renderCollection(_, params) {
       <div id="results"></div>
     </section>
     <p class="muted small" style="margin-top:12px">*) Rating is the collector's own, very subjective system: ${d.ratings.map((r) => html`<b>${r}</b> ${d.rating_legend[r]}; `)}
-      “Gemini 75” / “OpenAI 75” mark watches picked for each AI's Top 75 of the collection (Feb 2026).</p>
+      “Claude #” is Claude's own ranking of the collection by history, rarity and quality – see it on each watch.</p>
   `);
   bindCollection();
   renderResults();
@@ -278,7 +302,7 @@ function facetChips(key, values, label, fmtv = (v) => v) {
   const counts = new Map();
   for (const w of state.data.watches) {
     if (!matches(w, f, key)) continue;
-    const vs = key === "ai" ? w.top75 || [] : [key === "era" ? decade(w) : w[key]];
+    const vs = key === "claude" ? CLAUDE_TOPS.filter((n) => (w.claude?.rank ?? 1e9) <= n) : [key === "era" ? decade(w) : w[key]];
     for (const v of vs) counts.set(v, (counts.get(v) || 0) + 1);
   }
   return html`<div class="facet" role="group" aria-label="${label}"><span class="facet-l">${label}</span>
@@ -300,9 +324,9 @@ function renderResults() {
     ${facetChips("rating", d.ratings, "Rating")}
     ${facetChips("type", types, "Movement")}
     ${facetChips("era", eras, "Era", (e) => `${e}s`)}
-    ${facetChips("ai", ["Gemini", "OpenAI"], "AI Top 75")}
+    ${facetChips("claude", CLAUDE_TOPS, "Claude", (n) => `Top ${n}`)}
   `);
-  const active = f.q || f.brand || f.type.length || f.rating.length || f.era.length || f.ai.length;
+  const active = f.q || f.brand || f.type.length || f.rating.length || f.era.length || f.claude.length;
   set($("#resultbar"), html`<span><strong>${list.length}</strong> of ${d.watches.length} watches</span>
     ${active ? html`<button class="linkbtn" data-action="clear">Clear filters</button>` : ""}
     <span class="spacer"></span>
@@ -315,12 +339,12 @@ function renderResults() {
   if (f.view === "table") {
     const th = (k, label) => html`<th ${f.sort === k ? raw('aria-sort="ascending"') : ""}><button data-sort="${k}">${label}${f.sort === k ? " ↓" : ""}</button></th>`;
     set(box, html`<div class="tablewrap"><table class="grid"><thead><tr>
-      <th class="th-img"></th>${th("brand", "Brand")}<th>Model</th>${th("oldest", "Year")}${th("caliber", "Caliber")}<th>Type</th>${th("rating", "Rating")}<th>AI Top 75</th>
+      <th class="th-img"></th>${th("brand", "Brand")}<th>Model</th>${th("oldest", "Year")}${th("caliber", "Caliber")}<th>Type</th>${th("rating", "Rating")}${th("claude", "Claude")}
     </tr></thead><tbody>
       ${list.map((w) => html`<tr class="click" data-href="#/w/${w.id}">
         <td>${img(thumb(w), "")}</td><td class="wname">${w.brand}</td>
         <td><a href="#/w/${w.id}">${w.model || "—"}</a>${w.notes?.length ? html`<div class="muted tiny">${w.notes[0]}</div>` : ""}</td>
-        <td>${w.year}</td><td class="mono">${w.caliber}</td><td>${typeChip(w.type)}</td><td>${ratingBadge(w.rating)}</td><td>${aiMarks(w)}</td>
+        <td>${w.year}</td><td class="mono">${w.caliber}</td><td>${typeChip(w.type)}</td><td>${ratingBadge(w.rating)}</td><td class="nowrap">${w.claude ? html`<strong>#${w.claude.rank}</strong> <span class="muted small">${fmtScore(w.claude.score)}</span>` : ""}</td>
       </tr>`)}
     </tbody></table></div>`);
   } else {
@@ -414,10 +438,11 @@ async function renderWatch([id]) {
             </div>
           </div>
           <h1>${brandTitle(w.brand, w.model || w.caliber)}</h1>
-          <div class="row">${typeChip(w.type)}<span class="pill">${w.year}</span><span class="pill mono">${w.caliber}</span>${aiMarks(w)}</div>
+          <div class="row">${typeChip(w.type)}<span class="pill">${w.year}</span><span class="pill mono">${w.caliber}</span>${claudeMark(w)}</div>
         </div>
         ${w.notes?.length ? html`<ul class="notes">${w.notes.map((n) => html`<li>${n}</li>`)}</ul>` : ""}
         <div class="card ratingcard">${ratingBadge(w.rating)}<div><div class="k">Collector's rating</div><div class="v">${d.rating_legend[w.rating]}</div></div></div>
+        ${claudeCard(w)}
         <div class="card">
           <dl class="specs">
             <dt>Brand</dt><dd><a href="#/?brand=${encodeURIComponent(w.brand)}">${w.brand}</a></dd>
