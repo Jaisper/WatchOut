@@ -8,6 +8,9 @@
 #     NH34/35/36/38 → 4; ETA 2824 og Miyota 9015/90S5 → 5; ETA 2893-2 → 6. Mods (Lucius, 6309-mods) undtaget.
 #   - Seiko Cronos Special 6/5/7: Cronos er King Seikos forgænger (Daini); reviewet overså den linje.
 #   - Seiko Lord Matic 5606 4/3/6: Seikos mellemklasse over Seiko 5 (23 sten, quickset); reviewet kalder selv K5 for lav.
+#   - Revurdering af samlerens +A-ure under top 50: Samurai SBDA001 S6 (udgået original titanium-Samurai);
+#     Bell-matic 4006A K6 (27-stens automatisk alarm, reviewet kalder K5 for lav; 7012 med mismatch undtaget);
+#     Fortis Marinemaster chrono K7 (2892-2 med kronografmodul); Cortébert-noten uden "rare" (S5).
 #   - "Last in-house"-noten på Certina DS-4 fjernet (kan ikke dokumenteres).
 # score = (history×3,5 + rarity×2,5 + quality×2) / 0,8 (maks. 100); rank 1 = højest (ved lige score: reviewets rækkefølge).
 # condition (fra fotoet) indgår ikke i scoren. review: deep (Top 50) eller individual; confidence: high/medium/low.
@@ -488,8 +491,18 @@ watches:
   condition: 8
   confidence: low
   review: deep
-- id: seiko-a159
+- id: seiko-samurai-sbda001
   rank: 49
+  score: 62.5
+  history: 6
+  rarity: 6
+  quality: 7
+  condition: 8
+  confidence: medium
+  review: deep
+  note: The original titanium Samurai – discontinued and sought after
+- id: seiko-a159
+  rank: 50
   score: 61.875
   history: 7
   rarity: 6
@@ -499,7 +512,7 @@ watches:
   review: individual
   note: Early LCD with alarm and timer
 - id: seiko-c359-5010-1979
-  rank: 50
+  rank: 51
   score: 61.875
   history: 7
   rarity: 6
@@ -508,7 +521,7 @@ watches:
   confidence: medium
   review: individual
 - id: zenith-calatrava-style
-  rank: 51
+  rank: 52
   score: 61.875
   history: 6
   rarity: 5
@@ -517,7 +530,7 @@ watches:
   confidence: medium
   review: deep
 - id: enicar-sherpa
-  rank: 52
+  rank: 53
   score: 60
   history: 6
   rarity: 6
@@ -526,7 +539,7 @@ watches:
   confidence: medium
   review: individual
 - id: seiko-shogun-sbdc007
-  rank: 53
+  rank: 54
   score: 60
   history: 6
   rarity: 6
@@ -535,21 +548,12 @@ watches:
   confidence: medium
   review: individual
 - id: certina-ds-2-automatic-date-4
-  rank: 54
-  score: 59.375
-  history: 6
-  rarity: 5
-  quality: 7
-  condition: 9
-  confidence: medium
-  review: deep
-- id: seiko-samurai-sbda001
   rank: 55
   score: 59.375
   history: 6
   rarity: 5
   quality: 7
-  condition: 8
+  condition: 9
   confidence: medium
   review: deep
 - id: seiko-helmet-darth-vader
@@ -681,7 +685,7 @@ watches:
   condition: 8
   confidence: low
   review: individual
-  note: Rare vintage diver
+  note: Vintage Cortébert diver
 - id: certina-2
   rank: 70
   score: 52.5
@@ -746,8 +750,17 @@ watches:
   condition: 8
   confidence: low
   review: individual
-- id: certina-ds-4
+- id: seiko-bell-matic-2
   rank: 77
+  score: 52.5
+  history: 5
+  rarity: 5
+  quality: 6
+  condition: 9
+  confidence: medium
+  review: individual
+- id: certina-ds-4
+  rank: 78
   score: 51.875
   history: 5
   rarity: 4
@@ -756,7 +769,7 @@ watches:
   confidence: low
   review: individual
 - id: certina-president
-  rank: 78
+  rank: 79
   score: 51.875
   history: 5
   rarity: 4
@@ -765,7 +778,7 @@ watches:
   confidence: low
   review: individual
 - id: seiko-prospex-spb257
-  rank: 79
+  rank: 80
   score: 51.875
   history: 5
   rarity: 4
@@ -774,7 +787,7 @@ watches:
   confidence: medium
   review: individual
 - id: bulova-accutron-2
-  rank: 80
+  rank: 81
   score: 50.625
   history: 6
   rarity: 3
@@ -782,8 +795,17 @@ watches:
   condition: 7
   confidence: high
   review: individual
+- id: fortis-marinemaster-vintage-limited
+  rank: 82
+  score: 50.625
+  history: 4
+  rarity: 5
+  quality: 7
+  condition: 9
+  confidence: medium
+  review: individual
 - id: seiko-5-tropical-dial
-  rank: 81
+  rank: 83
   score: 50
   history: 5
   rarity: 5
@@ -792,7 +814,7 @@ watches:
   confidence: medium
   review: individual
 - id: seiko-monster
-  rank: 82
+  rank: 84
   score: 50
   history: 5
   rarity: 5
@@ -800,17 +822,8 @@ watches:
   condition: 8
   confidence: high
   review: individual
-- id: seiko-bell-matic-2
-  rank: 83
-  score: 50
-  history: 5
-  rarity: 5
-  quality: 5
-  condition: 9
-  confidence: medium
-  review: individual
 - id: certina-ds-date
-  rank: 84
+  rank: 85
   score: 49.375
   history: 5
   rarity: 4
@@ -819,7 +832,7 @@ watches:
   confidence: medium
   review: individual
 - id: certina-ds-2-automatic-date-5
-  rank: 85
+  rank: 86
   score: 49.375
   history: 5
   rarity: 4
@@ -828,7 +841,7 @@ watches:
   confidence: low
   review: individual
 - id: certina-ds-3
-  rank: 86
+  rank: 87
   score: 49.375
   history: 5
   rarity: 4
@@ -837,7 +850,7 @@ watches:
   confidence: low
   review: individual
 - id: tissot-seastar-pr-516-visodate
-  rank: 87
+  rank: 88
   score: 49.375
   history: 5
   rarity: 4
@@ -845,8 +858,26 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+- id: seiko-bell-matic
+  rank: 89
+  score: 49.375
+  history: 5
+  rarity: 4
+  quality: 6
+  condition: 7
+  confidence: medium
+  review: individual
+- id: seiko-bell-matic-3
+  rank: 90
+  score: 49.375
+  history: 5
+  rarity: 4
+  quality: 6
+  condition: 7
+  confidence: medium
+  review: individual
 - id: citizen-at8234
-  rank: 88
+  rank: 91
   score: 48.75
   history: 5
   rarity: 3
@@ -854,17 +885,8 @@ watches:
   condition: 8
   confidence: medium
   review: individual
-- id: fortis-marinemaster-vintage-limited
-  rank: 89
-  score: 48.125
-  history: 4
-  rarity: 5
-  quality: 6
-  condition: 9
-  confidence: medium
-  review: individual
 - id: certina-argonaut-285
-  rank: 90
+  rank: 92
   score: 47.5
   history: 4
   rarity: 4
@@ -873,31 +895,13 @@ watches:
   confidence: medium
   review: individual
 - id: seiko-diver-skx007
-  rank: 91
+  rank: 93
   score: 46.875
   history: 5
   rarity: 4
   quality: 5
   condition: 8
   confidence: high
-  review: individual
-- id: seiko-bell-matic
-  rank: 92
-  score: 46.875
-  history: 5
-  rarity: 4
-  quality: 5
-  condition: 7
-  confidence: medium
-  review: individual
-- id: seiko-bell-matic-3
-  rank: 93
-  score: 46.875
-  history: 5
-  rarity: 4
-  quality: 5
-  condition: 7
-  confidence: medium
   review: individual
 - id: christian-lass-special
   rank: 94
