@@ -54,5 +54,3 @@ All gold Constellation models have the observatory of Geneva hand-engraved on th
 #### Great article on the C-shape Constellations
 
 [C-Shape-OMega-Constellation.pdf](../../media/2018/10/C-Shape-OMega-Constellation.pdf)
-
-// more text to come //
