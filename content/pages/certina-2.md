@@ -1,8 +1,9 @@
 ---
-title: Certina
+title: Certina Dress
 kind: watch
 specs:
   brand: Certina
+  model: Dress
   year: '1952'
   caliber: Cal 330
   details: Size 38/xx/19 (w/h/lug mm) · a BIG boy ! · Service by Asferg july 23
