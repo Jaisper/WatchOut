@@ -49,3 +49,20 @@ Samleren sendte "WatchOut AI Fuld Rangering 2026" – en reviewet liste:
   - "World first";
   - Angelus' påstand er præciseret.
 - Boksen viser reviewniveau og sikkerhed ("In-depth review · high confidence").
+
+## Fuldt review 2026
+Samleren sendte "WatchOut Fuld Grundigt Review 2026":
+- Top 50 er beholdt fra dybdegennemgangen.
+- De øvrige 114 har fået et individuelt desk-review, primært nedjusteringer af sjældenhed uden dokumentation.
+
+Claude har revideret oven på reviewet (står i filens hoved):
+- Silverwave H8 og Marinemaster H7 er fastholdt.
+- Omega cal. 266 er sat til 4/3/6.
+- Tissot Seastar 1957 får K6, som reviewets egen tekst anbefaler.
+- Fungerende standardværker får et kvalitetsgulv, hvor reviewets tekst selv kalder K for lav:
+  - NH34/35/36/38: 4;
+  - ETA 2824 og Miyota 9015/90S5: 5;
+  - ETA 2893-2: 6.
+- DS-4-noten "last in-house" er fjernet.
+
+Reviewniveauet hedder nu `deep` eller `individual`.
