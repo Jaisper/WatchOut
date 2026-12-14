@@ -1084,14 +1084,14 @@ watches:
   brand: Seiko
   model: R-100 lady
   notes:
-  - 1944-0010
+  - '1944-0010'
   - Org. steel mesh bracelet
   - Hi-beat 36.000 (!)
   year: '1967'
   year_sort: 1967
   year_approx: false
   caliber: Cal 1944
-  type: Automatic
+  type: Manual
   rating: A
   image: media/2022/11/20221119_112335.jpg
   page: seiko-r-100
