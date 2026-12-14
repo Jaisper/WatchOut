@@ -981,8 +981,8 @@ watches:
   page: omega-speedmaster-moonwatch
 - id: orator
   brand: Orator
-  model: AS brand
-  year: 1940's
+  model: Two-tone dress
+  year: '1940''s'
   year_sort: 1940
   year_approx: true
   caliber: Cal AS 1201

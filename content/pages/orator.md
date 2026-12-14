@@ -1,9 +1,10 @@
 ---
-title: Orator
+title: Orator Two-tone dress
 kind: watch
 specs:
-  brand: Orator (A.S – Schild & Co.)
-  year: 1940’s
+  brand: Orator
+  model: Two-tone dress
+  year: '1940’s'
   caliber: Cal AS 1201
   details: Size 35/xx/18 (w/h/lug mm)
 links:
