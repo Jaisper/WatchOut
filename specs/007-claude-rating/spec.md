@@ -31,3 +31,21 @@ at rangere alle 164 ure ("Watchout – rating af 162 ure", Excel, dec. 2026) og 
 
 ## Ikke med (endnu)
 Stand og 2046-trend gemmes, men vises ikke.
+
+## 2026-review
+Samleren sendte "WatchOut AI Fuld Rangering 2026" – en reviewet liste:
+- Top 50 er dybdegennemgået; de øvrige 114 har fået en første challenge.
+- Kun historik, sjældenhed og kvalitet indgår i scoren. Trend 2046 udgik.
+
+Ændringer på sitet:
+- `claude-rating.yaml` bygger nu på reviewet.
+- Claude har lagt tre egne justeringer ovenpå (står i filens hoved):
+  - Silverwave historik 8;
+  - Marinemaster SBDX001 historik 7;
+  - Casio GA-2100 historik 3.
+- Rangen er genberegnet ud fra scoren.
+- Kommentarer, som reviewet ikke kunne dokumentere, er rettet eller fjernet. Eksempler:
+  - "Seiko's first diver";
+  - "World first";
+  - Angelus' påstand er præciseret.
+- Boksen viser reviewniveau og sikkerhed ("In-depth review · high confidence").

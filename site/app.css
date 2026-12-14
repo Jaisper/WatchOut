@@ -279,6 +279,7 @@ table.grid td img { width: 44px; height: 44px; border-radius: 8px; object-fit: c
 .cbar i { display: block; height: 100%; border-radius: inherit; background: var(--primary, var(--accent)); }
 .cax .cv { text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; }
 .cnote { margin: 2px 0 0; color: var(--ink-2); font-style: italic; }
+.creview { margin: 0; }
 .cmethod summary { cursor: pointer; color: var(--muted); font-weight: 600; }
 .cmethod p { margin: 6px 0; }
 .cmethod dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 4px 10px; }

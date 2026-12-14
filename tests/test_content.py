@@ -114,7 +114,8 @@ def test_claude_rating(c):
     rated = {e["id"]: e for e in c.claude["watches"]}
     assert {w["id"] for w in c.watches} <= set(rated)
     assert sorted(e["rank"] for e in rated.values()) == list(range(1, len(rated) + 1))
-    assert rated["seiko-pogue"]["rank"] == 3 and rated["seiko-pogue"]["history"] == 10
+    assert rated["seiko-pogue"]["rank"] == 2 and rated["seiko-pogue"]["history"] == 10
+    assert rated["seiko-seikomatic-silverwave"]["history"] == 8  # Claudes egen justering af 2026-reviewet
     bad = C.Content(root=c.root, site=c.site, collection={"rating_legend": {}, "watches": []}, pages={},
                     claude={"watches": [{"id": "x", "rank": 1, "score": 50, "history": 9, "rarity": 11, "quality": 1},
                                         {"id": "y", "rank": 1, "score": 60, "history": 5, "rarity": 5, "quality": 5}]})
