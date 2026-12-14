@@ -17,8 +17,9 @@ at rangere alle 164 ure ("Watchout – rating af 162 ure", Excel, dec. 2026) og 
   - søjler for History, Rarity og Quality (0–10);
   - kommentaren;
   - en fold-ud med metoden.
-- R4 Oversigten kan sorteres på "Claude rating" (rang 1 først). Tabellen har en sorterbar Claude-kolonne
-  (rang + score). Facetten "Claude" (All · Top 25 · Top 50 · Top 75) er ét valg ad gangen i sin egen linje og erstatter "AI Top 75".
+- R4 Oversigten kan sorteres på "Claude rating" (rang 1 først) – i sorteringsmenuen og med knappen
+  "Claude: Sort by Claude rating" i filterlinjen (slår sorteringen til/fra). Tabellen har en sorterbar Claude-kolonne
+  (rang + score). Top 25/50/75-filtre udgik efter samlerens ønske – én funktion er nok.
 - R5 Kort og tabel viser "Claude #N" i stedet for "Gemini 75"/"OpenAI 75".
 - R6 Validering:
   - akserne er heltal 0–10;
