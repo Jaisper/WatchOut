@@ -6,8 +6,7 @@ specs:
   model: KS 45-7000
   year: '1969'
   caliber: Cal 4500
-  details: Size 37/10/18 (w/h/lug) · Case restoration and full service 2018 · by Kamil, Lapinist · – dial replaced by Urma
-    (with NOS original)
+  details: Size 37/10/18 (w/h/lug) · Case restoration and full service 2018 · by Kamil, Lapinist · – dial replaced by Urma (with NOS original)
 links:
 - label: Cal 4500
   url: https://reference.grail-watch.com/family/seiko-4500/
@@ -60,5 +59,3 @@ An ‘indirectly-driven’ wheel is one driven by a wheel in the train but it it
 In the 45KS movement above, we can see that the uppermost center wheel [1] is driven by a pinion on the the second wheel [2] but it does not mesh with any other wheel and so is indirectly-driven. The lack of permanent torque on this center wheel can be seen as a slight wobble or shimmy on the otherwise smooth high-beat sweep of the 45KS second hand.
 
 The need for the unconventional and somewhat complex going train was perhaps necessitated by the extra strong mainsprings Daini fitted to these movements to drive the balance at 36000 vph. Most high beat movements have small balance wheels but for the 45KS, Daini fitted a relatively large balance wheel that required a lot of torque to gain the amplitude required.
-
-## My 2 KS45

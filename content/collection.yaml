@@ -1126,7 +1126,7 @@ watches:
   brand: Seiko
   model: King Seiko
   notes:
-  - 45-7000
+  - '45-7000'
   - Hi-beat 36.000
   year: '1968'
   year_sort: 1968
