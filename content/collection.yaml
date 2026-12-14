@@ -2237,7 +2237,7 @@ watches:
   page: tissot-seastar-automatic
 - id: tissot-heritage-150-year
   brand: Tissot
-  model: Heritage 150 Years LIMITED
+  model: Heritage 150 Years Limited
   year: '2003'
   year_sort: 2003
   year_approx: false
