@@ -51,9 +51,6 @@ Caliber 45 was a completely new design for Daini. Certain concepts were carried 
 
 As well as running at twice the rate of the earlier 44KS, the 45KS gear train was also unconventional. The barrel drives a tiny center wheel, an intermediate wheel and a large off-center driving wheel combination. This then drives the third, fourth and escape wheels. The second hand is then driven by another center wheel driven indirectly from the second wheel. Drive is transferred to the dial via a cannon pinion attached to the tiny center wheel deep inside the movement.
 
-![King Seiko 45KS Movement](https://www.beyondthedial.com/wp-content/uploads/45KS_Compound-1024x246.jpg)The unconventional 45KS going train
-1. Indirectly-driven center wheel 2. Second, third, fourth and escape wheel 3. Intermediate driving wheel 4. Tiny center wheel
-
 An ‘indirectly-driven’ wheel is one driven by a wheel in the train but it itself is not part of the train because it does not transmit power in to a neighboring wheel. A ‘directly-driven’ wheel is one the is part of the train because it is both driven by the previous wheel and also transmits power to the next wheel in the train.  A directly-driven wheel in the train will always have torque acting up on it from the main spring even when the train is locked by the escapement. An indirectly-driven wheel only receives torque when the train is unlocked and moving.
 
 In the 45KS movement above, we can see that the uppermost center wheel [1] is driven by a pinion on the the second wheel [2] but it does not mesh with any other wheel and so is indirectly-driven. The lack of permanent torque on this center wheel can be seen as a slight wobble or shimmy on the otherwise smooth high-beat sweep of the 45KS second hand.
