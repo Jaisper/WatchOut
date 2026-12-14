@@ -13,6 +13,11 @@
 #     Fortis Marinemaster chrono K7 (2892-2 med kronografmodul); Cortébert-noten uden "rare" (S5).
 #   - Seiko 6309-7310 tropical S5→6: ægte tropical/spider-skiver er eftersøgte og hver især unikke (reviewets tvivl gælder originalitet, ikke knaphed).
 #   - "Last in-house"-noten på Certina DS-4 fjernet (kan ikke dokumenteres).
+#   - Perplexity-review (dec. 2026) brugt selektivt – kun hvor det følger metodens egen regel om, at varianter ikke
+#     arver familiens førstegangs-historik: Certina DS-linjen efter 1959 (H6→4 med afstand til originalen), Seiko 6139-
+#     varianter (Pogue beholder H10), Longines 30L (ikke-Flagship) H5; samt Accutron Spaceview-konverteringen 8/3/6.
+#     Ikke brugt: den generelle nedjustering af alle tal (samme rækkefølge, ρ=0,95), R-100 (4/4/5→7/6/8 uden belæg),
+#     Cronos/Calatrava/Tudor/Lucius-ændringerne og to ombyttede modelnavne (DS-3/Argonaut 285).
 # score = (history×3,5 + rarity×2,5 + quality×2) / 0,8 (maks. 100); rank 1 = højest (ved lige score: reviewets rækkefølge).
 # condition (fra fotoet) indgår ikke i scoren. review: deep (Top 50) eller individual; confidence: high/medium/low.
 method:
@@ -160,18 +165,8 @@ watches:
   confidence: medium
   review: deep
   note: Spring Drive in titanium/ceramic
-- id: bulova-accutron-spaceview-conversion
-  rank: 14
-  score: 75.625
-  history: 9
-  rarity: 6
-  quality: 7
-  condition: 7
-  confidence: medium
-  review: deep
-  note: The tuning-fork icon (Accutron 214); a Spaceview conversion pulls it down
 - id: seiko-seikomatic-silverwave
-  rank: 15
+  rank: 14
   score: 74.375
   history: 8
   rarity: 7
@@ -181,7 +176,7 @@ watches:
   review: deep
   note: An early Seiko water-resistant model (1961) – before the 62MAS, Seiko's first professional diver (1965)
 - id: jeanrichard
-  rank: 16
+  rank: 15
   score: 74.375
   history: 8
   rarity: 7
@@ -191,7 +186,7 @@ watches:
   review: deep
   note: Aquastar Model 60 (1957–62) – an early skin diver
 - id: seiko-willard
-  rank: 17
+  rank: 16
   score: 73.75
   history: 8
   rarity: 6
@@ -201,7 +196,7 @@ watches:
   review: deep
   note: 6105 – an iconic professional Seiko diver, known from Apocalypse Now
 - id: zenith-defy
-  rank: 18
+  rank: 17
   score: 73.75
   history: 8
   rarity: 6
@@ -211,7 +206,7 @@ watches:
   review: deep
   note: Built-like-a-tank Defy
 - id: omega-speedmaster-moonwatch
-  rank: 19
+  rank: 18
   score: 73.125
   history: 10
   rarity: 3
@@ -221,7 +216,7 @@ watches:
   review: deep
   note: Moonwatch – an icon, but not rare
 - id: rolex-sea-dweller
-  rank: 20
+  rank: 19
   score: 73.125
   history: 8
   rarity: 5
@@ -231,7 +226,7 @@ watches:
   review: deep
   note: The collection's heaviest modern piece
 - id: omega-constellation-2
-  rank: 21
+  rank: 20
   score: 73.125
   history: 8
   rarity: 5
@@ -239,17 +234,8 @@ watches:
   condition: 9
   confidence: high
   review: deep
-- id: seiko-ghost-panda-1972
-  rank: 22
-  score: 72.5
-  history: 7
-  rarity: 7
-  quality: 8
-  condition: 7
-  confidence: medium
-  review: deep
 - id: certina-alarm
-  rank: 23
+  rank: 21
   score: 72.5
   history: 7
   rarity: 7
@@ -259,7 +245,7 @@ watches:
   review: deep
   note: Certina's only mechanical alarm (AS 5008, 1973–77); fits the alarm cluster
 - id: seiko-marinemaster-sbdx001
-  rank: 24
+  rank: 22
   score: 71.875
   history: 7
   rarity: 6
@@ -268,7 +254,7 @@ watches:
   confidence: high
   review: deep
 - id: longines-flagship
-  rank: 25
+  rank: 23
   score: 71.875
   history: 7
   rarity: 6
@@ -277,17 +263,8 @@ watches:
   confidence: medium
   review: deep
   note: 30L – one of the finest manual-wind movements of its era
-- id: seiko-speedtimer-pvd
-  rank: 26
-  score: 69.375
-  history: 7
-  rarity: 6
-  quality: 8
-  condition: 8
-  confidence: medium
-  review: deep
 - id: universal-geneve
-  rank: 27
+  rank: 24
   score: 69.375
   history: 7
   rarity: 6
@@ -297,7 +274,7 @@ watches:
   review: deep
   note: Universal Genève in its 1940s golden age
 - id: seiko-king-seiko
-  rank: 28
+  rank: 25
   score: 69.375
   history: 7
   rarity: 6
@@ -306,7 +283,7 @@ watches:
   confidence: high
   review: deep
 - id: eterna-matic
-  rank: 29
+  rank: 26
   score: 69.375
   history: 7
   rarity: 6
@@ -316,7 +293,7 @@ watches:
   review: deep
   note: Eterna-Matic – the ball-bearing rotor
 - id: omega
-  rank: 30
+  rank: 27
   score: 69.375
   history: 7
   rarity: 6
@@ -324,37 +301,17 @@ watches:
   condition: 5
   confidence: medium
   review: deep
-- id: longines
-  rank: 31
-  score: 68.75
-  history: 7
-  rarity: 5
-  quality: 9
-  condition: 4
-  confidence: medium
-  review: deep
-  note: 30L – one of the finest manual-wind movements of its era
-- id: certina-ds
-  rank: 32
-  score: 66.875
-  history: 7
-  rarity: 6
-  quality: 7
-  condition: 8
-  confidence: medium
-  review: deep
-  note: First DS generation
-- id: certina-ds-6
-  rank: 33
-  score: 66.875
-  history: 7
-  rarity: 6
-  quality: 7
+- id: seiko-ghost-panda-1972
+  rank: 28
+  score: 68.125
+  history: 6
+  rarity: 7
+  quality: 8
   condition: 7
   confidence: medium
   review: deep
 - id: seiko-ags-titanium-diver
-  rank: 34
+  rank: 29
   score: 66.875
   history: 7
   rarity: 6
@@ -363,17 +320,8 @@ watches:
   confidence: medium
   review: deep
   note: The Kinetic chapter, rare blue
-- id: seiko-chronograph
-  rank: 35
-  score: 66.875
-  history: 7
-  rarity: 6
-  quality: 7
-  condition: 7
-  confidence: medium
-  review: deep
 - id: tissot-pointer-date
-  rank: 36
+  rank: 30
   score: 66.875
   history: 7
   rarity: 6
@@ -382,8 +330,17 @@ watches:
   confidence: low
   review: deep
   note: Pointer-date complication
+- id: seiko-speedtimer-pvd
+  rank: 31
+  score: 65
+  history: 6
+  rarity: 6
+  quality: 8
+  condition: 8
+  confidence: medium
+  review: deep
 - id: seiko-world-time
-  rank: 37
+  rank: 32
   score: 63.75
   history: 7
   rarity: 5
@@ -391,17 +348,8 @@ watches:
   condition: 6
   confidence: high
   review: deep
-- id: certina-ds-7
-  rank: 38
-  score: 63.75
-  history: 7
-  rarity: 5
-  quality: 7
-  condition: 8
-  confidence: medium
-  review: deep
 - id: seiko-chronograph-sports-100-royal-oak
-  rank: 39
+  rank: 33
   score: 63.75
   history: 7
   rarity: 5
@@ -411,7 +359,7 @@ watches:
   review: individual
   note: All-metal quartz chronograph
 - id: citizen-alarm-date
-  rank: 40
+  rank: 34
   score: 63.75
   history: 7
   rarity: 5
@@ -421,7 +369,7 @@ watches:
   review: individual
   note: Mechanical alarm
 - id: tissot-tissonic
-  rank: 41
+  rank: 35
   score: 63.75
   history: 7
   rarity: 5
@@ -429,8 +377,18 @@ watches:
   condition: 8
   confidence: low
   review: individual
+- id: certina-ds
+  rank: 36
+  score: 62.5
+  history: 6
+  rarity: 6
+  quality: 7
+  condition: 8
+  confidence: medium
+  review: deep
+  note: First DS generation
 - id: cortebert-sport-grand-prix-2
-  rank: 42
+  rank: 37
   score: 62.5
   history: 6
   rarity: 6
@@ -438,17 +396,8 @@ watches:
   condition: 6
   confidence: low
   review: deep
-- id: seiko-aquatimer
-  rank: 43
-  score: 62.5
-  history: 6
-  rarity: 6
-  quality: 7
-  condition: 7
-  confidence: medium
-  review: deep
 - id: seiko-seikomatic-2
-  rank: 44
+  rank: 38
   score: 62.5
   history: 6
   rarity: 6
@@ -457,7 +406,7 @@ watches:
   confidence: low
   review: deep
 - id: seiko-seikomatic-p
-  rank: 45
+  rank: 39
   score: 62.5
   history: 6
   rarity: 6
@@ -466,7 +415,7 @@ watches:
   confidence: low
   review: deep
 - id: zenith-sporto
-  rank: 46
+  rank: 40
   score: 62.5
   history: 6
   rarity: 6
@@ -475,7 +424,7 @@ watches:
   confidence: low
   review: deep
 - id: seiko-seikomatic
-  rank: 47
+  rank: 41
   score: 62.5
   history: 6
   rarity: 6
@@ -484,7 +433,7 @@ watches:
   confidence: low
   review: deep
 - id: seiko-seikomatic-selfdater
-  rank: 48
+  rank: 42
   score: 62.5
   history: 6
   rarity: 6
@@ -493,7 +442,7 @@ watches:
   confidence: low
   review: deep
 - id: seiko-samurai-sbda001
-  rank: 49
+  rank: 43
   score: 62.5
   history: 6
   rarity: 6
@@ -503,7 +452,7 @@ watches:
   review: deep
   note: The original titanium Samurai – discontinued and sought after
 - id: seiko-a159
-  rank: 50
+  rank: 44
   score: 61.875
   history: 7
   rarity: 6
@@ -513,7 +462,7 @@ watches:
   review: individual
   note: Early LCD with alarm and timer
 - id: seiko-c359-5010-1979
-  rank: 51
+  rank: 45
   score: 61.875
   history: 7
   rarity: 6
@@ -522,7 +471,7 @@ watches:
   confidence: medium
   review: individual
 - id: zenith-calatrava-style
-  rank: 52
+  rank: 46
   score: 61.875
   history: 6
   rarity: 5
@@ -530,8 +479,18 @@ watches:
   condition: 6
   confidence: medium
   review: deep
+- id: longines
+  rank: 47
+  score: 60
+  history: 5
+  rarity: 5
+  quality: 9
+  condition: 4
+  confidence: medium
+  review: deep
+  note: 30L – one of the finest manual-wind movements of its era
 - id: enicar-sherpa
-  rank: 53
+  rank: 48
   score: 60
   history: 6
   rarity: 6
@@ -540,7 +499,7 @@ watches:
   confidence: medium
   review: individual
 - id: seiko-shogun-sbdc007
-  rank: 54
+  rank: 49
   score: 60
   history: 6
   rarity: 6
@@ -548,26 +507,18 @@ watches:
   condition: 8
   confidence: medium
   review: individual
-- id: certina-ds-2-automatic-date-4
-  rank: 55
+- id: bulova-accutron-spaceview-conversion
+  rank: 50
   score: 59.375
-  history: 6
-  rarity: 5
-  quality: 7
-  condition: 9
-  confidence: medium
-  review: deep
-- id: seiko-helmet-darth-vader
-  rank: 56
-  score: 59.375
-  history: 6
-  rarity: 5
-  quality: 7
+  history: 8
+  rarity: 3
+  quality: 6
   condition: 7
   confidence: medium
-  review: individual
+  review: deep
+  note: The tuning-fork icon (Accutron 214); a Spaceview conversion pulls it down
 - id: seiko-king-quartz
-  rank: 57
+  rank: 51
   score: 59.375
   history: 6
   rarity: 5
@@ -575,26 +526,8 @@ watches:
   condition: 8
   confidence: medium
   review: individual
-- id: certina-ds-2-automatic-date
-  rank: 58
-  score: 59.375
-  history: 6
-  rarity: 5
-  quality: 7
-  condition: 7
-  confidence: medium
-  review: individual
-- id: certina-ds-2-automatic-day-date
-  rank: 59
-  score: 59.375
-  history: 6
-  rarity: 5
-  quality: 7
-  condition: 6
-  confidence: medium
-  review: individual
 - id: tissot-antimagnetique
-  rank: 60
+  rank: 52
   score: 59.375
   history: 6
   rarity: 5
@@ -603,7 +536,7 @@ watches:
   confidence: low
   review: individual
 - id: seiko-cronos-special
-  rank: 61
+  rank: 53
   score: 59.375
   history: 6
   rarity: 5
@@ -613,7 +546,7 @@ watches:
   review: individual
   note: Daini's Cronos line – the platform the first King Seiko (1961) grew out of
 - id: tudor-heritage-black-bay-chronograph
-  rank: 62
+  rank: 54
   score: 58.75
   history: 6
   rarity: 4
@@ -621,8 +554,35 @@ watches:
   condition: 9
   confidence: high
   review: deep
+- id: certina-ds-6
+  rank: 55
+  score: 58.125
+  history: 5
+  rarity: 6
+  quality: 7
+  condition: 7
+  confidence: medium
+  review: deep
+- id: seiko-chronograph
+  rank: 56
+  score: 58.125
+  history: 5
+  rarity: 6
+  quality: 7
+  condition: 7
+  confidence: medium
+  review: deep
+- id: seiko-aquatimer
+  rank: 57
+  score: 58.125
+  history: 5
+  rarity: 6
+  quality: 7
+  condition: 7
+  confidence: medium
+  review: deep
 - id: sinn-8826-ti
-  rank: 63
+  rank: 58
   score: 58.125
   history: 5
   rarity: 6
@@ -631,7 +591,7 @@ watches:
   confidence: low
   review: deep
 - id: certina-ds-2
-  rank: 64
+  rank: 59
   score: 57.5
   history: 5
   rarity: 5
@@ -640,26 +600,26 @@ watches:
   confidence: medium
   review: individual
   note: Solid gold, 'as new'
-- id: certina-ds-2-date
-  rank: 65
-  score: 56.25
-  history: 6
-  rarity: 4
+- id: certina-ds-7
+  rank: 60
+  score: 55
+  history: 5
+  rarity: 5
   quality: 7
   condition: 8
-  confidence: low
-  review: individual
-- id: certina-ds-8
-  rank: 66
-  score: 55.625
+  confidence: medium
+  review: deep
+- id: seiko-helmet-darth-vader
+  rank: 61
+  score: 55
   history: 5
-  rarity: 6
-  quality: 6
+  rarity: 5
+  quality: 7
   condition: 7
-  confidence: low
+  confidence: medium
   review: individual
 - id: zenith-2600
-  rank: 67
+  rank: 62
   score: 55
   history: 5
   rarity: 5
@@ -668,7 +628,7 @@ watches:
   confidence: medium
   review: individual
 - id: nomos-metro-38-date
-  rank: 68
+  rank: 63
   score: 54.375
   history: 5
   rarity: 4
@@ -678,7 +638,7 @@ watches:
   review: individual
   note: German in-house
 - id: seiko-5-tropical-dial
-  rank: 69
+  rank: 64
   score: 53.125
   history: 5
   rarity: 6
@@ -688,7 +648,7 @@ watches:
   review: individual
   note: Tropical 'spider' dial – no two alike; the 6309 Turtle is a classic Seiko diver
 - id: cortebert-subaqua
-  rank: 70
+  rank: 65
   score: 52.5
   history: 5
   rarity: 5
@@ -698,7 +658,7 @@ watches:
   review: individual
   note: Vintage Cortébert diver
 - id: certina-2
-  rank: 71
+  rank: 66
   score: 52.5
   history: 5
   rarity: 5
@@ -708,7 +668,7 @@ watches:
   review: individual
   note: Large 1950s case
 - id: favre-leuba-harpoon-77
-  rank: 72
+  rank: 67
   score: 52.5
   history: 5
   rarity: 5
@@ -717,7 +677,7 @@ watches:
   confidence: low
   review: individual
 - id: certina-argonaut-280
-  rank: 73
+  rank: 68
   score: 52.5
   history: 5
   rarity: 5
@@ -726,7 +686,7 @@ watches:
   confidence: low
   review: individual
 - id: zenith-movado-museum
-  rank: 74
+  rank: 69
   score: 52.5
   history: 5
   rarity: 5
@@ -735,7 +695,7 @@ watches:
   confidence: medium
   review: individual
 - id: seiko-business-a
-  rank: 75
+  rank: 70
   score: 52.5
   history: 5
   rarity: 5
@@ -744,7 +704,7 @@ watches:
   confidence: medium
   review: individual
 - id: tissot-seastar-516-gl
-  rank: 76
+  rank: 71
   score: 52.5
   history: 5
   rarity: 5
@@ -753,7 +713,7 @@ watches:
   confidence: high
   review: individual
 - id: tissot-t-12-seastar-automatic
-  rank: 77
+  rank: 72
   score: 52.5
   history: 5
   rarity: 5
@@ -762,7 +722,7 @@ watches:
   confidence: low
   review: individual
 - id: seiko-bell-matic-2
-  rank: 78
+  rank: 73
   score: 52.5
   history: 5
   rarity: 5
@@ -770,17 +730,8 @@ watches:
   condition: 9
   confidence: medium
   review: individual
-- id: certina-ds-4
-  rank: 79
-  score: 51.875
-  history: 5
-  rarity: 4
-  quality: 7
-  condition: 8
-  confidence: low
-  review: individual
 - id: certina-president
-  rank: 80
+  rank: 74
   score: 51.875
   history: 5
   rarity: 4
@@ -789,7 +740,7 @@ watches:
   confidence: low
   review: individual
 - id: seiko-prospex-spb257
-  rank: 81
+  rank: 75
   score: 51.875
   history: 5
   rarity: 4
@@ -797,8 +748,44 @@ watches:
   condition: 9
   confidence: medium
   review: individual
+- id: certina-ds-8
+  rank: 76
+  score: 51.25
+  history: 4
+  rarity: 6
+  quality: 6
+  condition: 7
+  confidence: low
+  review: individual
+- id: certina-ds-2-automatic-date-4
+  rank: 77
+  score: 50.625
+  history: 4
+  rarity: 5
+  quality: 7
+  condition: 9
+  confidence: medium
+  review: deep
+- id: certina-ds-2-automatic-date
+  rank: 78
+  score: 50.625
+  history: 4
+  rarity: 5
+  quality: 7
+  condition: 7
+  confidence: medium
+  review: individual
+- id: certina-ds-2-automatic-day-date
+  rank: 79
+  score: 50.625
+  history: 4
+  rarity: 5
+  quality: 7
+  condition: 6
+  confidence: medium
+  review: individual
 - id: bulova-accutron-2
-  rank: 82
+  rank: 80
   score: 50.625
   history: 6
   rarity: 3
@@ -807,7 +794,7 @@ watches:
   confidence: high
   review: individual
 - id: fortis-marinemaster-vintage-limited
-  rank: 83
+  rank: 81
   score: 50.625
   history: 4
   rarity: 5
@@ -816,7 +803,7 @@ watches:
   confidence: medium
   review: individual
 - id: seiko-monster
-  rank: 84
+  rank: 82
   score: 50
   history: 5
   rarity: 5
@@ -824,35 +811,8 @@ watches:
   condition: 8
   confidence: high
   review: individual
-- id: certina-ds-date
-  rank: 85
-  score: 49.375
-  history: 5
-  rarity: 4
-  quality: 6
-  condition: 6
-  confidence: medium
-  review: individual
-- id: certina-ds-2-automatic-date-5
-  rank: 86
-  score: 49.375
-  history: 5
-  rarity: 4
-  quality: 6
-  condition: 5
-  confidence: low
-  review: individual
-- id: certina-ds-3
-  rank: 87
-  score: 49.375
-  history: 5
-  rarity: 4
-  quality: 6
-  condition: 9
-  confidence: low
-  review: individual
 - id: tissot-seastar-pr-516-visodate
-  rank: 88
+  rank: 83
   score: 49.375
   history: 5
   rarity: 4
@@ -861,7 +821,7 @@ watches:
   confidence: medium
   review: individual
 - id: seiko-bell-matic
-  rank: 89
+  rank: 84
   score: 49.375
   history: 5
   rarity: 4
@@ -870,7 +830,7 @@ watches:
   confidence: medium
   review: individual
 - id: seiko-bell-matic-3
-  rank: 90
+  rank: 85
   score: 49.375
   history: 5
   rarity: 4
@@ -879,7 +839,7 @@ watches:
   confidence: medium
   review: individual
 - id: citizen-at8234
-  rank: 91
+  rank: 86
   score: 48.75
   history: 5
   rarity: 3
@@ -887,8 +847,26 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+- id: certina-ds-2-date
+  rank: 87
+  score: 47.5
+  history: 4
+  rarity: 4
+  quality: 7
+  condition: 8
+  confidence: low
+  review: individual
+- id: certina-ds-4
+  rank: 88
+  score: 47.5
+  history: 4
+  rarity: 4
+  quality: 7
+  condition: 8
+  confidence: low
+  review: individual
 - id: certina-argonaut-285
-  rank: 92
+  rank: 89
   score: 47.5
   history: 4
   rarity: 4
@@ -897,7 +875,7 @@ watches:
   confidence: medium
   review: individual
 - id: seiko-diver-skx007
-  rank: 93
+  rank: 90
   score: 46.875
   history: 5
   rarity: 4
@@ -906,7 +884,7 @@ watches:
   confidence: high
   review: individual
 - id: christian-lass-special
-  rank: 94
+  rank: 91
   score: 46.25
   history: 3
   rarity: 5
@@ -916,7 +894,7 @@ watches:
   review: individual
   note: A personal one-off
 - id: citizen-homer-parawater
-  rank: 95
+  rank: 92
   score: 45.625
   history: 4
   rarity: 5
@@ -925,13 +903,40 @@ watches:
   confidence: medium
   review: individual
 - id: seiko-champion-calendar-860
-  rank: 96
+  rank: 93
   score: 45.625
   history: 4
   rarity: 5
   quality: 5
   condition: 9
   confidence: medium
+  review: individual
+- id: certina-ds-date
+  rank: 94
+  score: 45
+  history: 4
+  rarity: 4
+  quality: 6
+  condition: 6
+  confidence: medium
+  review: individual
+- id: certina-ds-2-automatic-date-5
+  rank: 95
+  score: 45
+  history: 4
+  rarity: 4
+  quality: 6
+  condition: 5
+  confidence: low
+  review: individual
+- id: certina-ds-3
+  rank: 96
+  score: 45
+  history: 4
+  rarity: 4
+  quality: 6
+  condition: 9
+  confidence: low
   review: individual
 - id: hugex-chronograph
   rank: 97
