@@ -66,3 +66,16 @@ Claude har revideret oven på reviewet (står i filens hoved):
 - DS-4-noten "last in-house" er fjernet.
 
 Reviewniveauet hedder nu `deep` eller `individual`.
+
+## Perplexity-review med begrundelser (2026-12-14)
+
+40 ure havde individuelle begrundelser, 124 kun regelbaserede skabeloner.
+Overtaget:
+- Seiko R-100 6/6/7: kal. 1944 er et 36.000 vph hi-beat-værk i dameformat (1967). Det støttes af samlerens egen note.
+  Perplexity foreslog 7/6/8; "verdens første" er ikke verificeret, derfor lidt lavere.
+- Omega Constellation (C-shape, kal. 564) H8→7: ikke pie-pan-udgaven.
+
+Afvist:
+- Den generelle nedskrivning: den ændrer skalaen, ikke rækkefølgen.
+- Skabelonbegrundelser, der modsiger tidligere begrundede valg (Cronos, Samurai, Bell-matic, 6309 tropical, kvalitetsgulve).
+- Ejeroplysninger om stand og funktion. Stand indgår ikke i scoren.
