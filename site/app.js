@@ -85,7 +85,7 @@ function fFromParams(p) {
   const f = DEFAULT_F();
   const list = (k) => (p.get(k) ? p.get(k).split(",").filter(Boolean) : []);
   f.q = p.get("q") || "";
-  f.type = list("type"); f.rating = list("rating"); f.era = list("era").map(Number); f.claude = list("claude").map(Number).filter((n) => CLAUDE_TOPS.includes(n));
+  f.type = list("type"); f.rating = list("rating"); f.era = list("era").map(Number); f.claude = list("claude").map(Number).filter((n) => CLAUDE_TOPS.includes(n)).slice(0, 1);
   f.brand = p.get("brand") || "";
   f.sort = SORTS[p.get("sort")] ? p.get("sort") : "brand";
   f.view = p.get("view") === "table" ? "table" : "grid";
@@ -216,7 +216,7 @@ function matches(w, f, skip = "") {
   if (skip !== "rating" && f.rating.length && !f.rating.includes(w.rating)) return false;
   if (skip !== "era" && f.era.length && !f.era.includes(decade(w))) return false;
   if (skip !== "brand" && f.brand && w.brand !== f.brand) return false;
-  if (skip !== "claude" && f.claude.length && !f.claude.every((n) => (w.claude?.rank ?? 1e9) <= n)) return false;
+  if (skip !== "claude" && f.claude.length && (w.claude?.rank ?? 1e9) > f.claude[0]) return false;
   if (f.q) {
     const hay = norm([w.brand, w.model, w.year, w.caliber, w.type, ...(w.notes || []), w.specs?.details].join(" "));
     if (!norm(f.q).split(/\s+/).every((t) => hay.includes(t))) return false;
@@ -313,6 +313,18 @@ function facetChips(key, values, label, fmtv = (v) => v) {
     })}</div>`;
 }
 
+// Claude-rating: ét valg ad gangen (Top 25 ⊂ Top 50 ⊂ Top 75), i sin egen linje
+function claudeFacet() {
+  const f = state.f;
+  const base = state.data.watches.filter((w) => matches(w, f, "claude"));
+  const cur = f.claude[0] || 0;
+  return html`<div class="facet facet-row" role="radiogroup" aria-label="Claude rating"><span class="facet-l">Claude</span>
+    ${[0, ...CLAUDE_TOPS].map((n) => {
+      const cnt = n ? base.filter((w) => (w.claude?.rank ?? 1e9) <= n).length : base.length;
+      return html`<button class="togglechip" role="radio" data-claude="${n}" aria-pressed="${cur === n}" aria-checked="${cur === n}">${n ? `Top ${n}` : "All"}<span class="n">${cnt}</span></button>`;
+    })}</div>`;
+}
+
 function renderResults() {
   const f = state.f;
   const d = state.data;
@@ -324,7 +336,7 @@ function renderResults() {
     ${facetChips("rating", d.ratings, "Rating")}
     ${facetChips("type", types, "Movement")}
     ${facetChips("era", eras, "Era", (e) => `${e}s`)}
-    ${facetChips("claude", CLAUDE_TOPS, "Claude", (n) => `Top ${n}`)}
+    ${claudeFacet()}
   `);
   const active = f.q || f.brand || f.type.length || f.rating.length || f.era.length || f.claude.length;
   set($("#resultbar"), html`<span><strong>${list.length}</strong> of ${d.watches.length} watches</span>
@@ -372,6 +384,12 @@ function bindCollection() {
     if (k === "brand" || k === "sort") updateFilters((f) => (f[k] = e.target.value));
   });
   sec.addEventListener("click", (e) => {
+    const top = e.target.closest("[data-claude]");
+    if (top) {
+      const n = Number(top.dataset.claude);
+      updateFilters((f) => { f.claude = n ? [n] : []; });
+      return;
+    }
     const chip = e.target.closest("[data-facet]");
     if (chip) {
       const k = chip.dataset.facet;
