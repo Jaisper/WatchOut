@@ -36,10 +36,6 @@ Everyone wanted the latest and greatest, quartz! With a precision that was way b
 
 Quartz was a new thing and their was a steep evolution during this period, from the earliest with a precision of +/- 15 seconds per month to +/-10 seconds per year. In addition to this you also had the Superior line which in 1978-79 reached +/- 5 seconds a year. Approximately 25 different movements were developed during a period of less than 10 years.
 
-Below some information from [The Seiko Book](https://mollewatch.com/2016/01/06/seiko-books/) and a [battery list](https://drive.google.com/file/d/0B7m8_X1IE8PWMWJjYmM1NzgtOGY2ZS00YjM4LTk4NjctYTU5ZmJiOTk5M2Jh/view?usp=sharing&authkey=CJn6qrAN) in a table:
-
-![GQKQList.jpg](https://mollewatch.files.wordpress.com/2017/08/gqkqlist.jpg?w=648)
-
 In 1978 the caliber 9940 was first produced. With an accuracy rated at 10spy – the same as today’s Grand Seiko cal. 9F – the 9940 is shown for the first time in the JDM 1979 V2 catalogue, on page 6 priced at 75,000 Yen. In todays money that would be some 940 dollars.
 
 In the twin models two quartz oscillators were set alongside each other; one was used to detect the temperature so that variations due to temperature change in the other oscillator could be compensated for.

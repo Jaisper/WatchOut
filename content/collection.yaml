@@ -1450,7 +1450,7 @@ watches:
   brand: Seiko
   model: Grand Quartz (twin)
   notes:
-  - 9940-8000
+  - '9940-8000'
   year: '1979'
   year_sort: 1979
   year_approx: false
