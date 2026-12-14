@@ -4,7 +4,7 @@ kind: watch
 specs:
   brand: Archimede
   model: Pilot Limited edition (87/90)
-  year: 2007 / 1960’s
+  year: '2007 / 1960’s'
   caliber: Junghans 687
   details: Size 42/11/18 (w/h/lug mm) · New watch with NOS Junghans movement !
 links:
