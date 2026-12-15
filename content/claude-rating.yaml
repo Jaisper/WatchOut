@@ -22,6 +22,7 @@
 # condition (fra fotoet) indgår ikke i scoren. review: deep (Top 50) eller individual; confidence: high/medium/low.
 # 2026-12-14 Perplexity-review m. begrundelser: kun R-100 6/6/7 (kal. 1944 lady hi-beat 36.000, ejers note)
 #   og Constellation C-shape H8->7 (ikke pie-pan) overtaget; generel regelbaseret nedskrivning afvist.
+# 2026-12-15 Korte begrundelser (note) for hele top 50.
 method:
   history:
     weight: 0.4375
@@ -47,7 +48,7 @@ watches:
   condition: 9
   confidence: high
   review: deep
-  note: Daini's 45KS flagship – 36,000 vph, hacking and fine regulation
+  note: Daini's 45KS flagship – 36,000 vph hi-beat with hacking and fine regulation; the peak of King Seiko engineering
 - id: seiko-pogue
   rank: 2
   score: 82.5
@@ -57,7 +58,8 @@ watches:
   condition: 7
   confidence: high
   review: deep
-  note: 6139 – the first automatic chronograph (1969); worn in space on Skylab 4 (1973)
+  note: 6139 – one of the first automatic chronographs (1969), with column wheel and vertical clutch; the 'Pogue' was worn
+    on Skylab 4 (1973)
 - id: seiko-lord-marvel-1976
   rank: 3
   score: 81.25
@@ -67,7 +69,7 @@ watches:
   condition: 9
   confidence: high
   review: deep
-  note: Lord Marvel 5740C – Seiko's first 36,000 vph movement (1967); unusual arabic linen dial
+  note: Lord Marvel 5740 – Seiko's first 36,000 vph movement (late 1960s); this one has an unusual arabic linen dial
 - id: seiko-ks-45
   rank: 4
   score: 79.375
@@ -77,7 +79,7 @@ watches:
   condition: 9
   confidence: high
   review: deep
-  note: Same 45KS hi-beat platform as the 45-7000, in the larger case
+  note: 'The same 45KS hi-beat movement as #1 – full King Seiko quality, but not the introduction piece'
 - id: certina-ds-5
   rank: 5
   score: 78.75
@@ -87,7 +89,8 @@ watches:
   condition: 4
   confidence: high
   review: deep
-  note: The 1959 introduction of Certina's Double Security concept – a key piece
+  note: The 1959 introduction of Certina's Double Security (DS) concept; an early 'Pat. pending' version without the turtle
+    on the back
 - id: angelus-electric
   rank: 6
   score: 77.5
@@ -97,7 +100,7 @@ watches:
   condition: 9
   confidence: medium
   review: deep
-  note: Landeron 4750 – the first Swiss electric caliber with balance wheel and Incabloc
+  note: Landeron 4750 – the first Swiss electric caliber with balance wheel and Incabloc; produced only 1960–61
 - id: seiko-44ks
   rank: 7
   score: 76.875
@@ -107,7 +110,7 @@ watches:
   condition: 9
   confidence: medium
   review: deep
-  note: 44KS – the design high point of King Seiko
+  note: 44KS – the design high point of King Seiko; a generation below the 45KS hi-beat
 - id: zodiac-sst-36000-automatic
   rank: 8
   score: 76.875
@@ -117,7 +120,7 @@ watches:
   condition: 8
   confidence: medium
   review: deep
-  note: Swiss hi-beat at 36,000 vph
+  note: Swiss 36,000 vph hi-beat from the hi-beat race of the late 60s – and an outstanding dial
 - id: omega-geneve-f300hz
   rank: 9
   score: 76.875
@@ -127,6 +130,7 @@ watches:
   condition: 8
   confidence: medium
   review: deep
+  note: Omega's 300 Hz tuning-fork chronometer (ESA 9164 base) – the Swiss answer to the Accutron, but made in large numbers
 - id: seiko-grand-quartz
   rank: 10
   score: 76.875
@@ -136,7 +140,7 @@ watches:
   condition: 9
   confidence: medium
   review: deep
-  note: Twin-quartz high-accuracy milestone (aimed at about 10 seconds a year)
+  note: Twin quartz 9940 – two crystals compensate for temperature; a high-accuracy milestone of the 70s
 - id: grand-seiko
   rank: 11
   score: 76.25
@@ -146,7 +150,7 @@ watches:
   condition: 9
   confidence: medium
   review: deep
-  note: 56GS – the only vintage Grand Seiko in the collection
+  note: 56GS (5646) – an automatic Grand Seiko with a finely regulated movement; the only vintage Grand Seiko in the collection
 - id: omega-constellation-pie-pan
   rank: 12
   score: 76.25
@@ -156,7 +160,7 @@ watches:
   condition: 8
   confidence: medium
   review: deep
-  note: Pie-pan – the sought-after Connie
+  note: Pie-pan dial with chronometer cal. 564 – the most sought-after vintage Constellation
 - id: seiko-prospex-spring-drive
   rank: 13
   score: 76.25
@@ -166,7 +170,7 @@ watches:
   condition: 9
   confidence: medium
   review: deep
-  note: Spring Drive in titanium/ceramic
+  note: Spring Drive 5R66 GMT – Seiko's unique glide-motion hybrid, in titanium and ceramic at Grand Seiko level
 - id: seiko-seikomatic-silverwave
   rank: 14
   score: 74.375
@@ -186,7 +190,7 @@ watches:
   condition: 6
   confidence: medium
   review: deep
-  note: Aquastar Model 60 (1957–62) – an early skin diver
+  note: Aquastar Model 60 (1957–62) – an early, iconic Swiss skin diver, rarely seen today
 - id: seiko-willard
   rank: 16
   score: 73.75
@@ -206,7 +210,7 @@ watches:
   condition: 9
   confidence: medium
   review: deep
-  note: Built-like-a-tank Defy
+  note: Late-60s 'built like a tank' Defy with Zenith's in-house 2572 PC
 - id: omega-speedmaster-moonwatch
   rank: 18
   score: 73.125
@@ -216,7 +220,7 @@ watches:
   condition: 9
   confidence: high
   review: deep
-  note: Moonwatch – an icon, but not rare
+  note: The watch that went to the Moon (1969) – maximum history, but this 2015 example is far from rare
 - id: rolex-sea-dweller
   rank: 19
   score: 73.125
@@ -226,7 +230,7 @@ watches:
   condition: 9
   confidence: high
   review: deep
-  note: The collection's heaviest modern piece
+  note: Sea-Dweller 16600 with helium escape valve and cal. 3135 – top build quality, but a long-running series
 - id: certina-alarm
   rank: 20
   score: 72.5
@@ -246,6 +250,7 @@ watches:
   condition: 9
   confidence: high
   review: deep
+  note: Professional 300 m diver with the 8L35 (derived from Grand Seiko's 9S55) – excellent build, but a modern series
 - id: longines-flagship
   rank: 22
   score: 71.875
@@ -255,7 +260,7 @@ watches:
   condition: 4
   confidence: medium
   review: deep
-  note: 30L – one of the finest manual-wind movements of its era
+  note: 30L in a Flagship – one of the finest manual-wind movements of its era
 - id: universal-geneve
   rank: 23
   score: 69.375
@@ -265,7 +270,7 @@ watches:
   condition: 7
   confidence: low
   review: deep
-  note: Universal Genève in its 1940s golden age
+  note: Universal Genève from the 1940s with cal. 129 – a beautiful example from the brand's strongest era
 - id: seiko-king-seiko
   rank: 24
   score: 69.375
@@ -275,6 +280,7 @@ watches:
   condition: 9
   confidence: high
   review: deep
+  note: 56KS (5625) – solid King Seiko quality, but less historically significant than the 44KS and 45KS
 - id: eterna-matic
   rank: 25
   score: 69.375
@@ -284,7 +290,7 @@ watches:
   condition: 8
   confidence: medium
   review: deep
-  note: Eterna-Matic – the ball-bearing rotor
+  note: Eterna-Matic – the ball-bearing rotor that gave ETA its logo; here with a hidden crown
 - id: omega
   rank: 26
   score: 69.375
@@ -294,6 +300,7 @@ watches:
   condition: 5
   confidence: medium
   review: deep
+  note: Early-50s Omega with cal. 265 from the 30 mm family – one of Omega's best manual-wind movements
 - id: omega-constellation-2
   rank: 27
   score: 68.75
@@ -303,6 +310,7 @@ watches:
   condition: 9
   confidence: high
   review: deep
+  note: Constellation with chronometer cal. 564 – the same top movement, but not the pie-pan version
 - id: seiko-ghost-panda-1972
   rank: 28
   score: 68.125
@@ -312,6 +320,7 @@ watches:
   condition: 7
   confidence: medium
   review: deep
+  note: 6139-8030 chronograph – an attractive variant from the 6139 family
 - id: seiko-ags-titanium-diver
   rank: 29
   score: 66.875
@@ -321,7 +330,7 @@ watches:
   condition: 8
   confidence: medium
   review: deep
-  note: The Kinetic chapter, rare blue
+  note: Early Kinetic (AGS) diver in titanium – a rare blue version
 - id: tissot-pointer-date
   rank: 30
   score: 66.875
@@ -331,7 +340,7 @@ watches:
   condition: 4
   confidence: low
   review: deep
-  note: Pointer-date complication
+  note: 1949 Tissot with pointer date – an elegant, less common complication
 - id: seiko-speedtimer-pvd
   rank: 31
   score: 65
@@ -341,6 +350,7 @@ watches:
   condition: 8
   confidence: medium
   review: deep
+  note: 6139-8010 Speedtimer in PVD – a 6139 family variant with a near-NOS case
 - id: seiko-world-time
   rank: 32
   score: 63.75
@@ -350,6 +360,7 @@ watches:
   condition: 6
   confidence: high
   review: deep
+  note: Mechanical world time (6117) – an uncommon complication from Seiko, with a long production run
 - id: seiko-chronograph-sports-100-royal-oak
   rank: 33
   score: 63.75
@@ -359,7 +370,7 @@ watches:
   condition: 7
   confidence: medium
   review: individual
-  note: All-metal quartz chronograph
+  note: 7A38 'Royal Oak' – an all-metal quartz chronograph movement; well built and iconic for the 80s
 - id: citizen-alarm-date
   rank: 34
   score: 63.75
@@ -369,7 +380,7 @@ watches:
   condition: 8
   confidence: low
   review: individual
-  note: Mechanical alarm
+  note: Mechanical alarm (Citizen 3102) – a big, impressive piece from the alarm cluster
 - id: tissot-tissonic
   rank: 35
   score: 63.75
@@ -379,6 +390,7 @@ watches:
   condition: 8
   confidence: low
   review: individual
+  note: Tissonic – Tissot's tuning-fork watch (ESA 9164); all original with a striking dial
 - id: certina-ds
   rank: 36
   score: 62.5
@@ -388,7 +400,7 @@ watches:
   condition: 8
   confidence: medium
   review: deep
-  note: First DS generation
+  note: Early Certina DS (1964) with cal. 25-66 – the collection's first DS
 - id: cortebert-sport-grand-prix-2
   rank: 37
   score: 62.5
@@ -398,6 +410,7 @@ watches:
   condition: 6
   confidence: low
   review: deep
+  note: Cortébert – a forgotten Swiss quality maker; a 1950s Sport Grand Prix in excellent condition
 - id: seiko-seikomatic-2
   rank: 38
   score: 62.5
@@ -407,6 +420,7 @@ watches:
   condition: 9
   confidence: low
   review: deep
+  note: Seikomatic (6218) – from Seiko's 1960s automatic line
 - id: seiko-seikomatic-p
   rank: 39
   score: 62.5
@@ -416,6 +430,7 @@ watches:
   condition: 8
   confidence: low
   review: deep
+  note: Seikomatic-P (5106) – the late-60s generation of the Seikomatic line
 - id: zenith-sporto
   rank: 40
   score: 62.5
@@ -425,6 +440,7 @@ watches:
   condition: 6
   confidence: low
   review: deep
+  note: 1940s Zenith Sporto with an in-house manual movement – a fine early Zenith sports watch
 - id: seiko-seikomatic
   rank: 41
   score: 62.5
@@ -434,6 +450,7 @@ watches:
   condition: 9
   confidence: low
   review: deep
+  note: Seikomatic with cal. 603 – the same platform as the Silverwave, from Seiko's early automatic era
 - id: seiko-seikomatic-selfdater
   rank: 42
   score: 62.5
@@ -443,6 +460,7 @@ watches:
   condition: 8
   confidence: low
   review: deep
+  note: Seikomatic Selfdater (cal. 394) – an early-60s automatic with date
 - id: seiko-samurai-sbda001
   rank: 43
   score: 62.5
@@ -472,7 +490,7 @@ watches:
   condition: 7
   confidence: medium
   review: individual
-  note: Early LCD with alarm and timer
+  note: Among the first watches with both alarm and timer in LCD (1977) – an early digital milestone, simple construction
 - id: seiko-c359-5010-1979
   rank: 46
   score: 61.875
@@ -482,6 +500,7 @@ watches:
   condition: 7
   confidence: medium
   review: individual
+  note: Seiko's second calculator watch (1979) – an early digital curiosity, simple construction
 - id: zenith-calatrava-style
   rank: 47
   score: 61.875
@@ -491,6 +510,7 @@ watches:
   condition: 6
   confidence: medium
   review: deep
+  note: Zenith dress watch with the in-house 2532 – a strong movement in a plain series model
 - id: longines
   rank: 48
   score: 60
@@ -500,7 +520,7 @@ watches:
   condition: 4
   confidence: medium
   review: deep
-  note: 30L – one of the finest manual-wind movements of its era
+  note: Another 30L – a superb movement, but it repeats the Flagship, so lower history and rarity
 - id: enicar-sherpa
   rank: 49
   score: 60
@@ -510,6 +530,7 @@ watches:
   condition: 5
   confidence: medium
   review: individual
+  note: Enicar Sherpa with Enicar's in-house 1034 – the brand's well-known sports line
 - id: seiko-shogun-sbdc007
   rank: 50
   score: 60
@@ -519,6 +540,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Titanium Shogun (SBDC007) – the Samurai's sibling, discontinued; 6R15 movement
 - id: bulova-accutron-spaceview-conversion
   rank: 51
   score: 59.375

@@ -79,3 +79,7 @@ Afvist:
 - Den generelle nedskrivning: den ændrer skalaen, ikke rækkefølgen.
 - Skabelonbegrundelser, der modsiger tidligere begrundede valg (Cronos, Samurai, Bell-matic, 6309 tropical, kvalitetsgulve).
 - Ejeroplysninger om stand og funktion. Stand indgår ikke i scoren.
+
+## Korte begrundelser (2026-12-15)
+
+Hele top 50 har nu en note på 1–2 linjer, der forklarer placeringen. Noterne bygger kun på kendte fakta og samlerens egne noter.
