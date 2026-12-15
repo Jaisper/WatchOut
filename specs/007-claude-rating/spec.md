@@ -82,4 +82,4 @@ Afvist:
 
 ## Korte begrundelser (2026-12-15)
 
-Hele top 50 har nu en note på 1–2 linjer, der forklarer placeringen. Noterne bygger kun på kendte fakta og samlerens egne noter.
+Alle 164 ure har nu en note på 1–2 linjer, der forklarer placeringen (top 50 først, resten bagefter). Noterne bygger kun på kendte fakta og samlerens egne noter.

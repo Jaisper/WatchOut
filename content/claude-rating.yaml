@@ -23,6 +23,7 @@
 # 2026-12-14 Perplexity-review m. begrundelser: kun R-100 6/6/7 (kal. 1944 lady hi-beat 36.000, ejers note)
 #   og Constellation C-shape H8->7 (ikke pie-pan) overtaget; generel regelbaseret nedskrivning afvist.
 # 2026-12-15 Korte begrundelser (note) for hele top 50.
+# 2026-12-15 Korte begrundelser (note) for resten af listen (51–164).
 method:
   history:
     weight: 0.4375
@@ -560,6 +561,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: King Quartz (0852) – Seiko's high-end 70s quartz; finely built, but in the shadow of the Grand Quartz
 - id: tissot-antimagnetique
   rank: 53
   score: 59.375
@@ -569,6 +571,7 @@ watches:
   condition: 6
   confidence: low
   review: individual
+  note: 1950 Tissot with the robust cal. 27 – a good-quality antimagnetic watch from Tissot's strong years
 - id: seiko-cronos-special
   rank: 54
   score: 59.375
@@ -588,6 +591,7 @@ watches:
   condition: 9
   confidence: high
   review: deep
+  note: Black Bay Chronograph with the Breitling B01-based column-wheel MT5813 – excellent quality, but a modern series
 - id: certina-ds-6
   rank: 56
   score: 58.125
@@ -597,6 +601,7 @@ watches:
   condition: 7
   confidence: medium
   review: deep
+  note: Early DS automatic with date (1960) and 14ct gold cap – an uncommon variant in great condition
 - id: seiko-chronograph
   rank: 57
   score: 58.125
@@ -606,6 +611,7 @@ watches:
   condition: 7
   confidence: medium
   review: deep
+  note: 6139-7080 'Hexagon' chronograph – a popular variant of the 6139 family
 - id: seiko-aquatimer
   rank: 58
   score: 58.125
@@ -615,6 +621,7 @@ watches:
   condition: 7
   confidence: medium
   review: deep
+  note: 6139-7070 'Baby Jumbo' chronograph – a variant of the 6139 family
 - id: sinn-8826-ti
   rank: 59
   score: 58.125
@@ -624,6 +631,7 @@ watches:
   condition: 7
   confidence: low
   review: deep
+  note: Early titanium Sinn (8826) with ETA 2892 – an uncommon model from 2000
 - id: certina-ds-2
   rank: 60
   score: 57.5
@@ -633,7 +641,7 @@ watches:
   condition: 9
   confidence: medium
   review: individual
-  note: Solid gold, 'as new'
+  note: Certina in 18ct solid gold with cal. 25-66, as new – a precious dress watch, but not a milestone
 - id: certina-ds-7
   rank: 61
   score: 55
@@ -643,6 +651,7 @@ watches:
   condition: 8
   confidence: medium
   review: deep
+  note: Mid-60s Certina DS with cal. 25-66 in great condition – a classic DS
 - id: seiko-helmet-darth-vader
   rank: 62
   score: 55
@@ -652,6 +661,7 @@ watches:
   condition: 7
   confidence: medium
   review: individual
+  note: 6139-7101 'Helmet/Darth Vader' – a distinctive case in the 6139 family
 - id: zenith-2600
   rank: 63
   score: 55
@@ -661,6 +671,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Zenith with the in-house 2532 – a good movement in an everyday model
 - id: nomos-metro-38-date
   rank: 64
   score: 54.375
@@ -670,7 +681,7 @@ watches:
   condition: 9
   confidence: high
   review: individual
-  note: German in-house
+  note: Nomos Metro with the in-house DUW 4101 – a very good German movement, but a short history
 - id: seiko-5-tropical-dial
   rank: 65
   score: 53.125
@@ -690,7 +701,7 @@ watches:
   condition: 8
   confidence: low
   review: individual
-  note: Vintage Cortébert diver
+  note: Vintage Cortébert diver (Subaqua) from a lesser-known Swiss brand – in excellent condition
 - id: certina-2
   rank: 67
   score: 52.5
@@ -700,7 +711,7 @@ watches:
   condition: 7
   confidence: low
   review: individual
-  note: Large 1950s case
+  note: 1950s Certina with cal. 330 in an unusually large case for its time
 - id: favre-leuba-harpoon-77
   rank: 68
   score: 52.5
@@ -710,6 +721,7 @@ watches:
   condition: 8
   confidence: low
   review: individual
+  note: Favre-Leuba Harpoon – a 70s sports watch from one of Switzerland's oldest brands
 - id: certina-argonaut-280
   rank: 69
   score: 52.5
@@ -719,6 +731,7 @@ watches:
   condition: 7
   confidence: low
   review: individual
+  note: Certina Argonaut with cal. 25-66 on the original bracelet – a solid 70s sports model
 - id: zenith-movado-museum
   rank: 70
   score: 52.5
@@ -728,6 +741,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Museum dial from the Movado-Zenith years (cal. 2572) – an iconic design, but a common model
 - id: seiko-business-a
   rank: 71
   score: 52.5
@@ -737,6 +751,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Seiko Business-A (8346) – a 60s automatic dress line; solid, but common
 - id: tissot-seastar-516-gl
   rank: 72
   score: 52.5
@@ -746,6 +761,7 @@ watches:
   condition: 7
   confidence: high
   review: individual
+  note: Tissot PR 516 GL automatic (cal. 794) – from Tissot's popular sports line
 - id: tissot-t-12-seastar-automatic
   rank: 73
   score: 52.5
@@ -755,6 +771,7 @@ watches:
   condition: 8
   confidence: low
   review: individual
+  note: Early automatic Tissot Seastar (T.12, cal. 28.5R-21) from the late 50s
 - id: seiko-bell-matic-2
   rank: 74
   score: 52.5
@@ -764,6 +781,7 @@ watches:
   condition: 9
   confidence: medium
   review: individual
+  note: Bell-matic – Seiko's automatic mechanical alarm (4006A); a good example of a fun complication
 - id: certina-president
   rank: 75
   score: 51.875
@@ -773,6 +791,7 @@ watches:
   condition: 7
   confidence: low
   review: individual
+  note: Certina President with a special linen dial – an uncommon dial on a series model
 - id: seiko-prospex-spb257
   rank: 76
   score: 51.875
@@ -782,6 +801,7 @@ watches:
   condition: 9
   confidence: medium
   review: individual
+  note: Modern 62MAS reissue (limited to 5,500) – honours Seiko's first diver, but a large edition
 - id: certina-ds-8
   rank: 77
   score: 51.25
@@ -791,6 +811,7 @@ watches:
   condition: 7
   confidence: low
   review: individual
+  note: Late DS in a tonneau case with cal. 919-1 – an uncommon shape from the last DS years
 - id: certina-ds-2-automatic-date-4
   rank: 78
   score: 50.625
@@ -800,6 +821,7 @@ watches:
   condition: 9
   confidence: medium
   review: deep
+  note: DS-2 automatic with date (25-651) – mint condition on the original bracelet
 - id: certina-ds-2-automatic-date
   rank: 79
   score: 50.625
@@ -809,6 +831,7 @@ watches:
   condition: 7
   confidence: medium
   review: individual
+  note: DS-2 automatic with date (25-651) – black dial and red seconds hand
 - id: certina-ds-2-automatic-day-date
   rank: 80
   score: 50.625
@@ -818,6 +841,7 @@ watches:
   condition: 6
   confidence: medium
   review: individual
+  note: DS-2 with day/date (25-652) – a classic later DS variant
 - id: bulova-accutron-2
   rank: 81
   score: 50.625
@@ -827,6 +851,7 @@ watches:
   condition: 7
   confidence: high
   review: individual
+  note: Later Accutron (2181F) – tuning-fork history, but a later generation and a common model
 - id: fortis-marinemaster-vintage-limited
   rank: 82
   score: 50.625
@@ -836,6 +861,7 @@ watches:
   condition: 9
   confidence: medium
   review: individual
+  note: Limited Fortis chronograph (78/500, ETA-based) – a fun modern series in strong colours
 - id: seiko-monster
   rank: 83
   score: 50
@@ -845,6 +871,7 @@ watches:
   condition: 8
   confidence: high
   review: individual
+  note: First-generation Black Monster (7S26) – a modern Seiko diver classic, but mass produced
 - id: tissot-seastar-pr-516-visodate
   rank: 84
   score: 49.375
@@ -854,6 +881,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Tissot PR 516 Visodate (782-1) – a popular 60s sports model
 - id: seiko-bell-matic
   rank: 85
   score: 49.375
@@ -863,6 +891,7 @@ watches:
   condition: 7
   confidence: medium
   review: individual
+  note: Bell-matic mechanical alarm (4006A) – a fun complication in a common series
 - id: seiko-bell-matic-3
   rank: 86
   score: 49.375
@@ -872,6 +901,7 @@ watches:
   condition: 7
   confidence: medium
   review: individual
+  note: Bell-matic mechanical alarm (4006A) – a fun complication in a common series
 - id: citizen-at8234
   rank: 87
   score: 48.75
@@ -881,6 +911,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Radio-controlled Eco-Drive in Super Titanium – modern technology, but no rarity
 - id: certina-ds-2-date
   rank: 88
   score: 47.5
@@ -890,6 +921,7 @@ watches:
   condition: 8
   confidence: low
   review: individual
+  note: DS-2 Date (25-661) – a 60s DS variant
 - id: certina-ds-4
   rank: 89
   score: 47.5
@@ -899,6 +931,7 @@ watches:
   condition: 8
   confidence: low
   review: individual
+  note: Late DS-4 (cal. 853-1) – from the final DS era of the late 70s
 - id: certina-argonaut-285
   rank: 90
   score: 47.5
@@ -908,6 +941,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Late Argonaut with cal. 919-1 – a solid 70s sports model
 - id: seiko-diver-skx007
   rank: 91
   score: 46.875
@@ -917,6 +951,7 @@ watches:
   condition: 8
   confidence: high
   review: individual
+  note: SKX009 – the classic affordable Seiko diver; mass produced
 - id: christian-lass-special
   rank: 92
   score: 46.25
@@ -926,7 +961,7 @@ watches:
   condition: 8
   confidence: low
   review: individual
-  note: A personal one-off
+  note: A personal one-off built at a watchmaker course (ETA 6497) – no history, but unique
 - id: citizen-homer-parawater
   rank: 93
   score: 45.625
@@ -936,6 +971,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Citizen Homer Parawater (0201) – clean 60s design with a simple manual movement
 - id: seiko-champion-calendar-860
   rank: 94
   score: 45.625
@@ -945,6 +981,7 @@ watches:
   condition: 9
   confidence: medium
   review: individual
+  note: Seiko Champion Calendar (860) – an entry-level 60s Seiko
 - id: certina-ds-date
   rank: 95
   score: 45
@@ -954,6 +991,7 @@ watches:
   condition: 6
   confidence: medium
   review: individual
+  note: DS automatic with date (25-651) – one of several similar DS in the collection
 - id: certina-ds-2-automatic-date-5
   rank: 96
   score: 45
@@ -963,6 +1001,7 @@ watches:
   condition: 5
   confidence: low
   review: individual
+  note: DS automatic with date and gold cap – a common variant; caliber not fully confirmed
 - id: certina-ds-3
   rank: 97
   score: 45
@@ -972,6 +1011,7 @@ watches:
   condition: 9
   confidence: low
   review: individual
+  note: Late DS-3 automatic with cal. 919-1 – from the last DS years
 - id: hugex-chronograph
   rank: 98
   score: 45
@@ -981,6 +1021,7 @@ watches:
   condition: 5
   confidence: low
   review: individual
+  note: 1950s manual chronograph with a Valjoux 92 – a solid movement from a small brand
 - id: tissot-lisboa-antimagnetique
   rank: 99
   score: 45
@@ -990,6 +1031,7 @@ watches:
   condition: 5
   confidence: low
   review: individual
+  note: 1930s Tissot Antimagnetique with cal. 20 – an early piece of Tissot's antimagnetic line
 - id: archimede-pilot
   rank: 100
   score: 45
@@ -999,7 +1041,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
-  note: NOS movement, small series
+  note: Small limited series (87/90) with an old NOS Junghans movement – sold out in days
 - id: omega-seamaster-cosmic
   rank: 101
   score: 45
@@ -1009,6 +1051,7 @@ watches:
   condition: 9
   confidence: low
   review: individual
+  note: Seamaster Cosmic (cal. 613) – a broad 70s series without special status
 - id: seiko-blumo-sbdc033
   rank: 102
   score: 45
@@ -1018,6 +1061,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Blue Sumo (6R15) – a modern Seiko diver classic, made in large numbers
 - id: seiko-padi-mas
   rank: 103
   score: 45
@@ -1027,6 +1071,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: PADI-edition diver with the 6R15 – a modern series model
 - id: sinn-656-automatic
   rank: 104
   score: 45
@@ -1036,6 +1081,7 @@ watches:
   condition: 8
   confidence: high
   review: individual
+  note: Sinn 656 (ETA 2824-2) – a sturdy modern pilot's watch; the collector's first automatic
 - id: tissot-seastar-2
   rank: 105
   score: 45
@@ -1045,6 +1091,7 @@ watches:
   condition: 9
   confidence: low
   review: individual
+  note: 1950s Tissot Seastar (27B-2) – an early Seastar
 - id: ruhla-digital-digi-73
   rank: 106
   score: 44.375
@@ -1054,7 +1101,7 @@ watches:
   condition: 7
   confidence: medium
   review: individual
-  note: Mechanical 'digital' – a curiosity
+  note: Mechanical 'digital' with jumping numbers from the GDR – a curiosity with a simple construction
 - id: omega-constellation-3
   rank: 107
   score: 44.375
@@ -1064,6 +1111,7 @@ watches:
   condition: 8
   confidence: low
   review: individual
+  note: 70s Constellation with cal. 1011 – a good movement, but the later, less sought-after era
 - id: timefactors-baby-dreadnought-prs-52-2020-s
   rank: 108
   score: 43.75
@@ -1073,6 +1121,7 @@ watches:
   condition: 9
   confidence: medium
   review: individual
+  note: Timefactors Baby Dreadnought (Miyota 9015) – a well-made microbrand diver
 - id: tissot-heritage-150-year
   rank: 109
   score: 43.125
@@ -1082,6 +1131,7 @@ watches:
   condition: 9
   confidence: high
   review: individual
+  note: Tissot 150th-anniversary limited (ETA 2895-1) – a modern commemorative model
 - id: tissot-seven-automatic
   rank: 110
   score: 42.5
@@ -1101,6 +1151,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Seiko Skyliner (6102) – a simple 70s manual-wind Seiko
 - id: citizen-promaster-fugu-limited-2020
   rank: 112
   score: 42.5
@@ -1110,6 +1161,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Promaster Fugu limited (8203) – a modern Citizen diver; edition size not documented
 - id: tissot-t-12-seastar-automatic-visodate
   rank: 113
   score: 41.875
@@ -1119,6 +1171,7 @@ watches:
   condition: 8
   confidence: low
   review: individual
+  note: Tissot Seastar Visodate (cal. 784) – a common 60s automatic
 - id: sinn-104-automatic
   rank: 114
   score: 41.875
@@ -1128,6 +1181,7 @@ watches:
   condition: 8
   confidence: high
   review: individual
+  note: Sinn 104 pilot (SW 220-1) – well built, but a modern series
 - id: genfa
   rank: 115
   score: 41.875
@@ -1137,6 +1191,7 @@ watches:
   condition: 7
   confidence: medium
   review: individual
+  note: 1940s watch with the simple AS 1130 – its history depends on documentation
 - id: omega-cal-266
   rank: 116
   score: 41.875
@@ -1146,6 +1201,7 @@ watches:
   condition: 4
   confidence: low
   review: individual
+  note: Early-50s Omega with cal. 266 – a good 30 mm-family movement in a plain model
 - id: seiko-lord-matic
   rank: 117
   score: 41.875
@@ -1155,6 +1211,7 @@ watches:
   condition: 8
   confidence: high
   review: individual
+  note: Lord Matic (5606) – a solid 70s Seiko automatic, but common
 - id: certina-blue-ribbon-volvo
   rank: 118
   score: 41.25
@@ -1164,6 +1221,7 @@ watches:
   condition: 7
   confidence: low
   review: individual
+  note: Certina Blue Ribbon Volvo edition – a special-edition curiosity with a simple movement
 - id: certina-new-art
   rank: 119
   score: 40.625
@@ -1173,6 +1231,7 @@ watches:
   condition: 7
   confidence: low
   review: individual
+  note: Certina New Art (25-651) – a 70s design piece
 - id: unimatic-u1s-mb
   rank: 120
   score: 40.625
@@ -1182,6 +1241,7 @@ watches:
   condition: 9
   confidence: medium
   review: individual
+  note: Unimatic limited (233/500, SW200-1) – a modern microbrand diver
 - id: helson-sharkdiver-300
   rank: 121
   score: 40.625
@@ -1191,6 +1251,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Helson Sharkmaster 300 (ETA 2824) – a well-made Seamaster 300 homage
 - id: enicar-ultrasonic-supertest
   rank: 122
   score: 40
@@ -1200,7 +1261,7 @@ watches:
   condition: 4
   confidence: medium
   review: individual
-  note: Modified
+  note: Enicar Ultrasonic with the automatic module removed – a modified watch, hence low quality
 - id: montblanc-meisterstuck
   rank: 123
   score: 40
@@ -1210,6 +1271,7 @@ watches:
   condition: 8
   confidence: high
   review: individual
+  note: Montblanc chronograph with the Valjoux 7750 – a robust workhorse, but little watch history
 - id: fortis-flieger-2
   rank: 124
   score: 39.375
@@ -1219,6 +1281,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Fortis Flieger (ETA 2824) – a classic pilot's design in a modern series
 - id: seiko-silverwave-quartz
   rank: 125
   score: 38.125
@@ -1228,6 +1291,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Early-80s Silverwave quartz (6030) – a later quartz use of the name
 - id: seiko-prospex-srpc49k1-black-ninja
   rank: 126
   score: 38.125
@@ -1237,6 +1301,7 @@ watches:
   condition: 8
   confidence: high
   review: individual
+  note: Black Ninja Turtle (4R36) – a limited, but large Seiko edition
 - id: suter-inter-chron
   rank: 127
   score: 37.5
@@ -1246,6 +1311,7 @@ watches:
   condition: 7
   confidence: low
   review: individual
+  note: 70s Suter with a simple Junghans movement – fun design, simple construction
 - id: tag-heuer-link-automatic
   rank: 128
   score: 37.5
@@ -1255,6 +1321,7 @@ watches:
   condition: 8
   confidence: high
   review: individual
+  note: TAG Heuer Link (Calibre 6, ETA-based) – a modern series model
 - id: osco-aquatic
   rank: 129
   score: 35.625
@@ -1264,7 +1331,7 @@ watches:
   condition: 7
   confidence: medium
   review: individual
-  note: Soviet Slava movement
+  note: Soviet Slava movement in a Western-brand case – a curiosity with a simple construction
 - id: citizen-7-star
   rank: 130
   score: 35
@@ -1274,6 +1341,7 @@ watches:
   condition: 6
   confidence: medium
   review: individual
+  note: Citizen 7 Star (8200A) – fun 70s design with an asymmetric dial; common
 - id: tissot-seastar-4
   rank: 131
   score: 35
@@ -1283,6 +1351,7 @@ watches:
   condition: 6
   confidence: low
   review: individual
+  note: Tissot Seastar (781) – a common 60s everyday model
 - id: tissot-seastar-3
   rank: 132
   score: 35
@@ -1292,6 +1361,7 @@ watches:
   condition: 7
   confidence: low
   review: individual
+  note: Tissot Seastar (782-1) – a common 70s everyday model
 - id: tissot-seastar-automatic
   rank: 133
   score: 35
@@ -1301,6 +1371,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Tissot Seastar Automatic (2481) – a common 70s everyday model
 - id: seiko-king-turtle
   rank: 134
   score: 35
@@ -1310,6 +1381,7 @@ watches:
   condition: 9
   confidence: high
   review: individual
+  note: King Turtle (4R36) – a modern Turtle reissue; mass produced
 - id: cwc-w10-navigator
   rank: 135
   score: 35
@@ -1319,6 +1391,7 @@ watches:
   condition: 8
   confidence: high
   review: individual
+  note: CWC W10 reissue (ETA 2824) – a modern version of the military watch
 - id: seiko-bell-matic-1971
   rank: 136
   score: 34.375
@@ -1328,7 +1401,7 @@ watches:
   condition: 7
   confidence: medium
   review: individual
-  note: Dial/case mismatch
+  note: Bell-matic with a dial/case mismatch (27-jewel movement, 17 j. dial) – it pulls quality down
 - id: longines-hydroconquest
   rank: 137
   score: 34.375
@@ -1338,6 +1411,7 @@ watches:
   condition: 8
   confidence: high
   review: individual
+  note: Longines HydroConquest (ETA 2824) – a modern series diver
 - id: casio-ga-2100-2020
   rank: 138
   score: 33.75
@@ -1347,6 +1421,7 @@ watches:
   condition: 8
   confidence: high
   review: individual
+  note: Casio 'CasiOak' – a modern design hit, mass produced
 - id: thiel
   rank: 139
   score: 32.5
@@ -1356,6 +1431,7 @@ watches:
   condition: 4
   confidence: low
   review: individual
+  note: 1920s German silver watch – movement unknown, so low confidence
 - id: seiko-automatic
   rank: 140
   score: 32.5
@@ -1365,6 +1441,7 @@ watches:
   condition: 6
   confidence: medium
   review: individual
+  note: Seiko 6309 automatic – a reliable everyday movement in a common model
 - id: precista-prs-10
   rank: 141
   score: 32.5
@@ -1374,6 +1451,7 @@ watches:
   condition: 8
   confidence: high
   review: individual
+  note: Precista PRS-10 in G10 style (Ronda quartz) – a military-style field watch
 - id: seiko-5
   rank: 142
   score: 32.5
@@ -1383,6 +1461,7 @@ watches:
   condition: 6
   confidence: medium
   review: individual
+  note: Seiko 5 (6119) – the classic affordable 70s automatic
 - id: vostok-amphibian
   rank: 143
   score: 31.25
@@ -1392,6 +1471,7 @@ watches:
   condition: 7
   confidence: high
   review: individual
+  note: Vostok Amphibian – the classic Soviet diver, made in huge numbers
 - id: orator
   rank: 144
   score: 31.25
@@ -1401,6 +1481,7 @@ watches:
   condition: 8
   confidence: low
   review: individual
+  note: 1940s two-tone dress watch with the AS 1201 – charming, but a small brand
 - id: precista-prs-20c
   rank: 145
   score: 30.625
@@ -1410,6 +1491,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Precista PRS-20C (ETA 6497) – a Panerai homage, so no history of its own
 - id: seals-model-a
   rank: 146
   score: 30.625
@@ -1419,6 +1501,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Seals Model A limited (35/100, Miyota 9015) – a small microbrand series
 - id: tisell-marine
   rank: 147
   score: 30.625
@@ -1428,6 +1511,7 @@ watches:
   condition: 9
   confidence: medium
   review: individual
+  note: Tisell Marine (Miyota) – a microbrand homage
 - id: steinhart-ocean-39-gmt
   rank: 148
   score: 30
@@ -1437,6 +1521,7 @@ watches:
   condition: 7
   confidence: medium
   review: individual
+  note: Steinhart Ocean 39 GMT (ETA 2893-2) – a good movement, but a homage
 - id: zentra-safari
   rank: 149
   score: 28.125
@@ -1446,6 +1531,7 @@ watches:
   condition: 8
   confidence: low
   review: individual
+  note: Zentra Safari in a Monnin case – Heuer-style 70s design with a simple movement
 - id: seiko-diver-3
   rank: 150
   score: 28.125
@@ -1455,6 +1541,7 @@ watches:
   condition: 7
   confidence: high
   review: individual
+  note: 6309 modded as a Scubapro – a mod does not inherit the original's history
 - id: unimatic-u4-classic
   rank: 151
   score: 28.125
@@ -1464,6 +1551,7 @@ watches:
   condition: 9
   confidence: medium
   review: individual
+  note: Unimatic U4 (NH35) – a modern microbrand series
 - id: nethuns-scuba-500
   rank: 152
   score: 28.125
@@ -1473,6 +1561,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Nethuns Scuba 500 (NH35) – a microbrand diver
 - id: geckota-g-02-sea-hunter
   rank: 153
   score: 27.5
@@ -1482,6 +1571,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Geckota Sea Hunter (ETA 2824-2) – a microbrand diver
 - id: mora-atlet
   rank: 154
   score: 25.625
@@ -1491,6 +1581,7 @@ watches:
   condition: 4
   confidence: low
   review: individual
+  note: Swedish brand with a Swiss AS 1130 – a simple 50s watch
 - id: h-g-p-diver-gmt
   rank: 155
   score: 25
@@ -1500,6 +1591,7 @@ watches:
   condition: 8
   confidence: low
   review: individual
+  note: H.G.P diver GMT (NH34), made in France – a microbrand
 - id: seiko-diver-2
   rank: 156
   score: 25
@@ -1509,6 +1601,7 @@ watches:
   condition: 8
   confidence: high
   review: individual
+  note: 6309 modded in 6105 style – a mod does not inherit the original's history
 - id: norst-monster-homage
   rank: 157
   score: 23.75
@@ -1518,6 +1611,7 @@ watches:
   condition: 7
   confidence: medium
   review: individual
+  note: Seiko Monster homage (NH36) – a fun story, but a homage
 - id: aerotech-ace-x-gmt-2023
   rank: 158
   score: 21.875
@@ -1527,7 +1621,7 @@ watches:
   condition: 8
   confidence: low
   review: individual
-  note: Modern micro-brand GMT
+  note: Modern microbrand GMT with a rotating inner bezel (NH34)
 - id: phylida-no-time-to-die
   rank: 159
   score: 20.625
@@ -1537,6 +1631,7 @@ watches:
   condition: 8
   confidence: high
   review: individual
+  note: Homage of Omega's 'No Time to Die' Seamaster (PT5000) – no history of its own
 - id: tactical-frog-doxa-sub-homage
   rank: 160
   score: 20.625
@@ -1546,6 +1641,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Doxa Sub homage (NH35) – no history of its own
 - id: phylida-chronograph-st19
   rank: 161
   score: 18.125
@@ -1555,6 +1651,7 @@ watches:
   condition: 8
   confidence: medium
   review: individual
+  note: Speedmaster homage with the Seagull ST19 (Venus 175-based) – a real chronograph, but a homage
 - id: seestern-gmt-2025
   rank: 162
   score: 17.5
@@ -1564,6 +1661,7 @@ watches:
   condition: 9
   confidence: medium
   review: individual
+  note: Grand Seiko homage (NH34) – no history of its own
 - id: proxima-mm300-homage
   rank: 163
   score: 17.5
@@ -1573,6 +1671,7 @@ watches:
   condition: 7
   confidence: medium
   review: individual
+  note: Marinemaster 300 homage (NH38) – no history of its own
 - id: lucius-atelier-seiko-mod
   rank: 164
   score: 15.625
@@ -1582,3 +1681,4 @@ watches:
   condition: 8
   confidence: high
   review: individual
+  note: Custom Seiko-style build (NH35) – a mod with no history or rarity
