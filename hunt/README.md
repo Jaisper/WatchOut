@@ -15,6 +15,15 @@ claude mcp add dba -- node ~/dba-mcp/dist/index.js     # read-only er nok
 Den aktivt vedligeholdte udgave er [dk-mcp](https://github.com/thrugz/dk-mcp) (DBA + 22 andre danske tjenester).
 Den har samme værktøjsnavne og virker også.
 
+## Fra iPad/mobil (Claude Code i skyen)
+1. Åbn Claude Code (claude.ai/code eller Claude-appen) og start en ny session på repoet **Jaisper/WatchOut**
+   med miljøet **WatchOut**.
+2. Skriv `/dba-hunt`.
+
+Miljøet **WatchOut** er et personligt skymiljø. Det må nå `www.dba.dk`, og dets opsætningsscript installerer dba-mcp
+i `/opt/dba-mcp` og registrerer det med `NODE_USE_ENV_PROXY=1`, så Node går gennem skyens proxy.
+`seen.json` overlever ikke mellem skysessioner. Vil du huske sete opslag, så bed agenten committe rapporten.
+
 ## Brug
 ```text
 /dba-hunt                       # alle søgeprofiler + bred skanning af nyeste ure

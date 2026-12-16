@@ -16,8 +16,8 @@ efter Claudes rating. Argumenter: $ARGUMENTS. Følg specs/008-dba-hunt/spec.md.
 - Lav en intern tabel over top 50 med kaliber og H/S/K. Den bruges til forankring (trin 4) og til at finde dubletter (R6).
 
 ## 2. Søg (høfligt – dba-mcp holder 1,5 s mellem kald; spring ikke over den)
-- Første gang: find DBA's ur-kategori med `dba_filters` (fx match "Ure") og noter værdien i `hunt/searches.yaml`
-  under `defaults.category`. Brug den i alle søgninger.
+- Brug `defaults.category` (DBA "Ure") i alle søgninger. Giver den 0 hits, så slå kategorien op igen med
+  `dba_filters` (match "Ure") og ret værdien i `hunt/searches.yaml`.
 - Kør søgningerne i `hunt/searches.yaml`. Er der givet et fokus som argument, så kør kun de relevante søgninger
   plus selve fokusteksten som søgning. Brug `tradeType: for_sale`, `priceTo` fra argument eller `defaults.max_price`.
 - Bred skanning: de nyeste `broad_scan_pages` sider i ur-kategorien (`sort: PUBLISHED_DESC`).

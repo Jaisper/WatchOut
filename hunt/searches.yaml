@@ -1,8 +1,8 @@
 # Søgeprofiler til /dba-hunt (specs/008). Ret frit – kommandoen læser filen ved hver kørsel.
 # query: DBA-fritekst. why: hvilken del af top 50 profilen sigter efter (anker-ure i samlingen).
 # must: valgfri – mindst ét af ordene skal stå i titlen, ellers springes opslaget over uden at åbne det.
-# Kategori: agenten slår DBA's ur-kategori op med dba_filters ved første kørsel og bruger den til alle søgninger.
 defaults:
+  category: '1.71.3945'  # DBA "Ure" (slået op med dba_filters 2026-12-16)
   max_price: null        # kr.; null = intet loft. Kan overskrives med argument til /dba-hunt
   pages: 1               # sider pr. søgning (DBA viser ~50 pr. side)
   broad_scan_pages: 3    # nyeste opslag i ur-kategorien, skannet bredt
