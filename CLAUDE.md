@@ -32,6 +32,7 @@ Watch Out – en privat ursamling som statisk site. Indhold som data i `content/
 - `content/documents.yaml` – PDF'er (skal stå i et emne); `content/redirects.yaml` – gamle slugs → ny placering
 - `content/site.yaml` – titel, repo og forsidetekst
 - `content/claude-rating.yaml` – Claudes rating pr. ur (specs/007, fra samlerens Excel); ret kun tal efter ny vurdering
+- `hunt/` – DBA-jægeren (specs/008): `searches.yaml` (søgeprofiler), `reports/`; kommandoen er `/dba-hunt` (kræver dba-mcp lokalt)
 - `media/` – billeder og PDF'er (alle skal bruges – testes)
 - `src/watchout/` – `content.py` (indlæsning + validering), `build.py` (statisk site), `cli.py`
 - `site/` – frontend: `index.html`, `app.css` (designsystem), `app.js` (router, visninger, palette),

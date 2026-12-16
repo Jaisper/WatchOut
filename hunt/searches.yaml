@@ -1,0 +1,78 @@
+# Søgeprofiler til /dba-hunt (specs/008). Ret frit – kommandoen læser filen ved hver kørsel.
+# query: DBA-fritekst. why: hvilken del af top 50 profilen sigter efter (anker-ure i samlingen).
+# must: valgfri – mindst ét af ordene skal stå i titlen, ellers springes opslaget over uden at åbne det.
+# Kategori: agenten slår DBA's ur-kategori op med dba_filters ved første kørsel og bruger den til alle søgninger.
+defaults:
+  max_price: null        # kr.; null = intet loft. Kan overskrives med argument til /dba-hunt
+  pages: 1               # sider pr. søgning (DBA viser ~50 pr. side)
+  broad_scan_pages: 3    # nyeste opslag i ur-kategorien, skannet bredt
+  sort: PUBLISHED_DESC
+searches:
+  # Hi-beat 36.000 vph – samlingens absolutte top (KS 45, Lord Marvel, Zodiac SST, 44KS)
+  - query: king seiko
+    why: KS 45/44/56 – rang 1, 4, 7, 24
+  - query: grand seiko
+    why: 57GS/61GS/45GS/56GS – rang 11; vintage GS hi-beat ville ligge højt
+  - query: lord marvel
+    why: 5740 36000 – rang 3
+  - query: seiko 36000
+    why: hi-beat på tværs af linjer
+  - query: zodiac sst
+    why: SST 36000 – rang 8
+  - query: girard perregaux gyromatic
+    why: Gyromatic HF 36.000 – første schweiziske hi-beat automatik
+  # Elektrisk, stemmegaffel og tidlig quartz – Angelus Electric (#6), Omega f300 (#9), Grand Quartz (#10), Tissonic (#35)
+  - query: accutron
+    why: Bulova 214/218 – original (ikke konvertering) slår Spaceview-konverteringen (#51)
+  - query: omega f300
+    why: Megasonic/f300 – rang 9
+  - query: elektrisk ur vintage
+    why: Hamilton Electric, Lip R27, Landeron 4750, ESA 9154
+  - query: hamilton electric
+    why: verdens første elektriske armbåndsur (1957)
+  - query: seiko quartz twin
+    why: Twin Quartz / Grand Quartz / Superior – rang 10
+  - query: beta 21
+    why: første schweiziske quartz (Omega Electroquartz m.fl.)
+  - query: megaquartz
+    why: Omega Marine Chronometer / Megaquartz 2.4 MHz
+  # Tidlige automatiske kronografer – Pogue (#2), Ghost Panda (#28), Speedtimer (#31)
+  - query: seiko 6139
+    why: Pogue/Helmet/Bullhead – 1969-kaliberen
+  - query: seiko 6138
+    why: Bullhead/UFO/Kakume – søsterkaliber
+  - query: chronomatic
+    why: Cal 11/12 (Heuer, Breitling, Hamilton) – 1969
+  - query: el primero
+    why: Zenith 3019 PHC – 36.000 automatisk kronograf
+  # Schweiziske højdepunkter fra samlingens top
+  - query: certina ds
+    why: DS Automatic 25-45 (#5), DS-originalen før 1959 scorer højest
+  - query: omega constellation
+    why: pie-pan cal 551/561/564 – rang 12, 27
+    must: [constellation]
+  - query: universal geneve
+    why: Polerouter/microrotor – rang 23
+  - query: eterna matic
+    why: kuglelejer-rotoren – rang 25
+  - query: longines flagship
+    why: 30L/340 – rang 22
+  - query: jean richard aquastar
+    why: Aquastar 60/Deepstar – rang 15
+  - query: zenith defy
+    why: Defy 'plongeur'/2572 PC – rang 17
+  - query: enicar sherpa
+    why: Super-Compressor – rang 49
+  - query: tissot navigator
+    why: verdenstid / 27-63-familien – rang 30
+  # Seiko-dykkere og -tool watches – Willard (#16), Marinemaster (#21), AGS (#29)
+  - query: seiko 6105
+    why: Willard/Captain Willard – rang 16
+  - query: seiko 6159
+    why: 300 m Professional hi-beat dykker – Grand Seiko-ankeret i diver-form
+  - query: seiko 6217
+    why: 62MAS – Seikos første dykkerur (1965)
+  - query: seiko 6117
+    why: World Time – rang 32
+  - query: seiko kinetic ags
+    why: første generation AGS – rang 29
