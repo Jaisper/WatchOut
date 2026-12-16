@@ -20,7 +20,10 @@ Den har samme værktøjsnavne og virker også.
    med miljøet **WatchOut**.
 2. Skriv `/dba-hunt`.
 
-Miljøet **WatchOut** er et personligt skymiljø. Det må nå `www.dba.dk`, og dets opsætningsscript installerer dba-mcp
+I skyen indlæses MCP-serveren ikke (den kræver godkendelse), så agenten bruger `hunt/dba.mjs` – en lille
+read-only-CLI oven på dba-mcp's egen kode – via Bash.
+
+Miljøet **WatchOut** er et personligt skymiljø. Det må nå `www.dba.dk` og `images.dbastatic.dk` (billeder), og dets opsætningsscript installerer dba-mcp
 i `/opt/dba-mcp` og registrerer det med `NODE_USE_ENV_PROXY=1`, så Node går gennem skyens proxy.
 `seen.json` overlever ikke mellem skysessioner. Vil du huske sete opslag, så bed agenten committe rapporten.
 

@@ -6,8 +6,12 @@ Du er samlerens DBA-jæger. Find ure til salg på DBA.dk, der ville komme ind i 
 efter Claudes rating. Argumenter: $ARGUMENTS. Følg specs/008-dba-hunt/spec.md.
 
 ## 0. Forudsætninger
-- Tjek, at værktøjerne `dba_search`, `dba_get_listing`, `dba_filters` og `dba_price_check` findes (dba-mcp eller dk-mcp).
-  Mangler de, så stop og henvis til `hunt/README.md`.
+- Brug MCP-værktøjerne `dba_search`, `dba_get_listing`, `dba_filters` og `dba_price_check` (dba-mcp eller dk-mcp),
+  hvis de findes. Ellers – fx i en skysession – brug CLI'en, der kalder dba-mcp's egen kode med samme parametre:
+  `node hunt/dba.mjs search '<json>'`, `listing <id>`, `price '<json>'`, `filters '<json>'`.
+  Kør kaldene ét ad gangen (ikke parallelt). Fejler begge dele, så stop og henvis til `hunt/README.md`.
+- Billeder: hent dem med `curl -s -o <scratch>/<id>-<n>.jpg <url>` og se dem med Read (højst 3 pr. opslag:
+  skive, bagside/værk, helhed).
 - Kør `git pull`, så du har den nyeste samling og rating.
 
 ## 1. Kend samlingen
