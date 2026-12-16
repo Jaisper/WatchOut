@@ -39,13 +39,13 @@
 "price": 1450,
 "first_seen": "2026-12-16",
 "last_seen": "2026-12-16",
-"score": null
+"score": 41.875
 },
 "1904181": {
 "price": 2500,
 "first_seen": "2026-12-16",
 "last_seen": "2026-12-16",
-"score": null
+"score": 41.875
 },
 "958135": {
 "price": 2650,
@@ -585,7 +585,7 @@
 "price": 3300,
 "first_seen": "2026-12-16",
 "last_seen": "2026-12-16",
-"score": null
+"score": 45.0
 },
 "26834679": {
 "price": 5600,
@@ -1233,7 +1233,7 @@
 "price": 30000,
 "first_seen": "2026-12-16",
 "last_seen": "2026-12-16",
-"score": null
+"score": 47.5
 },
 "26797604": {
 "price": 5900,
@@ -1281,7 +1281,7 @@
 "price": 3450,
 "first_seen": "2026-12-16",
 "last_seen": "2026-12-16",
-"score": null
+"score": 80.0
 },
 "21737739": {
 "price": 5100,
@@ -1293,7 +1293,7 @@
 "price": 6800,
 "first_seen": "2026-12-16",
 "last_seen": "2026-12-16",
-"score": null
+"score": 82.5
 },
 "20723850": {
 "price": 4850,
@@ -1317,7 +1317,7 @@
 "price": 3750,
 "first_seen": "2026-12-16",
 "last_seen": "2026-12-16",
-"score": null
+"score": 60.0
 },
 "26766468": {
 "price": 6500,
@@ -1371,7 +1371,7 @@
 "price": 36000,
 "first_seen": "2026-12-16",
 "last_seen": "2026-12-16",
-"score": null
+"score": 67.5
 },
 "20032194": {
 "price": 22000,
@@ -1497,7 +1497,7 @@
 "price": 280000,
 "first_seen": "2026-12-16",
 "last_seen": "2026-12-16",
-"score": null
+"score": 79.375
 },
 "27319661": {
 "price": 134900,
@@ -1875,7 +1875,7 @@
 "price": 31499,
 "first_seen": "2026-12-16",
 "last_seen": "2026-12-16",
-"score": null
+"score": 73.75
 },
 "25537369": {
 "price": 9995,
@@ -1977,7 +1977,7 @@
 "price": 29900,
 "first_seen": "2026-12-16",
 "last_seen": "2026-12-16",
-"score": null
+"score": 73.75
 },
 "27353524": {
 "price": 18000,
@@ -2175,7 +2175,7 @@
 "price": 14940,
 "first_seen": "2026-12-16",
 "last_seen": "2026-12-16",
-"score": null
+"score": 60.0
 },
 "27612385": {
 "price": 15687,
@@ -2247,7 +2247,7 @@
 "price": 7999,
 "first_seen": "2026-12-16",
 "last_seen": "2026-12-16",
-"score": null
+"score": 69.375
 },
 "25792469": {
 "price": 9500,
@@ -2589,7 +2589,7 @@
 "price": 5000,
 "first_seen": "2026-12-16",
 "last_seen": "2026-12-16",
-"score": null
+"score": 38.125
 },
 "25263216": {
 "price": 2000,
@@ -2607,7 +2607,7 @@
 "price": 6000,
 "first_seen": "2026-12-16",
 "last_seen": "2026-12-16",
-"score": null
+"score": 55.625
 },
 "20909214": {
 "price": 800,
@@ -2721,7 +2721,7 @@
 "price": 4200,
 "first_seen": "2026-12-16",
 "last_seen": "2026-12-16",
-"score": null
+"score": 55.625
 },
 "11057008": {
 "price": 6700,
@@ -2739,13 +2739,13 @@
 "price": 8000,
 "first_seen": "2026-12-16",
 "last_seen": "2026-12-16",
-"score": null
+"score": 59.375
 },
 "27284564": {
 "price": 500,
 "first_seen": "2026-12-16",
 "last_seen": "2026-12-16",
-"score": null
+"score": 65.625
 },
 "27241431": {
 "price": 795,
@@ -3853,6 +3853,108 @@
 },
 "27684840": {
 "price": 22410,
+"first_seen": "2026-12-16",
+"last_seen": "2026-12-16",
+"score": null
+},
+"27563919": {
+"price": 6723,
+"first_seen": "2026-12-16",
+"last_seen": "2026-12-16",
+"score": null
+},
+"27494756": {
+"price": 6723,
+"first_seen": "2026-12-16",
+"last_seen": "2026-12-16",
+"score": null
+},
+"27506436": {
+"price": 44820,
+"first_seen": "2026-12-16",
+"last_seen": "2026-12-16",
+"score": null
+},
+"27697755": {
+"price": 350,
+"first_seen": "2026-12-16",
+"last_seen": "2026-12-16",
+"score": null
+},
+"26829807": {
+"price": 82000,
+"first_seen": "2026-12-16",
+"last_seen": "2026-12-16",
+"score": null
+},
+"12999365": {
+"price": 31500,
+"first_seen": "2026-12-16",
+"last_seen": "2026-12-16",
+"score": null
+},
+"10499501": {
+"price": 92000,
+"first_seen": "2026-12-16",
+"last_seen": "2026-12-16",
+"score": null
+},
+"27697471": {
+"price": 350,
+"first_seen": "2026-12-16",
+"last_seen": "2026-12-16",
+"score": null
+},
+"26033146": {
+"price": 103000,
+"first_seen": "2026-12-16",
+"last_seen": "2026-12-16",
+"score": null
+},
+"24383869": {
+"price": 42000,
+"first_seen": "2026-12-16",
+"last_seen": "2026-12-16",
+"score": null
+},
+"23849756": {
+"price": 97800,
+"first_seen": "2026-12-16",
+"last_seen": "2026-12-16",
+"score": null
+},
+"25003096": {
+"price": 78000,
+"first_seen": "2026-12-16",
+"last_seen": "2026-12-16",
+"score": 61.875
+},
+"22278211": {
+"price": 301000,
+"first_seen": "2026-12-16",
+"last_seen": "2026-12-16",
+"score": null
+},
+"25422961": {
+"price": 112000,
+"first_seen": "2026-12-16",
+"last_seen": "2026-12-16",
+"score": null
+},
+"26033212": {
+"price": 103000,
+"first_seen": "2026-12-16",
+"last_seen": "2026-12-16",
+"score": null
+},
+"27463065": {
+"price": 29500,
+"first_seen": "2026-12-16",
+"last_seen": "2026-12-16",
+"score": 70.0
+},
+"27564792": {
+"price": 78435,
 "first_seen": "2026-12-16",
 "last_seen": "2026-12-16",
 "score": null
