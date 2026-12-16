@@ -1,0 +1,110 @@
+name: DBA-jagt
+# specs/009: startes fra sitet (Library › Buying & straps → "Run hunt") eller her under Actions.
+# Kun på forespørgsel – ingen tidsplan og ingen genstart i løkke (DBA's vilkår, specs/008 R1).
+# Kræver én repo-secret: CLAUDE_CODE_OAUTH_TOKEN (`claude setup-token`, bruger dit Claude-abonnement)
+# eller ANTHROPIC_API_KEY (API-forbrug). Se hunt/README.md.
+on:
+  workflow_dispatch:
+    inputs:
+      focus:
+        description: 'Fokus, fx "hi-beat" eller "seiko 6139" (tom = alle søgeprofiler)'
+        required: false
+        default: ''
+      max_price:
+        description: 'Maks. pris i kr. (tom = intet loft)'
+        required: false
+        default: ''
+
+permissions:
+  contents: write   # commit af hunt/
+  actions: write    # start pages.yml bagefter (push med GITHUB_TOKEN starter ikke andre workflows)
+
+concurrency:
+  group: dba-hunt
+  cancel-in-progress: false
+
+env:
+  DBA_MCP_SHA: 6e0255445da9e6fb069e53d31fcb2903368c854b   # thrugz/dba-mcp, fastlåst
+
+jobs:
+  hunt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # agenten må ikke kunne pushe
+
+      - name: Tjek input
+        env:
+          FOCUS: ${{ inputs.focus }}
+          MAX_PRICE: ${{ inputs.max_price }}
+          HAS_KEY: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
+        run: |
+          [[ "$MAX_PRICE" =~ ^[0-9]{0,7}$ ]] || { echo "::error::max_price skal være et heltal"; exit 1; }
+          [[ ${#FOCUS} -le 60 && "$FOCUS" =~ ^[[:alnum:]\ æøåÆØÅéü.+-]*$ ]] || { echo "::error::Ugyldigt fokus"; exit 1; }
+          if [ "$HAS_KEY" != "true" ]; then
+            echo "::error::Mangler secret CLAUDE_CODE_OAUTH_TOKEN eller ANTHROPIC_API_KEY (se hunt/README.md)"; exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installér dba-mcp, Claude Code og watchout
+        run: |
+          git clone --quiet https://github.com/thrugz/dba-mcp.git "$RUNNER_TEMP/dba-mcp"
+          git -C "$RUNNER_TEMP/dba-mcp" checkout --quiet "$DBA_MCP_SHA"
+          (cd "$RUNNER_TEMP/dba-mcp" && npm ci --no-audit --no-fund && npm run build)
+          npm install -g --no-audit --no-fund @anthropic-ai/claude-code
+          pip install -e ".[dev]"
+          printf '{"mcpServers":{"dba":{"command":"node","args":["%s/dba-mcp/dist/index.js"]}}}' "$RUNNER_TEMP" > "$RUNNER_TEMP/mcp.json"
+
+      - name: Jagt (/dba-hunt)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          FOCUS: ${{ inputs.focus }}
+          MAX_PRICE: ${{ inputs.max_price }}
+        run: |
+          args=""
+          [ -n "$FOCUS" ] && args="\"$FOCUS\""
+          [ -n "$MAX_PRICE" ] && args="$args $MAX_PRICE"
+          claude -p "/dba-hunt $args" \
+            --mcp-config "$RUNNER_TEMP/mcp.json" --strict-mcp-config \
+            --allowedTools "Read,Write,Edit,Glob,Grep,mcp__dba__dba_search,mcp__dba__dba_get_listing,mcp__dba__dba_filters,mcp__dba__dba_price_check" \
+            --permission-mode dontAsk --max-turns 250 | tee "$RUNNER_TEMP/claude.txt"
+          { echo "## DBA-jagt"; echo; cat "$RUNNER_TEMP/claude.txt"; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Kun hunt/ må være ændret
+        run: |
+          other=$(git status --porcelain --untracked-files=all | cut -c4- | grep -v '^hunt/' || true)
+          if [ -n "$other" ]; then echo "::error::Agenten ændrede filer uden for hunt/:"; echo "$other"; exit 1; fi
+          test -f hunt/results.json || { echo "::error::hunt/results.json blev ikke skrevet"; exit 1; }
+
+      - name: Validér og test
+        run: |
+          python -m watchout validate
+          pytest -q
+
+      - name: Commit til main og udgiv sitet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898088+github-actions[bot]@users.noreply.github.com"
+          git add hunt/
+          git diff --cached --quiet && { echo "Intet nyt"; exit 0; }
+          git commit -q -m "DBA-jagt $(date +%F) (via sitet)"
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for i in 1 2 3 4; do
+            git push -q "$remote" HEAD:main && break
+            [ "$i" = 4 ] && exit 1
+            sleep $((i * 5)); git pull -q --rebase "$remote" main
+          done
+          gh workflow run pages.yml --ref main

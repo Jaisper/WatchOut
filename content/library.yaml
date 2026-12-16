@@ -124,6 +124,7 @@ topics:
 - id: buying
   title: Buying & straps
   icon: tag
+  hunt: true  # DBA-jagten vises her (specs/009)
   text: Market places, auctions, vintage dealers and strap shops – with notes on each.
   links:
   - name: Cheapestnatostraps

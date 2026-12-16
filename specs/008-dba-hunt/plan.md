@@ -17,5 +17,6 @@
 - `.gitignore`: `hunt/seen.json`.
 
 ## Hvorfor ikke en planlagt GitHub Action
+(specs/009 tilføjer en Action, der kun startes ved klik på sitet: et menneske er stadig i løkken, og der er ingen tidsplan.)
 Det ville være systematisk indsamling fra DBA uden et menneske i løkken, og det ville kræve en API-nøgle i repoet.
 dba-mcp har bevidst ingen baggrunds-polling, og vi følger samme linje.

@@ -169,3 +169,11 @@ def test_editor_data(site):
     assert "media/2022/10/Citizen.pdf" in shared  # både urside og dokument
     for w in d["watches"]:
         assert w["image"] not in shared or sum(w["image"] in (x.get("images") or []) for x in d["watches"]) > 1
+
+
+def test_hunt_in_index(site):
+    # specs/009: DBA-jagtens resultat ligger i index.json, og emnet med hunt: true findes
+    d = json.loads((site / "data/index.json").read_text())
+    assert isinstance(d["hunt"]["candidates"], list) and all(c["url"].startswith("https://www.dba.dk/") for c in d["hunt"]["candidates"])
+    assert [t["id"] for t in d["library"] if t.get("hunt")] == ["buying"]
+    assert (site / "hunt.js").exists()

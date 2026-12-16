@@ -13,6 +13,8 @@ let photos = []; // [{ path } eksisterende | { blob, url } nye]
 let orig = null; // ved redigering: { w, slug, meta, md, hasPage, draft, photos }
 
 export const hasToken = () => !!localStorage.getItem(TOKEN_KEY);
+/** Til hunt.js (specs/009): samme hjælpere uden at åbne editoren. */
+export const useCtx = (helpers) => { ctx = helpers; };
 
 const EMPTY = () => ({ brand: "", model: "", year: "", caliber: "", type: "", rating: "", notes: "", details: "",
   links: [{ label: "", url: "" }], body: "", pModel: "", pYear: "", pCaliber: "", status: "collection" });
@@ -183,7 +185,7 @@ async function resize(file) {
 const b64 = (blob) => new Promise((res) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(",")[1]); r.readAsDataURL(blob); });
 
 // ------------------------------------------------------------------ GitHub
-async function gh(path, opts = {}) {
+export async function gh(path, opts = {}) {
   const res = await fetch(API + path, {
     ...opts,
     headers: { Authorization: `Bearer ${localStorage.getItem(TOKEN_KEY)}`, Accept: "application/vnd.github+json",
@@ -543,7 +545,7 @@ function drawStatus() {
   ctx.$("#connect")?.addEventListener("click", () => connect());
 }
 
-function connect(then) {
+export function connect(then) {
   const { html } = ctx;
   const repo = ctx.state.data.site.repo;
   const o = ctx.openOverlay(html`<div class="card connect" role="dialog" aria-labelledby="cn-t">
@@ -553,7 +555,7 @@ function connect(then) {
       <ol class="steps">
         <li><a class="btn btn-sm" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token on GitHub ↗</a></li>
         <li>Name it e.g. <i>Watch Out – phone</i>. <b>Repository access:</b> Only select repositories → <b>${repo.split("/")[1]}</b>.</li>
-        <li><b>Permissions → Repository → Contents:</b> Read and write. Generate and copy the token.</li>
+        <li><b>Permissions → Repository → Contents:</b> Read and write. To run the DBA hunt from the site, also <b>Actions:</b> Read and write. Generate and copy the token.</li>
         <li><label class="field"><span>Paste the token here</span><input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label></li>
       </ol>
       <p class="err small" id="tokerr" role="alert"></p>

@@ -27,7 +27,7 @@ vedligeholdte udgave er [thrugz/dk-mcp](https://github.com/thrugz/dk-mcp), som h
   For hvert fund vises estimeret rang ("ville blive #N"), H/S/K, en kort begrundelse, pris over for median,
   røde flag og et link.
   Fund under tærsklen opsummeres kun på én linje hver.
-- R9 Allerede sete opslag (id + pris) huskes i `hunt/seen.json` (git-ignoreret). Næste kørsel fremhæver nye opslag
+- R9 Allerede sete opslag (id + pris) huskes i `hunt/seen.json` (committes fra specs/009). Næste kørsel fremhæver nye opslag
   og prisfald.
 - R10 Agenten skriver aldrig til `content/`. Køber samleren et ur, bruges `/add-watch` som hidtil.
   Agenten kontakter aldrig sælgere. Et udkast til en besked er tilladt, men samleren sender den selv.

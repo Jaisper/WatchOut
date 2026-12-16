@@ -820,10 +820,60 @@ function renderTopic(t, focus) {
     ${libSection("documents", "Documents", docs.length, html`<div class="doclist">${docs.map((x) => docRow(x, x.id === focus))}</div>`)}
     ${libSection("tips", "Tips", (t.tips || []).length, (t.tips || []).map((x) => html`<div class="card tip"><h3>⚠ ${x.title}</h3><p class="muted small">${x.text}</p>${x.steps ? html`<ol class="small">${x.steps.map((s) => html`<li>${s}</li>`)}</ol>` : ""}</div>`))}
     ${libSection("links", "Links", (t.links || []).length, html`<div class="lrows">${(t.links || []).map(linkRow)}</div>`)}
+    ${t.hunt ? huntSection(d.hunt) : ""}
   `);
   bindProse();
+  if (t.hunt && OWNER()) loadHunt();
   const target = focus ? document.getElementById(`doc-${focus}`) : null;
   if (target) requestAnimationFrame(() => target.scrollIntoView({ block: "center" }));
+}
+
+// ------------------------------------------------------------------ DBA-jagt (specs/009)
+// Resultatet er genereret af agenten ud fra fremmede annoncer: alt går gennem html`` og links er valideret til www.dba.dk.
+const kr = (n) => (n == null ? "–" : `${Number(n).toLocaleString("da-DK")} kr.`);
+
+function huntRow(c) {
+  const m = c.market;
+  return html`<article class="hrow">
+    <div class="hrank" title="Estimated rank in the collection"><b>#${c.rank}</b><span>${c.score.toFixed(1)}</span></div>
+    <div class="hbody">
+      <a class="htitle" href="${c.url}" target="_blank" rel="noopener">${c.title} ↗</a>
+      <div class="hmeta small"><span title="History · Rarity · Quality">H${c.h} · S${c.s} · K${c.k}</span><span class="muted">${c.confidence} confidence</span>
+        ${c.new ? html`<span class="pill pill-gold">New</span>` : ""}${c.duplicate ? html`<span class="pill">Duplicate</span>` : ""}
+        ${c.price_drop ? html`<span class="pill pill-ok">Price −${kr(c.price_drop)}</span>` : ""}</div>
+      ${c.why ? html`<p class="small muted">${c.why}</p>` : ""}
+      ${(c.flags || []).length ? html`<ul class="hflags small">${c.flags.map((f) => html`<li>${f}</li>`)}</ul>` : ""}
+    </div>
+    <div class="hprice"><b>${kr(c.price)}</b>${m && m.median != null ? html`<span class="small muted">DBA median <span class="nw">${kr(m.median)}</span>${m.n > 1 ? html`<br><span class="nw">${Number(m.low).toLocaleString("da-DK")}–${kr(m.high)}</span> · ${m.n} ads` : ""}</span>` : ""}</div>
+  </article>`;
+}
+
+function huntSection(h) {
+  const repo = state.data.site.repo;
+  const cands = h?.candidates || [];
+  return html`<section class="libsec hunt" id="sec-hunt">
+    <div class="section-title"><h2>DBA hunt</h2>${h ? html`<span class="muted small">${h.date}</span>` : ""}</div>
+    <div class="card card-pad hunthead">
+      <p class="muted small">Claude searches DBA.dk for watches that would make the collection's top 50 by Claude's rating – same method: history, rarity and quality.</p>
+      ${h ? html`<p class="small">Last hunt <b>${h.date}</b>${h.focus ? html` · focus “${h.focus}”` : ""}${h.max_price ? html` · max ${kr(h.max_price)}` : ""}
+          · threshold <b>${h.threshold.score.toFixed(1)}</b> (#50 ${h.threshold.watch}) · ${plural(h.searches, "search", "searches")} · ${h.seen} ads seen, ${h.opened} opened
+          ${h.report && repo ? html` · <a href="https://github.com/${repo}/blob/main/${h.report}" target="_blank" rel="noopener">Full report ↗</a>` : ""}</p>`
+        : html`<p class="small">No hunt has been run yet.</p>`}
+      <div id="huntctl"></div>
+    </div>
+    ${h ? html`<div class="section-title sub"><h3>Would make the top 50</h3><span class="muted small">${cands.length}</span></div>
+      ${cands.length ? html`<div class="hlist">${cands.map(huntRow)}</div>` : html`<p class="muted">Nothing above the threshold this time.</p>`}
+      ${(h.close || []).length ? html`<div class="section-title sub"><h3>Close</h3><span class="muted small">within 5 points</span></div>
+        <div class="lrows">${h.close.map((c) => html`<a class="lrow" href="${c.url}" target="_blank" rel="noopener"><b>${c.title} ↗</b>
+          <span class="small muted">${c.score.toFixed(1)} · ${kr(c.price)}${c.note ? ` · ${c.note}` : ""}</span></a>`)}</div>` : ""}
+      ${h.rejected ? html`<p class="small muted hrej">${h.rejected}</p>` : ""}` : ""}
+  </section>`;
+}
+
+async function loadHunt() {
+  const el = $("#huntctl");
+  const [add, hunt] = await Promise.all([loadAdd(), import(`./hunt.js?v=${BUILD}`)]);
+  if (el.isConnected) hunt.renderHuntControls({ ...editorCtx(), add }, el);
 }
 
 function renderArchive() {

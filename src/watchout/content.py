@@ -2,12 +2,14 @@
 
 Indholdet er sandheden: collection.yaml (samlingen), pages/*.md (ure og artikler),
 library.yaml (Library: emner med guides, dokumenter, videoer, links, tips og projekter),
-documents.yaml (PDF'er), redirects.yaml (gamle slugs) og site.yaml (forside). Skemaet er beskrevet i
+documents.yaml (PDF'er), redirects.yaml (gamle slugs) og site.yaml (forside). Desuden hunt/results.json:
+DBA-jagtens seneste resultat (specs/009) – genereret data, ikke samlerens indhold. Skemaet er beskrevet i
 specs/001-wordpress-migration/data-model.md. `validate()` returnerer en liste af fejl;
 tom liste = gyldigt indhold. Bruges af både build og tests.
 """
 from __future__ import annotations
 
+import json
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -50,6 +52,7 @@ class Content:
     claude: dict = field(default_factory=dict)
     documents: dict = field(default_factory=dict)
     redirects: dict = field(default_factory=dict)
+    hunt: dict | None = None  # hunt/results.json (specs/009)
     errors: list[str] = field(default_factory=list)
 
     @property
@@ -98,7 +101,12 @@ def load(root: Path = ROOT) -> Content:
         claude=_yaml(c / "claude-rating.yaml") if (c / "claude-rating.yaml").exists() else {},
         documents=_yaml(c / "documents.yaml"),
         redirects=_yaml(c / "redirects.yaml"),
+        hunt=_json(root / "hunt" / "results.json"),
     )
+
+
+def _json(path: Path) -> dict | None:
+    return json.loads(path.read_text(encoding="utf-8")) if path.is_file() else None
 
 
 LIBRARY_ICONS = {"hourglass", "gear", "hash", "wrench", "tag", "book"}
@@ -287,4 +295,70 @@ def validate(content: Content) -> list[str]:
     for slug, p in content.pages.items():
         if p.kind == "article" and slug not in in_topic_guides:
             errs.append(f"pages/{slug}.md: artiklen står ikke i noget Library-emne")
+    if sum(1 for t in content.topics if t.get("hunt")) > 1:
+        errs.append("library.yaml: højst ét emne må have hunt: true")
+    errs += validate_hunt(content.hunt)
+    return errs
+
+
+DBA_URL_RE = re.compile(r"^https://www\.dba\.dk/[\w/.\-?=&%]*$")
+CONFIDENCE = {"high", "medium", "low"}
+
+
+def _int(v, lo: int = 0, hi: int | None = None) -> bool:
+    return isinstance(v, int) and not isinstance(v, bool) and v >= lo and (hi is None or v <= hi)
+
+
+def validate_hunt(h: dict | None) -> list[str]:
+    """hunt/results.json (specs/009). Teksten kommer fra DBA-annoncer via agenten og er utroværdig:
+    links skal pege på www.dba.dk, og scoren skal følge formlen fra claude-rating.yaml."""
+    if h is None:
+        return []
+    errs: list[str] = []
+    w = "hunt/results.json"
+    if not isinstance(h, dict):
+        return [f"{w}: skal være et objekt"]
+    if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(h.get("date", ""))):
+        errs.append(f"{w}: date skal være ÅÅÅÅ-MM-DD")
+    th = h.get("threshold") or {}
+    if not isinstance(th.get("score"), (int, float)) or not th.get("watch"):
+        errs.append(f"{w}: threshold skal have score og watch")
+    for k in ("searches", "seen", "opened"):
+        if not _int(h.get(k)):
+            errs.append(f"{w}: {k} skal være et heltal ≥ 0")
+    if h.get("max_price") is not None and not _int(h["max_price"], 1):
+        errs.append(f"{w}: max_price skal være null eller et positivt heltal")
+    if h.get("report") and not re.match(r"^hunt/reports/[\w-]+\.md$", str(h["report"])):
+        errs.append(f"{w}: report skal ligge i hunt/reports/")
+    for key in ("candidates", "close"):
+        if not isinstance(h.get(key, []), list):
+            errs.append(f"{w}: {key} skal være en liste")
+            continue
+        for i, c in enumerate(h.get(key, [])):
+            where = f"{w} {key}[{i}] {c.get('id', '?') if isinstance(c, dict) else '?'}"
+            if not isinstance(c, dict):
+                errs.append(f"{where}: skal være et objekt")
+                continue
+            _req(errs, where, c, "id", "title", "url")
+            if not DBA_URL_RE.match(str(c.get("url", ""))):
+                errs.append(f"{where}: url skal pege på https://www.dba.dk/")
+            if c.get("price") is not None and not _int(c["price"]):
+                errs.append(f"{where}: price skal være et heltal (kr.) eller null")
+            if not isinstance(c.get("score"), (int, float)):
+                errs.append(f"{where}: mangler score")
+            if key == "close":
+                continue
+            if not all(_int(c.get(a), 0, 10) for a in ("h", "s", "k")):
+                errs.append(f"{where}: h/s/k skal være heltal 0–10")
+            elif abs((c["h"] * 3.5 + c["s"] * 2.5 + c["k"] * 2) / 0.8 - float(c.get("score") or 0)) > 0.01:
+                errs.append(f"{where}: score passer ikke med formlen")
+            if not _int(c.get("rank"), 1):
+                errs.append(f"{where}: rank skal være et heltal ≥ 1")
+            if c.get("confidence") not in CONFIDENCE:
+                errs.append(f"{where}: confidence skal være {sorted(CONFIDENCE)}")
+            if not isinstance(c.get("flags", []), list) or not all(isinstance(x, str) for x in c.get("flags", [])):
+                errs.append(f"{where}: flags skal være en liste af tekster")
+            m = c.get("market")
+            if m is not None and not (isinstance(m, dict) and all(m.get(x) is None or _int(m[x]) for x in ("median", "low", "high", "n"))):
+                errs.append(f"{where}: market skal have heltal median/low/high/n")
     return errs

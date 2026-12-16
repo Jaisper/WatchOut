@@ -289,6 +289,7 @@ def build_index(c: C.Content) -> dict:
         "videos": extract_videos(c),
         "redirects": c.redirects,
         "shared_media": shared_media(c),
+        "hunt": c.hunt,  # DBA-jagtens seneste resultat (specs/009) eller None
     }
 
 
@@ -299,7 +300,7 @@ def build(out: Path, root: Path = C.ROOT) -> dict:
         raise SystemExit("Indholdet er ugyldigt:\n  " + "\n  ".join(errs))
 
     out.mkdir(parents=True, exist_ok=True)
-    for f in ("app.css", "app.js", "add.js"):
+    for f in ("app.css", "app.js", "add.js", "hunt.js"):
         shutil.copy2(root / "site" / f, out / f)
     (out / ".nojekyll").write_text("")
 
@@ -330,7 +331,7 @@ def build(out: Path, root: Path = C.ROOT) -> dict:
     # Cache-busting: GitHub Pages lader browsere cache i 10 min. Alle filer, index.html henter,
     # får byggets version (hash af indholdet), så nyt app.js aldrig mødes med gammelt index.json.
     h = hashlib.sha256()
-    for f in [out / "app.js", out / "add.js", out / "app.css", data / "index.json", *sorted((data / "pages").glob("*.json"))]:
+    for f in [out / "app.js", out / "add.js", out / "hunt.js", out / "app.css", data / "index.json", *sorted((data / "pages").glob("*.json"))]:
         h.update(f.read_bytes())
     version = h.hexdigest()[:12]
     page = (root / "site" / "index.html").read_text(encoding="utf-8")

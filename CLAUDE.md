@@ -32,14 +32,17 @@ Watch Out – en privat ursamling som statisk site. Indhold som data i `content/
 - `content/documents.yaml` – PDF'er (skal stå i et emne); `content/redirects.yaml` – gamle slugs → ny placering
 - `content/site.yaml` – titel, repo og forsidetekst
 - `content/claude-rating.yaml` – Claudes rating pr. ur (specs/007, fra samlerens Excel); ret kun tal efter ny vurdering
-- `hunt/` – DBA-jægeren (specs/008): `searches.yaml` (søgeprofiler), `reports/`; kommandoen er `/dba-hunt` (kræver dba-mcp lokalt)
+- `hunt/` – DBA-jægeren (specs/008): `searches.yaml` (søgeprofiler), `reports/`, `results.json` (vises på sitet) og `seen.json`;
+  kommandoen er `/dba-hunt` (kræver dba-mcp). Kan startes fra sitet (Library › Buying & straps, specs/009) via
+  `.github/workflows/dba-hunt.yml`, som committer `hunt/` til `main` ("DBA-jagt … (via sitet)")
 - `media/` – billeder og PDF'er (alle skal bruges – testes)
 - `src/watchout/` – `content.py` (indlæsning + validering), `build.py` (statisk site), `cli.py`
 - `site/` – frontend: `index.html`, `app.css` (designsystem), `app.js` (router, visninger, palette),
-  `add.js` (tilføj/redigér ur: formular, billedskalering, commit via GitHub API – indlæses kun på `#/add` og `#/edit`)
+  `add.js` (tilføj/redigér ur: formular, billedskalering, commit via GitHub API – indlæses kun på `#/add` og `#/edit`),
+  `hunt.js` (start DBA-jagten og følg kørslen – kun for ejeren)
 - `scripts/import_wordpress.py` – engangsmigrering (specs/001); `scripts/add_photo.py` – nyt billede
 - `tests/` – indhold og build
-- `.github/workflows/` – `ci.yml` (validate + tests på PR) og `pages.yml` (build + deploy fra `main`)
+- `.github/workflows/` – `ci.yml` (validate + tests på PR), `pages.yml` (build + deploy fra `main`) og `dba-hunt.yml` (specs/009)
 
 ## Kommandoer
 ```bash
