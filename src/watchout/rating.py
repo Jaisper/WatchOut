@@ -35,7 +35,7 @@ def rerank_file(path: Path, note: str | None = None) -> list[dict]:
     d = yaml.safe_load(txt)
     new = [e["id"] for e in d["watches"] if not e.get("rank")]
     rerank(d["watches"])
-    if note:
+    if note and new:  # ingen nye ure → ingen historik-linje
         head = head.rstrip("\n") + f"\n# {dt.date.today()} {note}\n"
     path.write_text(head + yaml.safe_dump({"method": d["method"], "watches": d["watches"]},
                                           allow_unicode=True, sort_keys=False, width=120))

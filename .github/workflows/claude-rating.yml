@@ -36,7 +36,7 @@ jobs:
           HAS_KEY: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
         run: |
           pip install -q -e ".[dev]"
-          ids=$(python -m watchout unrated | tr '\n' ' ')
+          ids=$(python -m watchout unrated | xargs)   # xargs: ét mellemrum mellem id'er, intet i enderne
           echo "ids=$ids" >> "$GITHUB_OUTPUT"
           if [ -z "$ids" ]; then echo "Alle ure har en rating"; exit 0; fi
           if [ "$HAS_KEY" != "true" ]; then
@@ -89,7 +89,7 @@ jobs:
           git config user.email "41898088+github-actions[bot]@users.noreply.github.com"
           git add content/claude-rating.yaml
           git diff --cached --quiet && { echo "Intet nyt"; exit 0; }
-          git commit -q -m "Claude-rating: $IDS(automatisk)"
+          git commit -q -m "Claude-rating: $IDS (automatisk)"
           remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           for i in 1 2 3 4; do
             git push -q "$remote" HEAD:main && break
