@@ -169,6 +169,7 @@ main { width: 100%; max-width: 1440px; margin: 0 auto; padding: 26px 28px 80px; 
 .hero-main .btn-primary:hover { background: #d8b571; color: var(--brand-2); }
 .dial { position: absolute; right: -70px; bottom: -90px; width: 330px; height: 330px; opacity: .14; color: var(--accent); pointer-events: none; }
 .dial .sec { transform-origin: 100px 100px; animation: tick 60s linear infinite; }
+@keyframes tick { to { transform: rotate(360deg); } }
 .kpis { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 24px; position: relative; }
 .kpi { padding: 12px 14px; border-radius: 10px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); text-decoration: none; color: inherit; }
 a.kpi:hover { background: rgba(255,255,255,.1); color: inherit; }
