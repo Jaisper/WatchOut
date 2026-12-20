@@ -3,7 +3,7 @@ title: Seiko “5” – Tropical dial
 kind: watch
 specs:
   brand: Seiko
-  model: 6309-7130
+  model: 6309-7310
   year: '1984'
   caliber: Cal 6309 · Serviced 2025
   details: Size 37/12/18 (w/h/lug) · Have org. steel bracelet (B1278)
