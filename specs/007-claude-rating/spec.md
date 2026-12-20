@@ -83,3 +83,23 @@ Afvist:
 ## Korte begrundelser (2026-12-15)
 
 Alle 164 ure har nu en note på 1–2 linjer, der forklarer placeringen (top 50 først, resten bagefter). Noterne bygger kun på kendte fakta og samlerens egne noter.
+
+## Eksternt review – Astra (2026-12-20)
+
+Overtaget:
+- Familiehistorik giver ikke H10 til et senere eksemplar: Pogue (6139-6002) og Speedmaster (2015, kal. 1861) får H9.
+- Lord Marvel 1976 får H8: et sent eksemplar af værket fra 1967.
+- DS 1959 Pat. pending får S8: den tidligste variant.
+- Omega f300 ændres fra 8/7/8 til 7/5/8. Den egen note sagde "made in large numbers", så S7 var inkonsistent.
+- R-100 får H7, og Bell-matic-familien H6.
+- Dokumenteret oplag tæller som sjældenhed: Archimede 87/90 får S7, Seals 35/100 S6.
+- Vostok Amphibian ændres fra 4/2/3 til 5/2/4.
+- Tropical får H4, og noten er rettet. Uret er en 37 mm Seiko 5 og ikke en Turtle-dykker. S6 for skiven er bevaret efter samlerens ønske.
+- Samme værk 919-1 giver samme kvalitet: DS-3 og DS tonneau får K7 som Argonaut 285.
+- Noten på DS 1964 er rettet til "the collector's first DS".
+
+Afvist eller udskudt:
+- Ny vægtning, så rækkefølgen forbliver sammenlignelig.
+- Lighed mellem 45-7000 og 45-8000. Reviewet byggede på en side, der ikke findes; 45-7000 er introduktionsudgaven fra 1968.
+- Seikomatic- og digital-revurderinger: kræver en egen analyse.
+- Originalitet som ny parameter: afventer samlerens ønske.
