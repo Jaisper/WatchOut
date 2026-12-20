@@ -1247,12 +1247,10 @@ watches:
 - id: seiko-ks-4502-7010
   brand: Seiko
   model: KS 4502-7010
-  notes:
-  - Original bracelet!
   year: '1971'
   year_sort: 1971
   year_approx: false
-  caliber: '4502'
+  caliber: Cal 4502
   type: Manual
   rating: +A
   image: media/2026/12/seiko-ks-4502-7010-1.jpg
