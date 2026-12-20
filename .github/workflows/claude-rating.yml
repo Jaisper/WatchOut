@@ -1,0 +1,99 @@
+name: Claude-rating af nye ure
+# specs/010: når samleren opretter et ur på sitet ("Nyt ur: … (via sitet)"), giver Claude det en første rating,
+# committer den til main og genudgiver sitet. Bruger samme secret som DBA-jagten:
+# CLAUDE_CODE_OAUTH_TOKEN (`claude setup-token`) eller ANTHROPIC_API_KEY.
+on:
+  push:
+    branches: [main]
+    paths: [content/collection.yaml]
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit af claude-rating.yaml
+  actions: write    # start pages.yml bagefter (push med GITHUB_TOKEN starter ikke andre workflows)
+
+concurrency:
+  group: claude-rating
+  cancel-in-progress: false
+
+jobs:
+  rate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false   # agenten må ikke kunne pushe
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Find ure uden rating
+        id: find
+        env:
+          HAS_KEY: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' || secrets.ANTHROPIC_API_KEY != '' }}
+        run: |
+          pip install -q -e ".[dev]"
+          ids=$(python -m watchout unrated | tr '\n' ' ')
+          echo "ids=$ids" >> "$GITHUB_OUTPUT"
+          if [ -z "$ids" ]; then echo "Alle ure har en rating"; exit 0; fi
+          if [ "$HAS_KEY" != "true" ]; then
+            echo "::warning::Mangler secret CLAUDE_CODE_OAUTH_TOKEN eller ANTHROPIC_API_KEY – $ids får ingen rating"
+            echo "ids=" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.find.outputs.ids != ''
+        with:
+          node-version: "22"
+
+      - name: Vurdér (/rate-watch)
+        if: steps.find.outputs.ids != ''
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          IDS: ${{ steps.find.outputs.ids }}
+        run: |
+          npm install -g --no-audit --no-fund @anthropic-ai/claude-code
+          claude -p "/rate-watch $IDS" \
+            --allowedTools "Read,Edit,Glob,Grep" \
+            --permission-mode dontAsk --max-turns 60 | tee "$RUNNER_TEMP/claude.txt"
+          { echo "## Claude-rating"; echo; cat "$RUNNER_TEMP/claude.txt"; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Kun claude-rating.yaml må være ændret
+        if: steps.find.outputs.ids != ''
+        run: |
+          other=$(git status --porcelain --untracked-files=all | cut -c4- | grep -v '^content/claude-rating.yaml$' || true)
+          if [ -n "$other" ]; then echo "::error::Agenten ændrede andre filer:"; echo "$other"; exit 1; fi
+
+      - name: Rang, validér og test
+        if: steps.find.outputs.ids != ''
+        env:
+          IDS: ${{ steps.find.outputs.ids }}
+        run: |
+          python -m watchout rerank --note "Automatisk første rating (specs/010): $IDS" | tee -a "$GITHUB_STEP_SUMMARY"
+          left=$(python -m watchout unrated)
+          [ -z "$left" ] || { echo "::error::Fik ikke rating: $left"; exit 1; }
+          python -m watchout validate
+          pytest -q
+
+      - name: Commit til main og udgiv sitet
+        if: steps.find.outputs.ids != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          IDS: ${{ steps.find.outputs.ids }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898088+github-actions[bot]@users.noreply.github.com"
+          git add content/claude-rating.yaml
+          git diff --cached --quiet && { echo "Intet nyt"; exit 0; }
+          git commit -q -m "Claude-rating: $IDS(automatisk)"
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          for i in 1 2 3 4; do
+            git push -q "$remote" HEAD:main && break
+            [ "$i" = 4 ] && exit 1
+            sleep $((i * 5)); git pull -q --rebase "$remote" main
+          done
+          gh workflow run pages.yml --ref main

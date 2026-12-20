@@ -31,7 +31,9 @@ Watch Out – en privat ursamling som statisk site. Indhold som data i `content/
 - `content/library.yaml` – Library-emner (specs/006): guides, PDF'er, videoer, interaktive sites, tips og links pr. emne
 - `content/documents.yaml` – PDF'er (skal stå i et emne); `content/redirects.yaml` – gamle slugs → ny placering
 - `content/site.yaml` – titel, repo og forsidetekst
-- `content/claude-rating.yaml` – Claudes rating pr. ur (specs/007, fra samlerens Excel); ret kun tal efter ny vurdering
+- `content/claude-rating.yaml` – Claudes rating pr. ur (specs/007, fra samlerens Excel); ret kun tal efter ny vurdering.
+  Nye ure fra sitet får automatisk en første rating (`review: auto`) af `.github/workflows/claude-rating.yml` med
+  `/rate-watch` (specs/010); rang og score beregnes af `python -m watchout rerank`
 - `hunt/` – DBA-jægeren (specs/008): `searches.yaml` (søgeprofiler), `reports/`, `results.json` (vises på sitet) og `seen.json`;
   kommandoen er `/dba-hunt` (kræver dba-mcp). Kan startes fra sitet (Library › Buying & straps, specs/009) via
   `.github/workflows/dba-hunt.yml`, som committer `hunt/` til `main` ("DBA-jagt … (via sitet)")
@@ -42,7 +44,8 @@ Watch Out – en privat ursamling som statisk site. Indhold som data i `content/
   `hunt.js` (start DBA-jagten og følg kørslen – kun for ejeren)
 - `scripts/import_wordpress.py` – engangsmigrering (specs/001); `scripts/add_photo.py` – nyt billede
 - `tests/` – indhold og build
-- `.github/workflows/` – `ci.yml` (validate + tests på PR), `pages.yml` (build + deploy fra `main`) og `dba-hunt.yml` (specs/009)
+- `.github/workflows/` – `ci.yml` (validate + tests på PR), `pages.yml` (build + deploy fra `main`), `dba-hunt.yml` (specs/009)
+  og `claude-rating.yml` (specs/010)
 
 ## Kommandoer
 ```bash

@@ -121,3 +121,20 @@ def test_claude_rating(c):
     errs = "\n".join(C.validate(bad))
     for needle in ("heltal 0–10", "brugt to gange", "passer ikke med formlen"):
         assert needle in errs, needle
+
+
+def test_auto_rating_rerank(c):
+    """specs/010: nye ure uden rang placeres efter score; ved lighed bevarer de eksisterende deres plads."""
+    from watchout import rating as R
+    entries = [{"id": "a", "rank": 1, "history": 5, "rarity": 5, "quality": 5},
+               {"id": "b", "rank": 2, "history": 4, "rarity": 4, "quality": 4},
+               {"id": "new", "history": 5, "rarity": 5, "quality": 5, "review": "auto"},
+               {"id": "top", "history": 9, "rarity": 9, "quality": 9}]
+    assert [e["id"] for e in R.rerank(entries)] == ["top", "a", "new", "b"]
+    assert [e["rank"] for e in entries] == [1, 2, 3, 4] and entries[2]["score"] == 50
+    assert R.unrated(c) == [] or all(isinstance(i, str) for i in R.unrated(c))
+    bad = C.Content(root=c.root, site=c.site, collection={"rating_legend": {}, "watches": []}, pages={},
+                    claude={"watches": [{"id": "x", "rank": 1, "score": 50, "history": 5, "rarity": 5, "quality": 5,
+                                         "review": "guess", "confidence": "sure"}]})
+    errs = "\n".join(C.validate(bad))
+    assert "review skal være" in errs and "confidence skal være" in errs

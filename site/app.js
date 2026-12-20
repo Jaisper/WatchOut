@@ -165,7 +165,7 @@ function claudeCard(w) {
       <div class="cscore"><strong>${fmtScore(c.score)}</strong><span class="muted small">/100</span></div></div>
     ${axis("history", "History")}${axis("rarity", "Rarity")}${axis("quality", "Quality")}
     ${c.note ? html`<p class="cnote small">${c.note}</p>` : ""}
-    ${c.review ? html`<p class="creview tiny muted">${c.review === "deep" ? "In-depth review" : "Individual review"} · ${c.confidence} confidence · 2026</p>` : ""}
+    ${c.review ? html`<p class="creview tiny muted">${{ deep: "In-depth review", auto: "Automatic first rating" }[c.review] || "Individual review"} · ${c.confidence} confidence · 2026</p>` : ""}
     <details class="cmethod small"><summary>How Claude scores</summary>
       <p class="muted">Each axis is scored 0–10. Score = history 43.75% + rarity 31.25% + quality 25%, out of 100. The collector's own rating and the watch's condition are not part of it. The top 50 were reviewed in depth, the rest individually – a desk review, not a physical authentication.</p>
       <dl>${[["history", "History"], ["rarity", "Rarity"], ["quality", "Quality"]].map(([k, l]) => html`<dt>${l}</dt><dd class="muted">${m[k]?.text || ""}</dd>`)}</dl>

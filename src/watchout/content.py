@@ -253,6 +253,10 @@ def validate(content: Content) -> list[str]:
             errs.append(f"{where}: history/rarity/quality skal være heltal 0–10")
         elif abs((e["history"] * 3.5 + e["rarity"] * 2.5 + e["quality"] * 2) / 0.8 - float(e.get("score") or 0)) > 0.01:
             errs.append(f"{where}: score passer ikke med formlen")
+        if e.get("review", "deep") not in REVIEWS:
+            errs.append(f"{where}: review skal være {sorted(REVIEWS)}")
+        if e.get("confidence", "high") not in CONFIDENCE:
+            errs.append(f"{where}: confidence skal være {sorted(CONFIDENCE)}")
 
     # --- library (specs/006)
     seen_topics: set[str] = set()
@@ -303,6 +307,7 @@ def validate(content: Content) -> list[str]:
 
 DBA_URL_RE = re.compile(r"^https://www\.dba\.dk/[\w/.\-?=&%]*$")
 CONFIDENCE = {"high", "medium", "low"}
+REVIEWS = {"deep", "individual", "auto"}  # auto = første vurdering af et nyt ur (specs/010)
 
 
 def _int(v, lo: int = 0, hi: int | None = None) -> bool:

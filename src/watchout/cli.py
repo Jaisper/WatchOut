@@ -1,4 +1,4 @@
-"""Kommandolinje: `watchout validate`, `watchout build [--out _site]`, `watchout serve`."""
+"""Kommandolinje: `watchout validate`, `watchout build [--out _site]`, `watchout serve`, `watchout unrated`, `watchout rerank`."""
 from __future__ import annotations
 
 import argparse
@@ -7,6 +7,7 @@ import http.server
 from pathlib import Path
 
 from . import content as C
+from . import rating as R
 from .build import build
 
 
@@ -19,7 +20,18 @@ def main(argv: list[str] | None = None) -> int:
     s = sub.add_parser("serve", help="Byg og server lokalt")
     s.add_argument("--out", default="_site")
     s.add_argument("--port", type=int, default=8000)
+    r = sub.add_parser("rerank", help="Genberegn score og rang i claude-rating.yaml (specs/010)")
+    r.add_argument("--note", help="Linje til filens historik-kommentar")
+    sub.add_parser("unrated", help="Vis ure uden Claude-rating (specs/010)")
     a = ap.parse_args(argv)
+
+    if a.cmd == "unrated":
+        print("\n".join(R.unrated(C.load())))
+        return 0
+    if a.cmd == "rerank":
+        for e in R.rerank_file(C.load().root / "content" / "claude-rating.yaml", a.note):
+            print(f"{e['id']}: #{e['rank']} ({e['history']}/{e['rarity']}/{e['quality']} = {e['score']})")
+        return 0
 
     if a.cmd == "validate":
         errs = C.validate(C.load())
