@@ -300,7 +300,7 @@ def build(out: Path, root: Path = C.ROOT) -> dict:
         raise SystemExit("Indholdet er ugyldigt:\n  " + "\n  ".join(errs))
 
     out.mkdir(parents=True, exist_ok=True)
-    for f in ("app.css", "app.js", "add.js", "hunt.js"):
+    for f in ("app.css", "app.js", "add.js", "hunt.js", "favicon.svg", "apple-touch-icon.png"):
         shutil.copy2(root / "site" / f, out / f)
     (out / ".nojekyll").write_text("")
 
