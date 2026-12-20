@@ -25,6 +25,7 @@
 # 2026-12-15 Korte begrundelser (note) for hele top 50.
 # 2026-12-15 Korte begrundelser (note) for resten af listen (51–164).
 # 2026-12-20 Nyt ur fra sitet: Tissot Visodate (2014, ETA 2836-2) vurderet 3/3/5.
+# 2026-12-20 Automatisk første rating (specs/010):  
 method:
   history:
     weight: 0.4375
