@@ -1951,6 +1951,17 @@ watches:
   rating: B
   image: media/2018/11/AB71A77A-18E6-4BF5-8EAE-084011D46972-e1541279075226.jpeg
   page: tissot-heritage-150-year
+- id: tissot-visodate
+  brand: Tissot
+  model: Visodate
+  year: '2014'
+  year_sort: 2014
+  year_approx: false
+  caliber: Cal 2836-2
+  type: Automatic
+  rating: C
+  image: media/2026/12/tissot-visodate-1.jpg
+  page: tissot-visodate
 - id: tudor-heritage-black-bay-chronograph
   brand: Tudor
   model: Heritage Black Bay Chronograph
