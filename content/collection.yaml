@@ -1244,6 +1244,17 @@ watches:
   rating: +A
   image: media/2019/04/20190421_131032.jpg
   page: seiko-pogue
+- id: seiko-ks-4502-7010
+  brand: Seiko
+  model: KS 4502-7010
+  year: '1971'
+  year_sort: 1971
+  year_approx: false
+  caliber: '4502'
+  type: Manual
+  rating: +A
+  image: media/2026/12/seiko-ks-4502-7010-1.jpg
+  page: seiko-ks-4502-7010
 - id: seiko-bell-matic
   brand: Seiko
   model: Bell-matic
