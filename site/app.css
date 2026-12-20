@@ -91,8 +91,6 @@ kbd { font-family: var(--mono); font-size: 11px; padding: 1px 5px; border-radius
 .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 16px; }
 .brand:hover { color: #fff; }
 .brand-mark { color: var(--accent); display: inline-flex; }
-.brand-mark .hand-m { transform-origin: 16px 16px; animation: tick 60s steps(60) infinite; }
-@keyframes tick { to { transform: rotate(360deg); } }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; font-family: var(--serif); font-size: 18px; }
 .brand-sub { font-family: var(--font); font-weight: 500; font-size: 11.5px; opacity: .65; letter-spacing: .06em; text-transform: uppercase; }
 .mainnav { display: flex; gap: 2px; flex: 1; }
