@@ -24,6 +24,7 @@
 #   og Constellation C-shape H8->7 (ikke pie-pan) overtaget; generel regelbaseret nedskrivning afvist.
 # 2026-12-15 Korte begrundelser (note) for hele top 50.
 # 2026-12-15 Korte begrundelser (note) for resten af listen (51–164).
+# 2026-12-20 Nyt ur fra sitet: Tissot Visodate (2014, ETA 2836-2) vurderet 3/3/5.
 method:
   history:
     weight: 0.4375
@@ -1392,8 +1393,18 @@ watches:
   confidence: high
   review: individual
   note: CWC W10 reissue (ETA 2824) – a modern version of the military watch
-- id: seiko-bell-matic-1971
+- id: tissot-visodate
   rank: 136
+  score: 35
+  history: 3
+  rarity: 3
+  quality: 5
+  condition: 9
+  confidence: medium
+  review: individual
+  note: Modern Heritage Visodate (ETA 2836-2) – a nod to Tissot's 1950s Visodate, but a modern series model
+- id: seiko-bell-matic-1971
+  rank: 137
   score: 34.375
   history: 4
   rarity: 3
@@ -1403,7 +1414,7 @@ watches:
   review: individual
   note: Bell-matic with a dial/case mismatch (27-jewel movement, 17 j. dial) – it pulls quality down
 - id: longines-hydroconquest
-  rank: 137
+  rank: 138
   score: 34.375
   history: 3
   rarity: 2
@@ -1413,7 +1424,7 @@ watches:
   review: individual
   note: Longines HydroConquest (ETA 2824) – a modern series diver
 - id: casio-ga-2100-2020
-  rank: 138
+  rank: 139
   score: 33.75
   history: 4
   rarity: 2
@@ -1423,7 +1434,7 @@ watches:
   review: individual
   note: Casio 'CasiOak' – a modern design hit, mass produced
 - id: thiel
-  rank: 139
+  rank: 140
   score: 32.5
   history: 3
   rarity: 3
@@ -1433,7 +1444,7 @@ watches:
   review: individual
   note: 1920s German silver watch – movement unknown, so low confidence
 - id: seiko-automatic
-  rank: 140
+  rank: 141
   score: 32.5
   history: 3
   rarity: 3
@@ -1443,7 +1454,7 @@ watches:
   review: individual
   note: Seiko 6309 automatic – a reliable everyday movement in a common model
 - id: precista-prs-10
-  rank: 141
+  rank: 142
   score: 32.5
   history: 3
   rarity: 3
@@ -1453,7 +1464,7 @@ watches:
   review: individual
   note: Precista PRS-10 in G10 style (Ronda quartz) – a military-style field watch
 - id: seiko-5
-  rank: 142
+  rank: 143
   score: 32.5
   history: 3
   rarity: 3
@@ -1463,7 +1474,7 @@ watches:
   review: individual
   note: Seiko 5 (6119) – the classic affordable 70s automatic
 - id: vostok-amphibian
-  rank: 143
+  rank: 144
   score: 31.25
   history: 4
   rarity: 2
@@ -1473,7 +1484,7 @@ watches:
   review: individual
   note: Vostok Amphibian – the classic Soviet diver, made in huge numbers
 - id: orator
-  rank: 144
+  rank: 145
   score: 31.25
   history: 2
   rarity: 4
@@ -1483,7 +1494,7 @@ watches:
   review: individual
   note: 1940s two-tone dress watch with the AS 1201 – charming, but a small brand
 - id: precista-prs-20c
-  rank: 145
+  rank: 146
   score: 30.625
   history: 2
   rarity: 3
@@ -1493,7 +1504,7 @@ watches:
   review: individual
   note: Precista PRS-20C (ETA 6497) – a Panerai homage, so no history of its own
 - id: seals-model-a
-  rank: 146
+  rank: 147
   score: 30.625
   history: 2
   rarity: 3
@@ -1503,7 +1514,7 @@ watches:
   review: individual
   note: Seals Model A limited (35/100, Miyota 9015) – a small microbrand series
 - id: tisell-marine
-  rank: 147
+  rank: 148
   score: 30.625
   history: 2
   rarity: 3
@@ -1513,7 +1524,7 @@ watches:
   review: individual
   note: Tisell Marine (Miyota) – a microbrand homage
 - id: steinhart-ocean-39-gmt
-  rank: 148
+  rank: 149
   score: 30
   history: 2
   rarity: 2
@@ -1523,7 +1534,7 @@ watches:
   review: individual
   note: Steinhart Ocean 39 GMT (ETA 2893-2) – a good movement, but a homage
 - id: zentra-safari
-  rank: 149
+  rank: 150
   score: 28.125
   history: 2
   rarity: 3
@@ -1533,7 +1544,7 @@ watches:
   review: individual
   note: Zentra Safari in a Monnin case – Heuer-style 70s design with a simple movement
 - id: seiko-diver-3
-  rank: 150
+  rank: 151
   score: 28.125
   history: 2
   rarity: 3
@@ -1543,7 +1554,7 @@ watches:
   review: individual
   note: 6309 modded as a Scubapro – a mod does not inherit the original's history
 - id: unimatic-u4-classic
-  rank: 151
+  rank: 152
   score: 28.125
   history: 2
   rarity: 3
@@ -1553,7 +1564,7 @@ watches:
   review: individual
   note: Unimatic U4 (NH35) – a modern microbrand series
 - id: nethuns-scuba-500
-  rank: 152
+  rank: 153
   score: 28.125
   history: 2
   rarity: 3
@@ -1563,7 +1574,7 @@ watches:
   review: individual
   note: Nethuns Scuba 500 (NH35) – a microbrand diver
 - id: geckota-g-02-sea-hunter
-  rank: 153
+  rank: 154
   score: 27.5
   history: 2
   rarity: 2
@@ -1573,7 +1584,7 @@ watches:
   review: individual
   note: Geckota Sea Hunter (ETA 2824-2) – a microbrand diver
 - id: mora-atlet
-  rank: 154
+  rank: 155
   score: 25.625
   history: 2
   rarity: 3
@@ -1583,7 +1594,7 @@ watches:
   review: individual
   note: Swedish brand with a Swiss AS 1130 – a simple 50s watch
 - id: h-g-p-diver-gmt
-  rank: 155
+  rank: 156
   score: 25
   history: 2
   rarity: 2
@@ -1593,7 +1604,7 @@ watches:
   review: individual
   note: H.G.P diver GMT (NH34), made in France – a microbrand
 - id: seiko-diver-2
-  rank: 156
+  rank: 157
   score: 25
   history: 2
   rarity: 2
@@ -1603,7 +1614,7 @@ watches:
   review: individual
   note: 6309 modded in 6105 style – a mod does not inherit the original's history
 - id: norst-monster-homage
-  rank: 157
+  rank: 158
   score: 23.75
   history: 1
   rarity: 3
@@ -1613,7 +1624,7 @@ watches:
   review: individual
   note: Seiko Monster homage (NH36) – a fun story, but a homage
 - id: aerotech-ace-x-gmt-2023
-  rank: 158
+  rank: 159
   score: 21.875
   history: 2
   rarity: 1
@@ -1623,7 +1634,7 @@ watches:
   review: individual
   note: Modern microbrand GMT with a rotating inner bezel (NH34)
 - id: phylida-no-time-to-die
-  rank: 159
+  rank: 160
   score: 20.625
   history: 1
   rarity: 2
@@ -1633,7 +1644,7 @@ watches:
   review: individual
   note: Homage of Omega's 'No Time to Die' Seamaster (PT5000) – no history of its own
 - id: tactical-frog-doxa-sub-homage
-  rank: 160
+  rank: 161
   score: 20.625
   history: 1
   rarity: 2
@@ -1643,7 +1654,7 @@ watches:
   review: individual
   note: Doxa Sub homage (NH35) – no history of its own
 - id: phylida-chronograph-st19
-  rank: 161
+  rank: 162
   score: 18.125
   history: 1
   rarity: 2
@@ -1653,7 +1664,7 @@ watches:
   review: individual
   note: Speedmaster homage with the Seagull ST19 (Venus 175-based) – a real chronograph, but a homage
 - id: seestern-gmt-2025
-  rank: 162
+  rank: 163
   score: 17.5
   history: 1
   rarity: 1
@@ -1663,7 +1674,7 @@ watches:
   review: individual
   note: Grand Seiko homage (NH34) – no history of its own
 - id: proxima-mm300-homage
-  rank: 163
+  rank: 164
   score: 17.5
   history: 1
   rarity: 1
@@ -1673,7 +1684,7 @@ watches:
   review: individual
   note: Marinemaster 300 homage (NH38) – no history of its own
 - id: lucius-atelier-seiko-mod
-  rank: 164
+  rank: 165
   score: 15.625
   history: 1
   rarity: 2

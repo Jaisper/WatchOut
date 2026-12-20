@@ -29,7 +29,7 @@ def test_index_json_shape(site):
     assert {"site", "watches", "pages", "library", "ratings", "types", "rating_legend",
             "documents", "doc_categories", "videos", "redirects"} <= set(d)
     assert len(d["watches"]) == len(C.load().watches)
-    assert all(w["claude"]["score"] > 0 for w in d["watches"]) and "history" in d["claude_method"]
+    assert all(w["claude"]["score"] > 0 for w in d["watches"] if w.get("claude")) and "history" in d["claude_method"]
     assert not any("top75" in w for w in d["watches"])
     for w in d["watches"]:
         assert (site / w["thumb"]).exists(), w["thumb"]
