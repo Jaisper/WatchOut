@@ -205,6 +205,7 @@ const b64 = (blob) => new Promise((res) => { const r = new FileReader(); r.onloa
 // ------------------------------------------------------------------ GitHub
 export async function gh(path, opts = {}) {
   const res = await fetch(API + path, {
+    cache: "no-store", // GitHub svarer med max-age=60 – en cachet main-ref giver "not a fast forward" lige efter et commit
     ...opts,
     headers: { Authorization: `Bearer ${localStorage.getItem(TOKEN_KEY)}`, Accept: "application/vnd.github+json",
       "X-GitHub-Api-Version": "2022-11-28", ...(opts.body ? { "Content-Type": "application/json" } : {}), ...(opts.headers || {}) },
@@ -703,7 +704,13 @@ function deletePlan(d) {
   return {
     title, coll: false, deleted: true, verb: "Deleting", target: coll ? "#/" : "#/archive",
     message: `Slet ur: ${title} (via sitet)`,
-    plan: { binary: [], text: [], remove, edits, collection: coll ? (t) => removeEntry(t, orig.w.id) : null },
+    plan: { binary: [], text: [], remove, edits, collection: coll ? (t) => removeEntry(t, orig.w.id) : null,
+      check: async (head) => {
+        const repo = ctx.state.data.site.repo;
+        const gone = orig.hasPage ? await rawFile(repo, `content/pages/${orig.slug}.md`, head).then(() => false, (e) => e.status === 404)
+          : !findBlock((await rawFile(repo, "content/collection.yaml", head)).split("\n"), orig.w.id);
+        if (gone) throw Object.assign(new Error("This watch has already been deleted – the site will show it in a minute."), { done: true });
+      } },
   };
 }
 
@@ -748,7 +755,7 @@ async function publish(given) {
     }
   } catch (e) {
     delete o.dataset.locked;
-    ctx.$("#pubmsg", o).textContent = e.message + " Nothing was changed – your edits are kept.";
+    ctx.$("#pubmsg", o).textContent = e.done ? e.message : e.message + " Nothing was changed – your edits are kept.";
     ctx.$$(".pubsteps li.now", o).forEach((li) => (li.className = "fail"));
     set(ctx.$("#pubact", o), html`<button class="btn" data-close>Back to the form</button>`);
     if (e.status === 401) { localStorage.removeItem(TOKEN_KEY); drawStatus(); }
