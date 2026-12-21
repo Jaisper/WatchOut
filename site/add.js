@@ -686,7 +686,7 @@ async function publish() {
     delete o.dataset.locked; // gemt – nu må vinduet gerne lukkes, mens sitet bygger
     if (!isEdit()) localStorage.removeItem(DRAFT_KEY);
     photos = [];
-    const live = await waitLive((s) => { ctx.$("#pubmsg", o).textContent = `GitHub is building the site… ${s} s (usually 2–3 minutes). You can close this – it will update by itself.`; });
+    const live = await waitLive((s) => { ctx.$("#pubmsg", o).textContent = `GitHub is building the site… ${s} s (usually about a minute). You can close this – it will update by itself.`; });
     if (live) {
       step(5);
       ctx.$("#pubmsg", o).textContent = `${job.title} is ${job.coll ? "in the collection" : "in the archive"}.`;

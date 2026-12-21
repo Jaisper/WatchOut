@@ -37,8 +37,19 @@ def thumb_rel(rel: str) -> str:
     return str(Path("media/thumbs", *p.parts[1:]).with_suffix(".webp"))
 
 
-def make_thumb(src: Path, dest: Path) -> None:
-    if dest.exists() and dest.stat().st_mtime >= src.stat().st_mtime:
+def _sha1(p: Path) -> str:
+    return hashlib.sha1(p.read_bytes()).hexdigest()
+
+
+def make_thumb(src: Path, dest: Path, manifest: dict | None = None, key: str = "") -> None:
+    """Laver en thumbnail. Med manifest (kilde → sha1) genbruges en cachet thumbnail, så længe originalen er uændret
+    – også efter et frisk checkout i CI, hvor filernes mtime altid er ny (specs/011)."""
+    if manifest is not None:
+        digest = _sha1(src)
+        if dest.exists() and manifest.get(key) == digest:
+            return
+        manifest[key] = digest
+    elif dest.exists() and dest.stat().st_mtime >= src.stat().st_mtime:
         return
     dest.parent.mkdir(parents=True, exist_ok=True)
     im = ImageOps.exif_transpose(Image.open(src))
@@ -316,9 +327,13 @@ def build(out: Path, root: Path = C.ROOT) -> dict:
     needed = {w["image"] for w in c.watches if w.get("image")} | {p["image"] for p in index["pages"] if p["image"]}
     for w in index["watches"]:
         needed.update(w["images"])
+    mf_path = out / "media" / "thumbs" / ".manifest.json"
+    manifest = json.loads(mf_path.read_text()) if mf_path.exists() else {}
     for rel in sorted(needed):
         if rel.lower().endswith((".jpg", ".jpeg", ".png", ".webp")):
-            make_thumb(root / rel, out / thumb_rel(rel))
+            make_thumb(root / rel, out / thumb_rel(rel), manifest, rel)
+    mf_path.parent.mkdir(parents=True, exist_ok=True)
+    mf_path.write_text(json.dumps(manifest, sort_keys=True))
 
     data = out / "data"
     (data / "pages").mkdir(parents=True, exist_ok=True)

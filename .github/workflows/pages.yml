@@ -20,13 +20,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2   # så sidste commits ændrede filer kan ses
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
           cache: pip
       - run: pip install -e ".[dev]"
       - run: python -m watchout validate
+      # specs/011: Ret kun indhold (content/, media/, hunt/ – fx et nyt ur fra sitet), springes de langsomme tests over.
+      # validate ovenfor fanger stadig datafejl, og koden er uændret. Ændres kode, kører alle tests som før.
+      - name: Kun indhold ændret?
+        id: scope
+        env:
+          BEFORE: ${{ github.event.before }}   # ved push: alle commits i pushet, ikke kun det sidste
+        run: |
+          base=HEAD~1
+          if [ -n "$BEFORE" ] && [ "$BEFORE" != "0000000000000000000000000000000000000000" ] \
+             && git fetch -q --depth=1 origin "$BEFORE" 2>/dev/null; then base=$BEFORE; fi
+          files=$(git diff --name-only "$base" HEAD 2>/dev/null) || files="(ukendt)"
+          code=$(echo "$files" | grep -vE '^(content|media|hunt)/' || true)
+          if [ -n "$files" ] && [ -z "$code" ]; then
+            echo "content_only=true" >> "$GITHUB_OUTPUT"; echo "Kun indhold ændret – tests springes over"
+          else
+            echo "content_only=false" >> "$GITHUB_OUTPUT"; echo "Kode ændret:"; echo "$code"
+          fi
       - run: pytest -q
+        if: steps.scope.outputs.content_only != 'true'
+      - name: Genbrug thumbnails
+        uses: actions/cache@v4
+        with:
+          path: _site/media/thumbs
+          key: thumbs-${{ github.run_id }}
+          restore-keys: thumbs-
       - run: python -m watchout build --out _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
