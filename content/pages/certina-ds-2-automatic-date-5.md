@@ -4,7 +4,7 @@ kind: watch
 specs:
   brand: Certina
   model: DS Automatic Date
-  year: 1963 / 64 · Case nr. 57334203
+  year: '1963 / 64 · Case nr. 57334203'
   caliber: Cal 25-651
   details: Size 37/xx/18 (w/h/lug mm) · Gold cap
 links:
