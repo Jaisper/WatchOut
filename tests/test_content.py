@@ -138,3 +138,9 @@ def test_auto_rating_rerank(c):
                                          "review": "guess", "confidence": "sure"}]})
     errs = "\n".join(C.validate(bad))
     assert "review skal være" in errs and "confidence skal være" in errs
+
+
+def test_deleted_watch_redirect(c):
+    """specs/012: en slettet urside må pege tilbage på samlingen eller arkivet."""
+    assert C.resolve_target(c, "#/") is None and C.resolve_target(c, "#/archive") is None
+    assert C.resolve_target(c, "#/nope") is not None

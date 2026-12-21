@@ -419,6 +419,7 @@ function copyLink() {
 async function renderWatch([id]) {
   const d = state.data;
   const w = d.byId.get(id);
+  if (!w && d.redirects?.[id]) { location.replace(d.redirects[id]); return; } // slettet ur (specs/012)
   if (!w) return renderNotFound();
   const page = w.page ? await loadPage(w.page) : null;
   const imgs = w.images.length ? w.images : [w.image].filter(Boolean);

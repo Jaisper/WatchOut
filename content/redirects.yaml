@@ -1,5 +1,5 @@
 # Gamle side-slugs (fra WordPress-migreringen) -> ny placering. Holder gamle links og bogmærker i live.
-# Mål: '#/p/<slug>', '#/library', '#/library/<emne>' eller '#/library/doc/<dokument-id>'.
+# Mål: '#/p/<slug>', '#/library', '#/library/<emne>', '#/library/doc/<dokument-id>' eller '#/' (slettet ur, specs/012).
 the-amazing-accutron: '#/p/tuning-fork-watch'
 how-a-tuning-fork-watch-work: '#/p/tuning-fork-watch'
 other-links: '#/p/how-a-mechanical-watch-works'

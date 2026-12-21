@@ -121,7 +121,7 @@ def resolve_target(content: Content, target: str) -> str | None:
         if slug in content.redirects:
             return resolve_target(content, content.redirects[slug]) if content.redirects[slug] != target else "løkke"
         return f"manglende side {target}"
-    if target == "#/library":
+    if target in ("#/", "#/archive", "#/library"):  # samlingen/arkivet – mål for slettede ure (specs/012)
         return None
     if target.startswith("#/library/"):
         parts = target[len("#/library/"):].split("/")

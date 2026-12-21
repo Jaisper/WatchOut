@@ -472,6 +472,9 @@ table.grid td img { width: 44px; height: 44px; border-radius: 8px; object-fit: c
 .pubbar { gap: 6px; }
 .btn-warn { background: #8a5a2b; border-color: #8a5a2b; }
 .btn-warn:hover { background: #6f4720; }
+.btn-danger { background: transparent; color: #b3261e; border-color: #b3261e; }
+.btn-danger:hover { background: #b3261e; color: #fff; }
+.dangerzone { border-color: rgba(179,38,30,.35); }
 .editbtn { margin-right: 4px; }
 @media (max-width: 560px) { .statuspick, .frow3 { grid-template-columns: 1fr; } }
 

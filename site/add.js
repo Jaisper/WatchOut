@@ -137,6 +137,24 @@ export function replaceEntry(yamlText, id, entry, brand, sort, moved) {
   return L.join("\n");
 }
 
+/** Fjern et ur fra claude-rating.yaml og ryk de efterfølgende én plads op (specs/012). */
+export function removeRating(text, id) {
+  const L = text.split("\n");
+  const b = findBlock(L, id);
+  if (!b) return text;
+  let end = b[1];
+  while (end > b[0] + 1 && L[end - 1].trim() === "") end--;
+  const rank = Number((L.slice(b[0], end).find((l) => /^  rank:/.test(l)) || "").replace(/^  rank:\s*/, "")) || Infinity;
+  L.splice(b[0], end - b[0]);
+  return L.map((l) => { const m = l.match(/^  rank: (\d+)$/); return m && Number(m[1]) > rank ? `  rank: ${Number(m[1]) - 1}` : l; }).join("\n");
+}
+
+/** Gamle links til en slettet side sendes til samlingen (CLAUDE.md: slettet side → redirect). */
+export function addRedirect(text, slug, target = "#/") {
+  if (new RegExp(`^${slug.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}:`, "m").test(text)) return text;
+  return text.replace(/\n*$/, "\n") + `${slug}: '${target}'\n`;
+}
+
 export function problems(d, nPhotos, types, ratings) {
   const p = [];
   if (!nPhotos) p.push(["photo", "Add at least one photo"]);
@@ -212,7 +230,7 @@ async function verifyToken(token, repo) {
 
 const rawFile = (repo, path, ref) => gh(`/repos/${repo}/contents/${path}?ref=${ref}`, { raw: true, headers: { Accept: "application/vnd.github.raw+json" } });
 
-/** Ét atomisk commit. plan = { binary:[{path,blob}], text:[{path,content}], remove:[path], collection?: fn, check?: async fn } */
+/** Ét atomisk commit. plan = { binary:[{path,blob}], text:[{path,content}], remove:[path], collection?: fn, edits?: [{path,fn}], check?: async fn } */
 async function commit(repo, plan, message, onStep) {
   for (let attempt = 0; attempt < 3; attempt++) {
     const head = (await gh(`/repos/${repo}/git/ref/heads/main`)).object.sha;
@@ -220,6 +238,7 @@ async function commit(repo, plan, message, onStep) {
     if (plan.check) await plan.check(head);
     const text = [...plan.text];
     if (plan.collection) text.push({ path: "content/collection.yaml", content: plan.collection(await rawFile(repo, "content/collection.yaml", head)) });
+    for (const e of plan.edits || []) text.push({ path: e.path, content: e.fn(await rawFile(repo, e.path, head)) });
     onStep(1);
     const tree = [];
     for (const f of plan.binary) {
@@ -378,6 +397,11 @@ function draw() {
           <textarea name="body" id="body" rows="${isEdit() ? 14 : 10}" placeholder="How you found it, what makes it special…&#10;&#10;## Heading   **bold**   [link](https://…)   - list"></textarea>
           <div class="prose mdprev" id="mdprev" hidden></div>
         </section>
+        ${isEdit() ? html`<section class="card fsec dangerzone">
+          <h2>Delete this watch</h2>
+          <p class="muted small">Removes the watch, its page, its photos and its Claude rating from the site. Sold or traded? Use <b>In the archive</b> above instead – then the page stays.</p>
+          <button type="button" class="btn btn-danger" id="delete">Delete watch…</button>
+        </section>` : ""}
       </form>
 
       <aside class="addside">
@@ -444,7 +468,11 @@ function draw() {
     if (isEdit()) return renderEdit(ctx, orig.w ? orig.w.id : orig.slug);
     localStorage.removeItem(DRAFT_KEY); renderAdd(ctx);
   });
-  ctx.$("#publish").addEventListener("click", publish);
+  ctx.$("#publish").addEventListener("click", () => publish());
+  ctx.$("#delete")?.addEventListener("click", () => {
+    const name = [orig.draft.brand, orig.draft.model || orig.draft.caliber].filter(Boolean).join(" ");
+    if (confirm(`Delete ${name} for good?\n\nThe watch, its page, its photos and its Claude rating are removed from the site. (GitHub keeps the history, so it can be restored.)`)) publish(deletePlan(ctx.state.data));
+  });
   drawStatus();
 }
 
@@ -659,11 +687,31 @@ function buildPlan(d, now = new Date()) {
   return { id, slug, coll, title, message, plan: { binary, text, remove, collection }, target: coll ? `#/w/${id}` : `#/p/${slug}` };
 }
 
-async function publish() {
-  if (!hasToken()) return connect(publish);
+/** Slet uret helt: samlingspost, side, billeder (som ikke deles) og Claude-rating – i ét commit (specs/012). */
+function deletePlan(d) {
+  const coll = wasCollection();
+  const remove = [];
+  if (orig.hasPage) remove.push(`content/pages/${orig.slug}.md`);
+  const shared = new Set(d.shared_media || []);
+  const mine = new Set([...orig.photos, ...(orig.meta.images || []), ...bodyMedia(orig.md),
+    ...(orig.meta.links || []).map((l) => String(l.url)).filter((u) => u.startsWith("media/"))]);
+  for (const p of mine) if (!shared.has(p)) remove.push(p);
+  const edits = [];
+  if (coll) edits.push({ path: "content/claude-rating.yaml", fn: (t) => removeRating(t, orig.w.id) });
+  if (orig.hasPage) edits.push({ path: "content/redirects.yaml", fn: (t) => addRedirect(t, orig.slug) });
+  const title = [orig.draft.brand, orig.draft.model || orig.draft.pModel].filter(Boolean).join(" ") || orig.slug;
+  return {
+    title, coll: false, deleted: true, verb: "Deleting", target: coll ? "#/" : "#/archive",
+    message: `Slet ur: ${title} (via sitet)`,
+    plan: { binary: [], text: [], remove, edits, collection: coll ? (t) => removeEntry(t, orig.w.id) : null },
+  };
+}
+
+async function publish(given) {
+  if (!hasToken()) return connect(() => publish(given));
   const { html, set } = ctx;
   const repo = ctx.state.data.site.repo;
-  const job = buildPlan(ctx.state.data);
+  const job = given || buildPlan(ctx.state.data);
   if (isEdit() && orig.hasPage) {
     // Stop, hvis siden er ændret et andet sted, siden denne version af sitet blev bygget.
     job.plan.check = async (head) => {
@@ -671,7 +719,7 @@ async function publish() {
       if (cur.split(/^---[ \t]*$/m).slice(2).join("---").trim() !== orig.md.trim()) throw new Error(CHANGED_ELSEWHERE);
     };
   }
-  const verb = !isEdit() ? "Publishing" : job.coll === wasCollection() ? "Saving" : job.coll ? "Moving to the collection:" : "Moving to the archive:";
+  const verb = job.verb || (!isEdit() ? "Publishing" : job.coll === wasCollection() ? "Saving" : job.coll ? "Moving to the collection:" : "Moving to the archive:");
   const steps = ["Reading the collection", "Uploading photos", "Saving to GitHub", "Building the site", "Live"];
   const o = ctx.openOverlay(html`<div class="card publishing" role="dialog" aria-live="polite">
     <div class="card-pad"><h3>${verb} ${job.title}</h3>
@@ -689,8 +737,8 @@ async function publish() {
     const live = await waitLive((s) => { ctx.$("#pubmsg", o).textContent = `GitHub is building the site… ${s} s (usually about a minute). You can close this – it will update by itself.`; });
     if (live) {
       step(5);
-      ctx.$("#pubmsg", o).textContent = `${job.title} is ${job.coll ? "in the collection" : "in the archive"}.`;
-      set(ctx.$("#pubact", o), html`<a class="btn btn-primary" href="${job.target}" id="view">View the watch</a>${isEdit() ? "" : html`<a class="btn" href="#/add" id="another">Add another</a>`}`);
+      ctx.$("#pubmsg", o).textContent = job.deleted ? `${job.title} has been deleted.` : `${job.title} is ${job.coll ? "in the collection" : "in the archive"}.`;
+      set(ctx.$("#pubact", o), html`<a class="btn btn-primary" href="${job.target}" id="view">${job.deleted ? (job.target === "#/" ? "Back to the collection" : "Back to the archive") : "View the watch"}</a>${isEdit() ? "" : html`<a class="btn" href="#/add" id="another">Add another</a>`}`);
       // Hent de nye data: skift adresse og genindlæs.
       ctx.$("#view", o).addEventListener("click", (e) => { e.preventDefault(); location.hash = job.target; location.reload(); });
       ctx.$("#another", o)?.addEventListener("click", (e) => { e.preventDefault(); location.hash = "#/add"; location.reload(); });

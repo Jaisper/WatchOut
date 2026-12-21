@@ -10,7 +10,7 @@ Watch Out – en privat ursamling som statisk site. Indhold som data i `content/
 3. Implementér task for task, og markér `[X]` i `tasks.md`.
 4. Rene indholdsændringer (nyt ur, solgt ur, rettelser) kræver ingen spec – brug `/add-watch` og `/retire-watch`.
    Samleren tilføjer og redigerer selv ure på sitet – **Add a watch** (`#/add`, specs/004) og **✎ Edit** (`#/edit/<slug>`,
-   specs/005, inkl. flyt til/fra arkiv) – som committer direkte til `main` ("Nyt ur:/Ret ur:/Arkivér ur: … (via sitet)").
+   specs/005, inkl. flyt til/fra arkiv, og slet ur, specs/012) – som committer direkte til `main` ("Nyt ur:/Ret ur:/Arkivér ur:/Slet ur: … (via sitet)").
    Hent altid (`git pull`), før du arbejder videre.
 
 ## Regler
