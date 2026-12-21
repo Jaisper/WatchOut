@@ -1075,6 +1075,39 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 window.addEventListener("pageshow", (e) => { if (e.persisted) checkForUpdate(); });
 setInterval(checkForUpdate, 10 * 60 * 1000);
 
+// Træk ned for at opdatere – kun som app på hjemmeskærmen, hvor iOS ikke selv tilbyder det.
+// Aldrig i formularerne (#/add, #/edit), hvor ændringer ellers kunne gå tabt.
+const standalone = navigator.standalone || matchMedia("(display-mode: standalone)").matches;
+if (standalone) {
+  const PULL = 80;
+  const ind = document.createElement("div");
+  ind.className = "ptr";
+  ind.setAttribute("aria-hidden", "true");
+  ind.textContent = "↻";
+  document.body.append(ind);
+  let y0 = null, dy = 0;
+  addEventListener("touchstart", (e) => {
+    y0 = scrollY <= 0 && !document.querySelector(".overlay") && !/^#\/(add|edit)/.test(location.hash) ? e.touches[0].clientY : null;
+    dy = 0;
+  }, { passive: true });
+  addEventListener("touchmove", (e) => {
+    if (y0 === null) return;
+    dy = Math.max(0, e.touches[0].clientY - y0);
+    ind.style.transform = `translate(-50%, ${Math.min(dy, PULL * 1.4) - 50}px) rotate(${dy * 3}deg)`;
+    ind.style.opacity = Math.min(1, dy / PULL);
+    ind.classList.toggle("ready", dy >= PULL);
+  }, { passive: true });
+  addEventListener("touchend", () => {
+    if (y0 !== null && dy >= PULL) {
+      ind.classList.add("spin");
+      location.replace(`${location.pathname}?r=${Date.now()}${location.hash}`); // ny adresse = ingen gammel cache
+      return;
+    }
+    y0 = null; dy = 0; ind.style.opacity = 0; ind.style.transform = "";
+    ind.classList.remove("ready");
+  });
+}
+
 // ------------------------------------------------------------------ start
 window.addEventListener("hashchange", () => { if (location.hash !== state.route) route(); });
 loadData().then(() => { route(); checkForUpdate(); }).catch((e) => set(main(), html`<div class="card empty"><h2>Could not load the collection</h2><p class="muted">${e.message}</p></div>`));
