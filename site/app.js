@@ -586,18 +586,22 @@ function renderTimeline() {
       <p class="muted" style="margin-top:6px">${d.watches.length} watches across ${keys.length} decades – from wartime manual winders through the electric and tuning-fork era to today's homages.</p></div>
     <div class="card card-pad">
       ${keys.map((k) => {
-        const ws = by.get(k).sort(SORTS.oldest.fn);
+        const ws = by.get(k).sort(byRatingInDecade);
         const mix = d.types.map((t) => [t, ws.filter((w) => w.type === t).length]).filter(([, n]) => n);
         return html`<section class="decade" id="d${k}">
           <div><a href="#/?era=${k}" class="y" style="text-decoration:none">${k}s<small>${plural(ws.length, "watch", "watches")}</small></a>
             <div class="stacked" title="${mix.map(([t, n]) => `${t}: ${n}`).join(", ")}">${mix.map(([t, n]) => html`<span class="${tcls(t)}" style="flex:${n};background:var(--c)"></span>`)}</div></div>
-          <div class="dstrip">${ws.map((w) => html`<a href="#/w/${w.id}" title="${title(w)} (${w.year})">${img(thumb(w), title(w))}<div class="c"><b>${w.brand}</b>${w.model || w.caliber}</div></a>`)}</div>
+          <div class="dstrip">${ws.map((w) => html`<a href="#/w/${w.id}" title="${title(w)} (${w.year})${w.rating ? ` · ${w.rating}` : ""}">${img(thumb(w), title(w))}<div class="c"><b>${w.brand}</b>${w.model || w.caliber}</div></a>`)}</div>
         </section>`;
       })}
     </div>
   `);
-  state.lastList = [...d.watches].sort(SORTS.oldest.fn).map((w) => w.id);
+  state.lastList = keys.flatMap((k) => by.get(k).map((w) => w.id)); // samme rækkefølge som på siden
 }
+
+/** Inden for et årti: samlerens rating først (+A yderst til venstre), så Claudes rang, så årstal. */
+const byRatingInDecade = (a, b) => (RANK[a.rating] ?? 9) - (RANK[b.rating] ?? 9)
+  || (a.claude?.rank ?? 1e9) - (b.claude?.rank ?? 1e9) || SORTS.oldest.fn(a, b);
 
 // ------------------------------------------------------------------ mærker
 function renderBrands() {
