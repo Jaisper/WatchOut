@@ -227,12 +227,6 @@ function filtered(f) {
   return state.data.watches.filter((w) => matches(w, f)).sort(SORTS[f.sort].fn);
 }
 
-function featuredWatch() {
-  const pool = state.data.watches.filter((w) => w.rating === "+A" && w.page);
-  const day = Math.floor(Date.now() / 86400000);
-  return pool[day % pool.length];
-}
-
 function renderCollection(_, params) {
   const d = state.data;
   state.f = fFromParams(params);
@@ -241,7 +235,6 @@ function renderCollection(_, params) {
   const oldest = Math.min(...years);
   const calibers = new Set(ws.map((w) => w.caliber.toLowerCase())).size;
   const masters = ws.filter((w) => w.rating === "+A").length;
-  const fw = featuredWatch();
   const site = d.site;
 
   set(main(), html`
@@ -264,14 +257,6 @@ function renderCollection(_, params) {
           <a class="kpi" href="#/?sort=caliber&view=table"><div class="v">${calibers}</div><div class="l">calibers</div></a>
         </div>
       </div>
-      ${fw ? html`<a class="card featured" href="#/w/${fw.id}">
-        <div class="ph" style="background-image:url('${fw.image}')"><span class="tag pill pill-gold">★ Watch of the day</span></div>
-        <div class="bd">
-          <div class="row"><span class="muted small">${fw.brand} · ${fw.year}</span><span class="spacer"></span>${ratingBadge(fw.rating)}</div>
-          <h2>${fw.model}</h2>
-          <p class="muted small">${(fw.notes || []).join(" · ") || fw.caliber}</p>
-        </div>
-      </a>` : ""}
     </section>
     <section class="card" id="collection" aria-label="Collection">
       <div class="toolbar">

@@ -7,8 +7,8 @@ Løfte sitet fra en lang WordPress-tabel til en hurtig, udforskende oplevelse p�
 AI-Governance-løsningen: et overblik, der svarer på spørgsmål med det samme, og detaljer ét klik væk.
 
 ## Brugerhistorier
-1. **Overblik**: Forsiden viser samlingen i tal (ure, mærker, ældste årti, mesterværker, kalibre) og et
-   “Watch of the day”.
+1. **Overblik**: Forsiden viser samlingen i tal (ure, mærker, ældste årti, mesterværker, kalibre). (“Watch of the day” er
+   fjernet 2026-12-21 for at give mere plads.)
 2. **Find**: Jeg kan søge og filtrere på rating, bevægelsestype, årti, mærke og AI Top 75 med
    facetter, der viser antal og deaktiveres, når de ikke giver resultater. Filtre ligger i URL'en, så
    en visning kan deles.
