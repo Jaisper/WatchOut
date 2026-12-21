@@ -591,7 +591,7 @@ function renderTimeline() {
         return html`<section class="decade" id="d${k}">
           <div><a href="#/?era=${k}" class="y" style="text-decoration:none">${k}s<small>${plural(ws.length, "watch", "watches")}</small></a>
             <div class="stacked" title="${mix.map(([t, n]) => `${t}: ${n}`).join(", ")}">${mix.map(([t, n]) => html`<span class="${tcls(t)}" style="flex:${n};background:var(--c)"></span>`)}</div></div>
-          <div class="dstrip">${ws.map((w) => html`<a href="#/w/${w.id}" title="${title(w)} (${w.year})${w.claude ? ` · Claude #${w.claude.rank}` : ""}${w.rating ? ` · ${w.rating}` : ""}">${img(thumb(w), title(w))}<div class="c"><b>${w.brand}</b>${w.model || w.caliber}</div></a>`)}</div>
+          <div class="dstrip">${ws.map((w) => html`<a href="#/w/${w.id}" title="${title(w)} (${w.year})${w.rating ? ` · ${w.rating}` : ""}${w.claude ? ` · Claude #${w.claude.rank}` : ""}">${img(thumb(w), title(w))}<div class="c"><b>${w.brand}</b>${w.model || w.caliber}</div></a>`)}</div>
         </section>`;
       })}
     </div>
@@ -599,9 +599,9 @@ function renderTimeline() {
   state.lastList = keys.flatMap((k) => by.get(k).map((w) => w.id)); // samme rækkefølge som på siden
 }
 
-/** Inden for et årti: Claudes rang (højest yderst til venstre); ure uden rating til sidst efter samlerens rating. */
-const byRatingInDecade = (a, b) => (a.claude?.rank ?? 1e9) - (b.claude?.rank ?? 1e9)
-  || (RANK[a.rating] ?? 9) - (RANK[b.rating] ?? 9) || SORTS.oldest.fn(a, b);
+/** Inden for et årti: samlerens rating først (+A yderst til venstre), så Claudes rang, så årstal. */
+const byRatingInDecade = (a, b) => (RANK[a.rating] ?? 9) - (RANK[b.rating] ?? 9)
+  || (a.claude?.rank ?? 1e9) - (b.claude?.rank ?? 1e9) || SORTS.oldest.fn(a, b);
 
 // ------------------------------------------------------------------ mærker
 function renderBrands() {
@@ -1057,6 +1057,24 @@ $(".navtoggle").addEventListener("click", (e) => {
   e.currentTarget.setAttribute("aria-expanded", nav.classList.contains("open"));
 });
 
+// ------------------------------------------------------------------ opdatering
+// Gemt som app på iPad/iPhone genoptages siden fra hukommelsen og henter ikke en ny version selv.
+// Når appen bliver synlig igen (og hvert 10. minut), hentes index.html uden cache; er buildet nyt, genindlæses
+// med ny adresse, så Safaris cache ikke kan servere den gamle side. Aldrig midt i en formular (#/add, #/edit).
+let lastCheck = 0;
+async function checkForUpdate() {
+  if (BUILD === "dev" || Date.now() - lastCheck < 30000 || /^#\/(add|edit)/.test(location.hash)) return;
+  lastCheck = Date.now();
+  try {
+    const h = await (await fetch(`./?live=${Date.now()}`, { cache: "no-store" })).text();
+    const v = h.match(/<meta name="build" content="([^"]+)"/)?.[1];
+    if (v && v !== BUILD) location.replace(`${location.pathname}?b=${encodeURIComponent(v)}${location.hash}`);
+  } catch { /* offline – prøv igen senere */ }
+}
+document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") checkForUpdate(); });
+window.addEventListener("pageshow", (e) => { if (e.persisted) checkForUpdate(); });
+setInterval(checkForUpdate, 10 * 60 * 1000);
+
 // ------------------------------------------------------------------ start
 window.addEventListener("hashchange", () => { if (location.hash !== state.route) route(); });
-loadData().then(route).catch((e) => set(main(), html`<div class="card empty"><h2>Could not load the collection</h2><p class="muted">${e.message}</p></div>`));
+loadData().then(() => { route(); checkForUpdate(); }).catch((e) => set(main(), html`<div class="card empty"><h2>Could not load the collection</h2><p class="muted">${e.message}</p></div>`));
