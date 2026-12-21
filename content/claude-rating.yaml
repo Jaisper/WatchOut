@@ -36,6 +36,7 @@
 #   Constellation 1011 S4 (massiv guldkappe); Tissot Lisboa 1935 5/5/6 (ældste Tissot, samme linje som Antimagnetique 1950);
 #   Seastar 1957 H5 (Seastar-linjens første år); Seastar Automatic S4 (pie-pan); Certina DS 1960 H6 (første generation,
 #   som samlerens første DS); DS-2 fra 1968 H5 (lanceringsåret, jf. urets side).
+# 2026-12-21 Seiko SD-skiver (Special Dial, indekser i guld/hvidguld, jf. urenes sider): Silverwave, Seikomatic 603 og Selfdater S+1.
 method:
   history:
     weight: 0.4375
@@ -104,8 +105,18 @@ watches:
   confidence: medium
   review: deep
   note: Landeron 4750 – the first Swiss electric caliber with balance wheel and Incabloc; produced only 1960–61
-- id: seiko-lord-marvel-1976
+- id: seiko-seikomatic-silverwave
   rank: 6
+  score: 77.5
+  history: 8
+  rarity: 8
+  quality: 7
+  condition: 8
+  confidence: high
+  review: deep
+  note: Early Seiko water-resistant model (1961), before the 62MAS – with an SD 'Special Dial' and white-gold indices
+- id: seiko-lord-marvel-1976
+  rank: 7
   score: 76.875
   history: 8
   rarity: 7
@@ -115,7 +126,7 @@ watches:
   review: deep
   note: Lord Marvel 5740 – Seiko's first 36,000 vph movement (late 1960s); this one has an unusual arabic linen dial
 - id: seiko-44ks
-  rank: 7
+  rank: 8
   score: 76.875
   history: 8
   rarity: 7
@@ -125,7 +136,7 @@ watches:
   review: deep
   note: 44KS – the design high point of King Seiko; a generation below the 45KS hi-beat
 - id: zodiac-sst-36000-automatic
-  rank: 8
+  rank: 9
   score: 76.875
   history: 8
   rarity: 7
@@ -135,7 +146,7 @@ watches:
   review: deep
   note: Swiss 36,000 vph hi-beat from the hi-beat race of the late 60s – and an outstanding dial
 - id: seiko-grand-quartz
-  rank: 9
+  rank: 10
   score: 76.875
   history: 8
   rarity: 7
@@ -145,7 +156,7 @@ watches:
   review: deep
   note: Twin quartz 9940 – two crystals compensate for temperature; a high-accuracy milestone of the 70s
 - id: grand-seiko
-  rank: 10
+  rank: 11
   score: 76.25
   history: 8
   rarity: 6
@@ -155,7 +166,7 @@ watches:
   review: deep
   note: 56GS (5646) – an automatic Grand Seiko with a finely regulated movement; the only vintage Grand Seiko in the collection
 - id: omega-constellation-pie-pan
-  rank: 11
+  rank: 12
   score: 76.25
   history: 8
   rarity: 6
@@ -165,7 +176,7 @@ watches:
   review: deep
   note: Pie-pan dial with chronometer cal. 564 – the most sought-after vintage Constellation
 - id: seiko-prospex-spring-drive
-  rank: 12
+  rank: 13
   score: 76.25
   history: 8
   rarity: 6
@@ -174,16 +185,6 @@ watches:
   confidence: medium
   review: deep
   note: Spring Drive 5R66 GMT – Seiko's unique glide-motion hybrid, in titanium and ceramic at Grand Seiko level
-- id: seiko-seikomatic-silverwave
-  rank: 13
-  score: 74.375
-  history: 8
-  rarity: 7
-  quality: 7
-  condition: 8
-  confidence: high
-  review: deep
-  note: An early Seiko water-resistant model (1961) – before the 62MAS, Seiko's first professional diver (1965)
 - id: jeanrichard
   rank: 14
   score: 74.375
@@ -354,8 +355,28 @@ watches:
   confidence: medium
   review: deep
   note: Omega's 300 Hz tuning-fork chronometer (ESA 9164 base) – the Swiss answer to the Accutron, but made in large numbers
-- id: seiko-speedtimer-pvd
+- id: seiko-seikomatic
   rank: 31
+  score: 65.625
+  history: 6
+  rarity: 7
+  quality: 7
+  condition: 9
+  confidence: low
+  review: deep
+  note: Seikomatic with cal. 603 (the Silverwave platform) – SD 'Special Dial' with solid-gold indices
+- id: seiko-seikomatic-selfdater
+  rank: 32
+  score: 65.625
+  history: 6
+  rarity: 7
+  quality: 7
+  condition: 8
+  confidence: low
+  review: deep
+  note: Early-60s Seikomatic Selfdater (cal. 394) – SD 'Special Dial' with white-gold indices
+- id: seiko-speedtimer-pvd
+  rank: 33
   score: 65
   history: 6
   rarity: 6
@@ -365,7 +386,7 @@ watches:
   review: deep
   note: 6139-8010 Speedtimer in PVD – a 6139 family variant with a near-NOS case
 - id: seiko-world-time
-  rank: 32
+  rank: 34
   score: 63.75
   history: 7
   rarity: 5
@@ -375,7 +396,7 @@ watches:
   review: deep
   note: Mechanical world time (6117) – an uncommon complication from Seiko, with a long production run
 - id: seiko-chronograph-sports-100-royal-oak
-  rank: 33
+  rank: 35
   score: 63.75
   history: 7
   rarity: 5
@@ -385,7 +406,7 @@ watches:
   review: individual
   note: 7A38 'Royal Oak' – an all-metal quartz chronograph movement; well built and iconic for the 80s
 - id: citizen-alarm-date
-  rank: 34
+  rank: 36
   score: 63.75
   history: 7
   rarity: 5
@@ -395,7 +416,7 @@ watches:
   review: individual
   note: Mechanical alarm (Citizen 3102) – a big, impressive piece from the alarm cluster
 - id: tissot-tissonic
-  rank: 35
+  rank: 37
   score: 63.75
   history: 7
   rarity: 5
@@ -405,7 +426,7 @@ watches:
   review: individual
   note: Tissonic – Tissot's tuning-fork watch (ESA 9164); all original with a striking dial
 - id: certina-ds
-  rank: 36
+  rank: 38
   score: 62.5
   history: 6
   rarity: 6
@@ -415,7 +436,7 @@ watches:
   review: deep
   note: Early Certina DS (1964) with cal. 25-66 – the collector's first DS
 - id: cortebert-sport-grand-prix-2
-  rank: 37
+  rank: 39
   score: 62.5
   history: 6
   rarity: 6
@@ -425,7 +446,7 @@ watches:
   review: deep
   note: Cortébert – a forgotten Swiss quality maker; a 1950s Sport Grand Prix in excellent condition
 - id: seiko-seikomatic-2
-  rank: 38
+  rank: 40
   score: 62.5
   history: 6
   rarity: 6
@@ -435,7 +456,7 @@ watches:
   review: deep
   note: Seikomatic (6218) – from Seiko's 1960s automatic line
 - id: seiko-seikomatic-p
-  rank: 39
+  rank: 41
   score: 62.5
   history: 6
   rarity: 6
@@ -445,7 +466,7 @@ watches:
   review: deep
   note: Seikomatic-P (5106) – the late-60s generation of the Seikomatic line
 - id: zenith-sporto
-  rank: 40
+  rank: 42
   score: 62.5
   history: 6
   rarity: 6
@@ -454,26 +475,6 @@ watches:
   confidence: low
   review: deep
   note: 1940s Zenith Sporto with an in-house manual movement – a fine early Zenith sports watch
-- id: seiko-seikomatic
-  rank: 41
-  score: 62.5
-  history: 6
-  rarity: 6
-  quality: 7
-  condition: 9
-  confidence: low
-  review: deep
-  note: Seikomatic with cal. 603 – the same platform as the Silverwave, from Seiko's early automatic era
-- id: seiko-seikomatic-selfdater
-  rank: 42
-  score: 62.5
-  history: 6
-  rarity: 6
-  quality: 7
-  condition: 8
-  confidence: low
-  review: deep
-  note: Seikomatic Selfdater (cal. 394) – an early-60s automatic with date
 - id: seiko-samurai-sbda001
   rank: 43
   score: 62.5
