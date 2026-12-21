@@ -103,3 +103,18 @@ Afvist eller udskudt:
 - Lighed mellem 45-7000 og 45-8000. Reviewet byggede på en side, der ikke findes; 45-7000 er introduktionsudgaven fra 1968.
 - Seikomatic- og digital-revurderinger: kræver en egen analyse.
 - Originalitet som ny parameter: afventer samlerens ønske.
+
+## Ensretning inden for delsamlingerne (2026-12-21)
+
+Samlerens ønske: Claude-ratings inden for de store delsamlinger (Omega, Tissot, Certina, Seiko) skal stå "snorlige".
+
+Regler:
+- Samme kaliber/familie giver samme kvalitet (K). Mods og ure med dokumenterede fejl er undtaget.
+- Historik og sjældenhed afviger kun, når urets side giver en grund (reference, materiale, lanceringsår, variant).
+
+Ændret:
+- Omega 2497-3 (265) 6/5/8 og cal. 266 6/4/8 i stedet for #24 mod #117.
+- Constellation 1011 S4.
+- Tissot: Lisboa 1935 5/5/6, Seastar 1957 5/4/7 og Seastar Automatic S4. 782/781 K6.
+- Certina: DS 1960 H6, DS-2 fra 1968 H5. 25-66/25-651 K7.
+- Seiko: 6139 K8, 6309/6119 K5.
