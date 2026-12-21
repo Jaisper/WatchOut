@@ -29,6 +29,7 @@
 #   DS 1959 S8, Omega f300 7/5/8, R-100 H7, Bell-matic H6, Archimede S7 og Seals S6 (dokumenteret oplag), Vostok 5/2/4,
 #   tropical H4 (Seiko 5, ikke Turtle – note rettet), 919-1 ens K7. Vægtning og øvrige forslag uændret.
 # 2026-12-20 Automatisk første rating (specs/010): seiko-ks-4502-7010
+# 2026-12-21 Osco Aquatic 3/4/4 -> 4/4/5: Slava 2414 har to fjederhuse (double barrel), jf. urets side og samleren.
 method:
   history:
     weight: 0.4375
@@ -1167,8 +1168,18 @@ watches:
   confidence: medium
   review: individual
   note: Promaster Fugu limited (8203) – a modern Citizen diver; edition size not documented
-- id: tissot-t-12-seastar-automatic-visodate
+- id: osco-aquatic
   rank: 113
+  score: 42.5
+  history: 4
+  rarity: 4
+  quality: 5
+  condition: 7
+  confidence: medium
+  review: individual
+  note: Slava 2414 with two mainspring barrels – an unusual Soviet double-barrel construction in a Western-brand case
+- id: tissot-t-12-seastar-automatic-visodate
+  rank: 114
   score: 41.875
   history: 4
   rarity: 3
@@ -1178,7 +1189,7 @@ watches:
   review: individual
   note: Tissot Seastar Visodate (cal. 784) – a common 60s automatic
 - id: sinn-104-automatic
-  rank: 114
+  rank: 115
   score: 41.875
   history: 4
   rarity: 3
@@ -1188,7 +1199,7 @@ watches:
   review: individual
   note: Sinn 104 pilot (SW 220-1) – well built, but a modern series
 - id: genfa
-  rank: 115
+  rank: 116
   score: 41.875
   history: 3
   rarity: 6
@@ -1198,7 +1209,7 @@ watches:
   review: individual
   note: 1940s watch with the simple AS 1130 – its history depends on documentation
 - id: omega-cal-266
-  rank: 116
+  rank: 117
   score: 41.875
   history: 4
   rarity: 3
@@ -1208,7 +1219,7 @@ watches:
   review: individual
   note: Early-50s Omega with cal. 266 – a good 30 mm-family movement in a plain model
 - id: seiko-lord-matic
-  rank: 117
+  rank: 118
   score: 41.875
   history: 4
   rarity: 3
@@ -1218,7 +1229,7 @@ watches:
   review: individual
   note: Lord Matic (5606) – a solid 70s Seiko automatic, but common
 - id: certina-blue-ribbon-volvo
-  rank: 118
+  rank: 119
   score: 41.25
   history: 3
   rarity: 5
@@ -1228,7 +1239,7 @@ watches:
   review: individual
   note: Certina Blue Ribbon Volvo edition – a special-edition curiosity with a simple movement
 - id: certina-new-art
-  rank: 119
+  rank: 120
   score: 40.625
   history: 3
   rarity: 4
@@ -1238,7 +1249,7 @@ watches:
   review: individual
   note: Certina New Art (25-651) – a 70s design piece
 - id: unimatic-u1s-mb
-  rank: 120
+  rank: 121
   score: 40.625
   history: 3
   rarity: 4
@@ -1248,7 +1259,7 @@ watches:
   review: individual
   note: Unimatic limited (233/500, SW200-1) – a modern microbrand diver
 - id: helson-sharkdiver-300
-  rank: 121
+  rank: 122
   score: 40.625
   history: 3
   rarity: 4
@@ -1258,7 +1269,7 @@ watches:
   review: individual
   note: Helson Sharkmaster 300 (ETA 2824) – a well-made Seamaster 300 homage
 - id: enicar-ultrasonic-supertest
-  rank: 122
+  rank: 123
   score: 40
   history: 4
   rarity: 4
@@ -1268,7 +1279,7 @@ watches:
   review: individual
   note: Enicar Ultrasonic with the automatic module removed – a modified watch, hence low quality
 - id: montblanc-meisterstuck
-  rank: 123
+  rank: 124
   score: 40
   history: 3
   rarity: 3
@@ -1278,7 +1289,7 @@ watches:
   review: individual
   note: Montblanc chronograph with the Valjoux 7750 – a robust workhorse, but little watch history
 - id: seals-model-a
-  rank: 124
+  rank: 125
   score: 40
   history: 2
   rarity: 6
@@ -1288,7 +1299,7 @@ watches:
   review: individual
   note: Seals Model A limited (35/100, Miyota 9015) – a small microbrand series
 - id: fortis-flieger-2
-  rank: 125
+  rank: 126
   score: 39.375
   history: 4
   rarity: 3
@@ -1298,7 +1309,7 @@ watches:
   review: individual
   note: Fortis Flieger (ETA 2824) – a classic pilot's design in a modern series
 - id: seiko-silverwave-quartz
-  rank: 126
+  rank: 127
   score: 38.125
   history: 3
   rarity: 4
@@ -1308,7 +1319,7 @@ watches:
   review: individual
   note: Early-80s Silverwave quartz (6030) – a later quartz use of the name
 - id: seiko-prospex-srpc49k1-black-ninja
-  rank: 127
+  rank: 128
   score: 38.125
   history: 3
   rarity: 4
@@ -1318,7 +1329,7 @@ watches:
   review: individual
   note: Black Ninja Turtle (4R36) – a limited, but large Seiko edition
 - id: vostok-amphibian
-  rank: 128
+  rank: 129
   score: 38.125
   history: 5
   rarity: 2
@@ -1328,7 +1339,7 @@ watches:
   review: individual
   note: Vostok Amphibian – the classic Soviet diver, made in huge numbers
 - id: suter-inter-chron
-  rank: 129
+  rank: 130
   score: 37.5
   history: 4
   rarity: 4
@@ -1338,7 +1349,7 @@ watches:
   review: individual
   note: 70s Suter with a simple Junghans movement – fun design, simple construction
 - id: tag-heuer-link-automatic
-  rank: 130
+  rank: 131
   score: 37.5
   history: 3
   rarity: 3
@@ -1347,16 +1358,6 @@ watches:
   confidence: high
   review: individual
   note: TAG Heuer Link (Calibre 6, ETA-based) – a modern series model
-- id: osco-aquatic
-  rank: 131
-  score: 35.625
-  history: 3
-  rarity: 4
-  quality: 4
-  condition: 7
-  confidence: medium
-  review: individual
-  note: Soviet Slava movement in a Western-brand case – a curiosity with a simple construction
 - id: citizen-7-star
   rank: 132
   score: 35
