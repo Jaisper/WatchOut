@@ -120,3 +120,5 @@ Regler:
 - Seiko: 6139 K8, 6309/6119 K5.
 
 Tilføjet samme dag: Seiko SD-skiver (Special Dial med indekser i guld/hvidguld) giver S+1 (Silverwave, Seikomatic 603, Selfdater).
+
+Tilføjet: Certina DS 1964 og 1966 er samme model og værk og står begge 5/5/7; "samlerens første DS" er personlig proveniens og scorer ikke.
