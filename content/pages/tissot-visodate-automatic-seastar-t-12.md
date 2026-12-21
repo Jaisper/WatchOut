@@ -6,7 +6,7 @@ specs:
   model: Visodate Automatic Seastar T.12
   year: '1969'
   caliber: Cal 784-2 · 10535635
-  details: Size 3x/1x/19 (w/h/lug) · Serviced 2018 · Søren has it…
+  details: Size 3x/1x/19 (w/h/lug) · Serviced 2018
 links:
 - label: Cal 784-2
   url: http://www.ranfft.de/cgi-bin/bidfun-db.cgi?10&ranfft&0&2uswk&Tissot_784_2
