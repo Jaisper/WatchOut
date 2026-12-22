@@ -850,6 +850,17 @@ watches:
   rating: +A
   image: media/2020/03/EE0F15BA-0B36-4831-A11D-382E609D7471.jpeg
   page: orator
+- id: oris-automatic
+  brand: Oris
+  model: Automatic
+  year: '1975'
+  year_sort: 1975
+  year_approx: false
+  caliber: AS 2066
+  type: Automatic
+  rating: C
+  image: media/2020/04/6FEA6333-C860-43F2-ADC8-C194D9DEE5D0.jpeg
+  page: oris-automatic
 - id: osco-aquatic
   brand: Osco
   model: Aquatic

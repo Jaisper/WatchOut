@@ -4,7 +4,7 @@ kind: watch
 specs:
   brand: Oris
   model: Automatic
-  year: 1970/80s
+  year: '1975'
   caliber: AS 2066
   details: Size 3x/x/18 (w/h/lug) · Serviced.. (see readings) · Repainted dial…
 links:
