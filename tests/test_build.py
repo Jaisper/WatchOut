@@ -129,7 +129,7 @@ def test_library_topics(site):
     assert {"history", "how-it-works", "dating", "service", "seiko", "omega", "buying", "brands"} <= set(topics)
     hist = topics["history"]["guides"][0]
     assert hist["summary"] is None  # kun links og videoer – intet rod-uddrag
-    assert hist["counts"]["videos"] == 4 and "Evolution of the Watch" in hist["covers"]
+    assert hist["counts"]["videos"] == 3 and "Evolution of the Watch" in hist["covers"]
     assert topics["how-it-works"]["guides"][1]["summary"].startswith("The low frequency")
     assert "CPS7aNCAwAA" in topics["how-it-works"]["videos"]  # fra tuning-fork-guiden
     vids = {v["id"] for v in d["videos"]}

@@ -18,7 +18,3 @@ The evolution of watches
 The first pocket watch – Peter Henlein 1505
 
 [Forschungsprojekt: Henlein-Uhr](https://www.youtube.com/watch?v=GgXlMHUNuoA)
-
-Advance 500 years… the most complicated watch ever made, amazing…
-
-[World's most complicated watch](https://www.youtube.com/watch?v=I1L15xehfEA)
