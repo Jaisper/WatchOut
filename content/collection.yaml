@@ -864,7 +864,7 @@ watches:
 - id: osco-aquatic
   brand: Osco
   model: Aquatic
-  year: 1970's
+  year: '1970''s'
   year_sort: 1970
   year_approx: true
   caliber: Slava 2414
