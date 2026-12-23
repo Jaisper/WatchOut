@@ -35,7 +35,7 @@ Watch Out – en privat ursamling som statisk site. Indhold som data i `content/
   Nye ure fra sitet får automatisk en første rating (`review: auto`) af `.github/workflows/claude-rating.yml` med
   `/rate-watch` (specs/010); rang og score beregnes af `python -m watchout rerank`
 - `hunt/` – DBA-jægeren (specs/008): `searches.yaml` (søgeprofiler), `reports/`, `results.json` (vises på sitet) og `seen.json`;
-  kommandoen er `/dba-hunt` (kræver dba-mcp). Kan startes fra sitet (Library › Buying & DBA Hunt, specs/009) via
+  kommandoen er `/dba-hunt` (kræver dba-mcp). Kan startes fra sitet (Library › Buying & DBA hunt, specs/009) via
   `.github/workflows/dba-hunt.yml`, som committer `hunt/` til `main` ("DBA-jagt … (via sitet)")
 - `media/` – billeder og PDF'er (alle skal bruges – testes)
 - `src/watchout/` – `content.py` (indlæsning + validering), `build.py` (statisk site), `cli.py`

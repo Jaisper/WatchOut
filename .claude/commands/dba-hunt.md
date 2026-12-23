@@ -64,7 +64,7 @@ Skriv rapporten på dansk i chatten og i `hunt/reports/<dato>.md`:
 3. **Tæt på** (højst 5 point under tærsklen): én linje hver.
 4. Én linje: hvor mange der blev frasorteret, og hvorfor (fx "38 remme/dele, 12 modeure").
 Skriv også `hunt/results.json` (specs/009 – skemaet står i `specs/009-dba-hunt-site/plan.md`). Sitet viser den
-under Library › Buying & DBA Hunt, så felterne `why`, `flags` og `note` skrives på **engelsk** (kort, 1–2 sætninger).
+under Library › Buying & DBA hunt, så felterne `why`, `flags` og `note` skrives på **engelsk** (kort, 1–2 sætninger).
 Kandidater sorteret efter score; `url` skal være opslagets https://www.dba.dk/…-link; `price` og `market` i hele kr.
 (`market` = `{median, low, high, n}` fra `dba_price_check`, ellers null); `new: true` for opslag, der ikke stod i
 `seen.json`; `price_drop` = kr. faldet siden sidst, ellers null; `duplicate: true` ved dublet; `rejected` = én linje.
