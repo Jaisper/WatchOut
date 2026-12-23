@@ -16,7 +16,7 @@ Den aktivt vedligeholdte udgave er [dk-mcp](https://github.com/thrugz/dk-mcp) (D
 Den har samme værktøjsnavne og virker også.
 
 ## Fra sitet (specs/009)
-Library › **Buying & straps** → **DBA hunt** → *Run hunt* (valgfrit fokus og maks. pris). Knappen ses kun på enheder,
+Library › **Buying & DBA Hunt** → **DBA hunt** → *Run hunt* (valgfrit fokus og maks. pris). Knappen ses kun på enheder,
 der er forbundet til GitHub (samme token som *Add a watch*). Jobbet kører `/dba-hunt` på GitHubs runner, tager ca. 10–20 min,
 committer `hunt/` til `main` og genudgiver sitet. Resultatet vises så under emnets links.
 

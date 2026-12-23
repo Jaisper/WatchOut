@@ -122,7 +122,7 @@ topics:
     url: https://omegaforums.net/
     note: Omega Forum
 - id: buying
-  title: Buying & straps
+  title: Buying & DBA Hunt
   icon: tag
   hunt: true  # DBA-jagten vises her (specs/009)
   text: Market places, auctions, vintage dealers and strap shops – with notes on each.
