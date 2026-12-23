@@ -177,3 +177,14 @@ def test_hunt_in_index(site):
     assert isinstance(d["hunt"]["candidates"], list) and all(c["url"].startswith("https://www.dba.dk/") for c in d["hunt"]["candidates"])
     assert [t["id"] for t in d["library"] if t.get("hunt")] == ["buying"]
     assert (site / "hunt.js").exists()
+
+
+def test_installable_app(site):
+    """specs/013: manifest med id og ikoner, service worker og Apple-meta, så sitet kan gemmes som app."""
+    m = json.loads((site / "manifest.webmanifest").read_text())
+    assert m["id"] and m["display"] == "standalone"
+    for ic in m["icons"]:
+        assert (site / ic["src"]).exists(), ic["src"]
+    assert (site / "sw.js").exists()
+    page = (site / "index.html").read_text()
+    assert 'rel="manifest"' in page and "apple-mobile-web-app-capable" in page

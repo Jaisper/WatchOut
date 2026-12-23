@@ -39,8 +39,8 @@ Watch Out – en privat ursamling som statisk site. Indhold som data i `content/
   `.github/workflows/dba-hunt.yml`, som committer `hunt/` til `main` ("DBA-jagt … (via sitet)")
 - `media/` – billeder og PDF'er (alle skal bruges – testes)
 - `src/watchout/` – `content.py` (indlæsning + validering), `build.py` (statisk site), `cli.py`
-- `site/` – frontend: `index.html`, `app.css` (designsystem), `app.js` (router, visninger, palette), `manifest.webmanifest`
-  og `icon-*.png` (installérbar app på Android), `favicon.svg` og
+- `site/` – frontend: `index.html`, `app.css` (designsystem), `app.js` (router, visninger, palette), `manifest.webmanifest`,
+  `sw.js` og `icon-*.png` (installérbar app med Install-knap, specs/013), `favicon.svg` og
   `apple-touch-icon.png` (logoet øverst til venstre),
   `add.js` (tilføj/redigér ur: formular, billedskalering, commit via GitHub API – indlæses kun på `#/add` og `#/edit`),
   `hunt.js` (start DBA-jagten og følg kørslen – kun for ejeren)

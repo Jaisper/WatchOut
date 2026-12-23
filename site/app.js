@@ -248,6 +248,7 @@ function renderCollection(_, params) {
           <a class="btn btn-primary" href="#/?rating=%2BA">See the masterpieces</a>
           <a class="btn" href="#/timeline">Walk the timeline</a>
           <a class="btn" href="#/library">Read & learn</a>
+          <button class="btn" data-action="install" data-install ${canInstall() ? "" : "hidden"}>⤓ Install app</button>
         </div>
         <div class="kpis">
           <a class="kpi" href="#/"><div class="v">${ws.length}</div><div class="l">watches in the collection</div></a>
@@ -1029,6 +1030,7 @@ document.addEventListener("click", (e) => {
   const a = e.target.closest("[data-action]");
   if (!a) return;
   if (a.dataset.action === "palette") openPalette();
+  if (a.dataset.action === "install") installApp();
   if (a.dataset.action === "theme") {
     const root = document.documentElement;
     const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
@@ -1093,6 +1095,28 @@ if (standalone) {
   });
 }
 
+// ------------------------------------------------------------------ installér som app (specs/013)
+// Chrome/Edge/Android: browserens egen dialog via beforeinstallprompt. iPhone/iPad: vejledning (Del → Føj til hjemmeskærm).
+let installPrompt = null;
+const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function canInstall() { return !standalone && (!!installPrompt || isIOS()); }
+function showInstall() { for (const b of $$("[data-install]")) b.hidden = !canInstall(); }
+addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); installPrompt = e; showInstall(); });
+addEventListener("appinstalled", () => { installPrompt = null; showInstall(); toast("Installed – find Watch Out on your home screen"); });
+async function installApp() {
+  if (installPrompt) {
+    installPrompt.prompt();
+    await installPrompt.userChoice.catch(() => null);
+    installPrompt = null;
+    showInstall();
+    return;
+  }
+  toast(isIOS() ? "Tap Share (square with arrow) → “Add to Home Screen” → Add" : "Use the browser menu → “Install app” or “Add to home screen”");
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => ($("#toast").className = "toast"), 7000);
+}
+if ("serviceWorker" in navigator && BUILD !== "dev") navigator.serviceWorker.register("sw.js").catch(() => {});
+
 // ------------------------------------------------------------------ start
 window.addEventListener("hashchange", () => { if (location.hash !== state.route) route(); });
-loadData().then(() => { route(); checkForUpdate(); }).catch((e) => set(main(), html`<div class="card empty"><h2>Could not load the collection</h2><p class="muted">${e.message}</p></div>`));
+loadData().then(() => { route(); checkForUpdate(); showInstall(); }).catch((e) => set(main(), html`<div class="card empty"><h2>Could not load the collection</h2><p class="muted">${e.message}</p></div>`));
