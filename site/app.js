@@ -501,7 +501,6 @@ function bindProse() {
     f.title = b.getAttribute("aria-label") || "Video";
     b.replaceWith(f);
   }));
-  $$("[data-pdf]").forEach((b) => b.addEventListener("click", () => openPdf(b.dataset.pdf, b.closest(".doc")?.querySelector("strong")?.textContent)));
   const pics = $$(".prose img").filter((i) => !i.closest("a"));
   pics.forEach((im, n) => { im.style.cursor = "zoom-in"; im.addEventListener("click", () => openLightbox(pics.map((p) => p.src), n, "")); });
 }
@@ -689,7 +688,7 @@ function docRow(doc, hl) {
       <span class="muted small">${[cat, doc.brand, doc.author, fmtSize(doc.size)].filter(Boolean).join(" · ")}</span>
       ${doc.note_html ? html`<div class="note small">${raw(doc.note_html)}</div>` : ""}
       ${backlinks(doc.pages)}</div>
-    <div class="doc-a"><button type="button" class="btn btn-sm" data-pdf="${doc.file}">Read</button>
+    <div class="doc-a"><a class="btn btn-sm" href="${doc.file}" target="_blank" rel="noopener">Read ↗</a>
     <a class="btn btn-sm btn-ghost" href="${doc.file}" target="_blank" rel="noopener" download>Download</a></div>
   </div>`;
 }
@@ -928,13 +927,6 @@ function openLightbox(imgs, start, alt, onChange) {
   o.dataset.kind = "lightbox";
   o._go = go;
   $(".lb-close", o).focus();
-}
-
-function openPdf(url, name) {
-  const o = openOverlay(html`<div class="pdfview"><div class="card-head"><strong>${name || "Document"}</strong><span class="spacer"></span>
-    <a class="btn btn-sm" href="${url}" target="_blank" rel="noopener">Open in new tab</a><button class="btn btn-sm btn-ghost" data-close>Close</button></div>
-    <iframe src="${url}" title="${name || "PDF"}"></iframe></div>`);
-  o.style.placeItems = "center";
 }
 
 // ------------------------------------------------------------------ kommandopalette

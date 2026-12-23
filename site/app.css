@@ -554,8 +554,6 @@ table.grid td img { width: 44px; height: 44px; border-radius: 8px; object-fit: c
 .lb-btn:hover { background: rgba(255,255,255,.2); }
 .lb-prev { left: 18px; } .lb-next { right: 18px; }
 .lb-close { position: fixed; top: 14px; right: 18px; transform: none; font-size: 20px; }
-.pdfview { width: min(1100px, 100%); height: 86vh; background: var(--surface); border-radius: 12px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
-.pdfview iframe { width: 100%; height: 100%; border: 0; }
 .toast { position: fixed; bottom: 24px; left: 50%; transform: translate(-50%, 20px); background: var(--brand); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 14px; opacity: 0; pointer-events: none; transition: all .25s; z-index: 80; box-shadow: var(--shadow-lg); }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 

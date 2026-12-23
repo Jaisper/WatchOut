@@ -85,7 +85,7 @@ def test_enhance_youtube_pdf_and_linkcards():
     h = enhance('<p><a href="https://www.youtube.com/watch?v=abcDEF123">Video</a></p>')
     assert 'data-yt="abcDEF123"' in h and "<iframe" not in h  # klik-for-at-afspille: ingen tracking før klik
     h = enhance('<p><a href="media/2018/10/Movement1.pdf">Movement1.pdf</a></p>')
-    assert 'class="doc"' in h and 'data-pdf="media/2018/10/Movement1.pdf"' in h
+    assert 'class="doc"' in h and 'href="media/2018/10/Movement1.pdf" target="_blank"' in h
     h = enhance('<p><a href="https://example.com/x">Example</a></p>')
     assert 'class="linkcard"' in h and "example.com" in h
     h = enhance('<p><a href="https://jaisper.github.io/seiko-tree/">Tree</a></p>')

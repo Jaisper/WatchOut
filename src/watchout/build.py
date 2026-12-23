@@ -82,8 +82,7 @@ def enhance(body_html: str) -> str:
             name = label.removesuffix(".pdf").replace("_", " ").replace("-", " ")
             return (f'<div class="doc"><span class="doc-ic" aria-hidden="true">PDF</span><div class="doc-t"><strong>{e(name)}</strong>'
                     f'<span class="muted small">{e(_host(url)) if url.startswith("http") else "PDF document"}</span></div>'
-                    f'<a class="btn btn-sm" href="{e(url)}" target="_blank" rel="noopener">Open</a>'
-                    f'<button type="button" class="btn btn-sm btn-ghost" data-pdf="{e(url)}">Preview</button></div>')
+                    f'<a class="btn btn-sm" href="{e(url)}" target="_blank" rel="noopener">Read ↗</a></div>')
         if url.startswith("http") and _host(url) in EMBED_HOSTS:
             return (f'<figure class="embed frame"><iframe src="{e(url)}" title="{e(label)}" loading="lazy" allowfullscreen></iframe>'
                     f'<figcaption><a href="{e(url)}" target="_blank" rel="noopener">Open “{e(label)}” in a new tab ↗</a></figcaption></figure>')
