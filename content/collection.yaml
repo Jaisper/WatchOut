@@ -745,7 +745,7 @@ watches:
   page: norst-monster-homage
 - id: omega
   brand: Omega
-  model: 2497-3
+  model: '2497-3'
   year: '1951'
   year_sort: 1951
   year_approx: false

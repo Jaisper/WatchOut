@@ -4,7 +4,7 @@ kind: watch
 specs:
   brand: Omega
   model: ref. 2497-3
-  year: 1951 ca.
+  year: '1951 ca.'
   caliber: Cal. 265 · Cal nr 12994770
   details: Size 36/xx/18 mm · Gold plated (80 micron) · Full service april 2019 (Urma)
 links:
@@ -28,4 +28,3 @@ source:
   modified: '2023-07-17'
 ---
 
-## >>
