@@ -39,6 +39,7 @@
 # 2026-12-21 Seiko SD-skiver (Special Dial, indekser i guld/hvidguld, jf. urenes sider): Silverwave, Seikomatic 603 og Selfdater S+1.
 # 2026-12-21 Certina DS 1964 6/6/7 -> 5/5/7 som DS 1966 (samme model og værk); 'første DS' er personlig proveniens og giver ikke point.
 # 2026-12-22 Automatisk første rating (specs/010): oris-automatic
+# 2026-12-25 Tudor Black Bay Chrono K8->9: MT5813 = Breitling B01 (manufakturværk, kolonnehjul, COSC, 70 t), jf. urets side; på niveau med 564/8L35/5R66.
 method:
   history:
     weight: 0.4375
@@ -527,8 +528,19 @@ watches:
   confidence: medium
   review: deep
   note: Zenith dress watch with the in-house 2532 – a strong movement in a plain series model
-- id: seiko-chronograph
+- id: tudor-heritage-black-bay-chronograph
   rank: 48
+  score: 61.25
+  history: 6
+  rarity: 4
+  quality: 9
+  condition: 9
+  confidence: high
+  review: deep
+  note: 'Black Bay Chronograph with the MT5813 – Breitling''s in-house B01: column wheel, COSC chronometer, 70 h reserve –
+    top-tier quality in a modern series'
+- id: seiko-chronograph
+  rank: 49
   score: 60.625
   history: 5
   rarity: 6
@@ -538,7 +550,7 @@ watches:
   review: deep
   note: 6139-7080 'Hexagon' chronograph – a popular variant of the 6139 family
 - id: seiko-aquatimer
-  rank: 49
+  rank: 50
   score: 60.625
   history: 5
   rarity: 6
@@ -548,7 +560,7 @@ watches:
   review: deep
   note: 6139-7070 'Baby Jumbo' chronograph – a variant of the 6139 family
 - id: longines
-  rank: 50
+  rank: 51
   score: 60
   history: 5
   rarity: 5
@@ -558,7 +570,7 @@ watches:
   review: deep
   note: Another 30L – a superb movement, but it repeats the Flagship, so lower history and rarity
 - id: enicar-sherpa
-  rank: 51
+  rank: 52
   score: 60
   history: 6
   rarity: 6
@@ -568,7 +580,7 @@ watches:
   review: individual
   note: Enicar Sherpa with Enicar's in-house 1034 – the brand's well-known sports line
 - id: seiko-shogun-sbdc007
-  rank: 52
+  rank: 53
   score: 60
   history: 6
   rarity: 6
@@ -578,7 +590,7 @@ watches:
   review: individual
   note: Titanium Shogun (SBDC007) – the Samurai's sibling, discontinued; 6R15 movement
 - id: bulova-accutron-spaceview-conversion
-  rank: 53
+  rank: 54
   score: 59.375
   history: 8
   rarity: 3
@@ -588,7 +600,7 @@ watches:
   review: deep
   note: The tuning-fork icon (Accutron 214); a Spaceview conversion pulls it down
 - id: seiko-king-quartz
-  rank: 54
+  rank: 55
   score: 59.375
   history: 6
   rarity: 5
@@ -598,7 +610,7 @@ watches:
   review: individual
   note: King Quartz (0852) – Seiko's high-end 70s quartz; finely built, but in the shadow of the Grand Quartz
 - id: tissot-antimagnetique
-  rank: 55
+  rank: 56
   score: 59.375
   history: 6
   rarity: 5
@@ -608,7 +620,7 @@ watches:
   review: individual
   note: 1950 Tissot with the robust cal. 27 – a good-quality antimagnetic watch from Tissot's strong years
 - id: seiko-cronos-special
-  rank: 56
+  rank: 57
   score: 59.375
   history: 6
   rarity: 5
@@ -617,16 +629,6 @@ watches:
   confidence: medium
   review: individual
   note: Daini's Cronos line – the platform the first King Seiko (1961) grew out of
-- id: tudor-heritage-black-bay-chronograph
-  rank: 57
-  score: 58.75
-  history: 6
-  rarity: 4
-  quality: 8
-  condition: 9
-  confidence: high
-  review: deep
-  note: Black Bay Chronograph with the Breitling B01-based column-wheel MT5813 – excellent quality, but a modern series
 - id: omega-cal-266
   rank: 58
   score: 58.75
