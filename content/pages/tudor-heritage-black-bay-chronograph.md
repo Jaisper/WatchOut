@@ -33,7 +33,7 @@ source:
 
 #### The Breitling B01 based movement
 
-The MT5813 is based – or derived – from the Breiling B01 movement. The B01 chronograph movement is actually an in-house movement developed and produced by Breitling.
+The MT5813 is based – or derived – from the Breitling B01 movement. The B01 chronograph movement is actually an in-house movement developed and produced by Breitling.
 
 If you look at both movements, you can definitely see the similarities. The rotor and escapement are those from Tudor though. Interesting enough, you will find the Tudor three-hands movement (MT5612) in the Breitling Super Ocean. So both companies joint forces and exchanged technology basically. An interesting move from these companies and a powerful statement to big(ger) groups like Swatch Group.
 
