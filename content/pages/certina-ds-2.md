@@ -3,10 +3,10 @@ title: Certina Gold
 kind: watch
 specs:
   brand: Certina
-  model: 18ct solid gold
+  model: '18ct solid gold'
   year: '1970'
   caliber: Cal 25-66
-  details: Size 36/xx/18 (w/h/lug mm)
+  details: Size 34/10/18 (w/h/lug mm)
 links:
 - label: Cal 25-66
   url: https://ranfft.org/caliber/1765-Certina-25-66
