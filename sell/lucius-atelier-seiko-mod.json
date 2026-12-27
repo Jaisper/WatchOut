@@ -1,0 +1,47 @@
+{
+  "id": "lucius-atelier-seiko-mod",
+  "versions": [
+    {
+      "n": 1,
+      "source": "claude",
+      "saved": "2026-12-27T14:45:40Z",
+      "id": "lucius-atelier-seiko-mod",
+      "created": "2026-12-27",
+      "headline": "Lucius Atelier Seiko-mod 2021 – sort DLC, Snowflake-skive, NH35",
+      "body": "Sne på skiven, sort på resten! Dette custom-byggede ur fra Lucius Atelier sætter en lys, struktureret Snowflake-skive ind i en helsort DLC-kasse med integreret lænke. Kontrasten er skarp, og byggeriet er oplagt til Seiko-mod-fans, der vil have noget andet end endnu et dykkermod.\n\nInden i sidder NH35 fra Seikos udbredte NH-serie, et af de mest brugte værker i mod-miljøet og nemt at finde dele til.\n\nDetaljer & specifikationer:\n* Urværk: Automatisk, kaliber NH35 med dato\n* Skive: Lys Snowflake med tekstur, sorte visere og dato ved klokken 3\n* Kasse: Sort DLC\n* Bezel: Sort og glat, afrundet ottekantet form\n* Lænke: Sort, integreret look\n* År: 2021\n\nMål:\n* Kassestørrelse: 40 mm\n* Tykkelse: 13 mm\n\nStand: Brugt. Billedet er fra 2021, så spørg gerne efter nye. Servicehistorik er ikke oplyst. Uret er et mod og hverken et originalt Seiko eller Rolex. På skiven står \"Submariner\", \"660ft=200m\" og \"Swiss Made\", men det er kun skivetryk: Værket er ikke schweizisk, og vandtætheden er ikke dokumenteret.\n\nPasser til dig, der er til sporty ure med integreret lænke. Et charmerende alternativ til andre ure i Nautilus-stil.\n\nSendes forsikret eller kan afhentes efter aftale.",
+      "price": {
+        "ask": 1300,
+        "low": 1000,
+        "high": 1500,
+        "confidence": "medium",
+        "reasoning": "Der er ingen aktive DBA-annoncer på Lucius Atelier, så prisen bygger på andre Seiko-mods til 1.299-1.800 kr., hvor de nærmeste er et sort NH35-mod til 1.299 kr. og et mod med integreret lænke til 1.375 kr., begge som nye. Uret er fra 2021 med ukendt servicehistorik og misvisende skivetryk, så et salg kan godt lande lidt under. Tallene er udbudspriser, ikke faktiske salgspriser."
+      },
+      "comparables": [
+        {
+          "title": "Seiko mod herreur sort stål",
+          "price": 1299,
+          "url": "https://www.dba.dk/recommerce/forsale/item/23916094"
+        },
+        {
+          "title": "Seiko Mod – Cubitus Style – 41 mm herreur",
+          "price": 1375,
+          "url": "https://www.dba.dk/recommerce/forsale/item/27927645"
+        },
+        {
+          "title": "Seiko mod",
+          "price": 1700,
+          "url": "https://www.dba.dk/recommerce/forsale/item/27724945"
+        },
+        {
+          "title": "SEIKO MOD – Diver 41mm, automatisk (NH35)",
+          "price": 1800,
+          "url": "https://www.dba.dk/recommerce/forsale/item/25217412"
+        }
+      ],
+      "category": "Ure",
+      "images": [
+        "media/2021/05/20210517_070919.jpg"
+      ]
+    }
+  ]
+}
