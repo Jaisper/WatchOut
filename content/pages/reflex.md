@@ -4,13 +4,10 @@ kind: watch
 specs:
   brand: Reflex
   year: 1945’s
-  caliber: AR 41 2
+  caliber: AR 412
   details: Size 34/1x/18 (w/h/lug) · Crown tight to pull out. Check out..
 links:
-- label: AR 41
-  url: http://www.ranfft.de/cgi-bin/bidfun-db.cgi?10&ranfft&&2uswk&Enicar_412
-  kind: reference
-- label: '2'
+- label: AR 412
   url: http://www.ranfft.de/cgi-bin/bidfun-db.cgi?10&ranfft&&2uswk&Enicar_412
   kind: reference
 images:

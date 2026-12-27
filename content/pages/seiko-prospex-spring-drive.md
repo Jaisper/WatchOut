@@ -14,19 +14,7 @@ links:
   kind: reference
 - label: Watch movement on Youtube
   url: https://youtu.be/jVoRoK1u3Dg
-- label: About
-  url: https://www.theseikoguy.com/grand-seiko-spring-drive/
-- label: S
-  url: https://www.theseikoguy.com/grand-seiko-spring-drive/
-- label: e
-  url: https://www.theseikoguy.com/grand-seiko-spring-drive/
-- label: i
-  url: https://www.theseikoguy.com/grand-seiko-spring-drive/
-- label: k
-  url: https://www.theseikoguy.com/grand-seiko-spring-drive/
-- label: o
-  url: https://www.theseikoguy.com/grand-seiko-spring-drive/
-- label: Spring Drive
+- label: About Seiko Spring Drive
   url: https://www.theseikoguy.com/grand-seiko-spring-drive/
 images:
 - media/2022/10/20221023_164658.jpg

@@ -12,9 +12,7 @@ links:
   url: https://www.fratellowatches.com/speedmaster-became-moonwatch/
 - label: Omega Speedmaster History
   url: https://monochrome-watches.com/omega-speedmaster-history-part-1-early-pre-moons/
-- label: Ten things you didn’t know about
-  url: https://timetransformed.com/2014/10/30/ten-things-you-didnt-know-about-the-omega-speedmaster/
-- label: the Omega Speedmaster
+- label: Ten things you didn’t know about the Omega Speedmaster
   url: https://timetransformed.com/2014/10/30/ten-things-you-didnt-know-about-the-omega-speedmaster/
 - label: dba.dk / “Omega”
   url: https://www.dba.dk/toej-og-mode/accessories/armbaandsure-og-lommeure/maerke-omega/
