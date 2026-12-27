@@ -1,14 +1,14 @@
 {
   "id": "aerotech-ace-x-gmt-2023",
   "created": "2026-12-27",
-  "headline": "Aerotech Ace X GMT 2023, automatisk NH34, drejelig indre 24-t krans",
-  "body": "En skive, der ligner hamret metal, og en 24-timersring, der glider fra rødt og orange til klar blå: Aerotech Ace X GMT er et rejseur med langt mere personlighed end de fleste. Den orange GMT-viser springer i øjnene, og den strukturerede skive fanger lyset flot.\n\nAerotech er et moderne microbrand, altså et lille urmærke. Indeni sidder NH34, det automatiske GMT-værk fra Seikos udbredte NH-serie. Den ekstra viser går én omgang i døgnet og kan stilles for sig selv, så du kan følge tiden i en anden tidszone. Værket kan også trækkes op på kronen, og sekundviseren stopper, når uret stilles.\n\nDetaljer: Model Ace X GMT fra 2023. Automatisk kaliber NH34. Drejelig indre krans med 24-timersskala. Ydre krans med 60-minuttersskala. To kroner i højre side. Grå, struktureret skive med cremefarvede markeringer og gullige visere. Skiven er uden datovindue og er mærket 20 ATM / 660 FT. Uret sidder på en stålfarvet metallænke.\n\nStand: Uret er brugt, men fremstår pænt på billedet, og der er ikke noteret fejl på det. Billedet viser kun forsiden, så spørg gerne efter flere af bagside, sider og lænke. Jeg har ikke oplysninger om service, præcise mål eller om æske og papirer, så regn ikke med, at de følger med. Vandtætheden er ikke oplyst som testet, så få den kontrolleret, før uret bruges i vand.\n\nEt oplagt valg til dig, der vil have en GMT-funktion og et ur, man ikke ser på hvert andet håndled.\n\nSendes forsikret eller kan afhentes efter aftale.",
+  "headline": "Aerotech Ace X GMT (2023), automatisk NH34 og struktureret skive",
+  "body": "En skive, der ligner hamret metal, en orange GMT-viser og en 24-timersring, der glider fra rødt og orange til klar blå. Aerotech Ace X GMT er et rejseur med masser af farve og personlighed, og skivens struktur giver et flot spil i lyset.\n\nAerotech er et moderne microbrand, altså et lille urmærke. Indeni arbejder NH34, det automatiske GMT-værk fra Seikos NH-serie, som mange mindre mærker bruger. GMT-viseren går én omgang i døgnet og kan stilles uafhængigt af timeviseren, så du kan følge tiden et andet sted i verden. Den indre 24-timersring kan drejes, så du også hurtigt kan aflæse endnu en tidszone.\n\nDetaljer: Model Ace X GMT fra 2023. Automatisk værk, kaliber NH34. Drejelig indre krans med 24-timersskala. Ydre krans med 60-minuttersskala. Grå, struktureret skive med cremefarvede markeringer og uden datovindue. To kroner i højre side. Metallænke i stålfarve. Skiven er mærket 20 ATM / 660 FT.\n\nStand: Uret er brugt og ser pænt ud på billedet, og der er ikke noteret fejl på det. Billedet viser kun forsiden, så spørg gerne efter flere af bagside, sider og lænke. Service, præcise mål samt æske og papirer er ikke oplyst, så regn ikke med, at æske og papirer følger med. Vandtætheden er ikke oplyst som testet, så få den kontrolleret, før uret kommer i vand.\n\nEt oplagt valg til dig, der vil have en GMT-funktion i et ur, man sjældent ser på andres håndled.\n\nSendes forsikret eller kan afhentes efter aftale.",
   "price": {
     "ask": 2000,
     "low": 1500,
     "high": 2300,
     "confidence": "medium",
-    "reasoning": "Ingen prissatte DBA-annoncer på Aerotech, så prisen bygger på seks GMT-ure fra andre mindre mærker til 1.595-2.695 kr. Den er sat lidt under midten, fordi mærket ikke ses på DBA, og æske, papirer og service ikke er oplyst. Tallene er udbudspriser, ikke faktiske salgspriser."
+    "reasoning": "Der er ingen prissatte Aerotech-ure på DBA, så prisen bygger på seks andre GMT-ure til 1.200-2.695 kr. Den ligger lidt under et San Martin med samme NH34-værk til 2.200 kr., fordi æske, papirer og service ikke er oplyst her. Tallene er udbudspriser, ikke faktiske salgspriser."
   },
   "comparables": [
     {
@@ -17,14 +17,9 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/25913098"
     },
     {
-      "title": "Dykkerur, andet mærke (Borealis Sea Storm MK2 GMT)",
-      "price": 2500,
-      "url": "https://www.dba.dk/recommerce/forsale/item/928315"
-    },
-    {
-      "title": "San Martin GMT SN0005B2 Pepsi",
-      "price": 2600,
-      "url": "https://www.dba.dk/recommerce/forsale/item/25017069"
+      "title": "Seiko SSK001 GMT it",
+      "price": 2000,
+      "url": "https://www.dba.dk/recommerce/forsale/item/27313840"
     },
     {
       "title": "San Martin SN0026 GMT",
@@ -32,14 +27,19 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/23259899"
     },
     {
-      "title": "Steeldive Explorer II Homage – SD1992",
-      "price": 1595,
-      "url": "https://www.dba.dk/recommerce/forsale/item/26128427"
+      "title": "San Martin GMT SN0005B2 Pepsi",
+      "price": 2600,
+      "url": "https://www.dba.dk/recommerce/forsale/item/25017069"
     },
     {
       "title": "Huasuo Handmade Lacquer Dial GMT – HS007A",
       "price": 2695,
       "url": "https://www.dba.dk/recommerce/forsale/item/26128017"
+    },
+    {
+      "title": "Tandorio pilot GMT ur",
+      "price": 1200,
+      "url": "https://www.dba.dk/recommerce/forsale/item/27572779"
     }
   ],
   "category": "Ure",
