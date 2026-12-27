@@ -1,22 +1,39 @@
 {
-  "date": "2026-12-20",
+  "date": "2026-12-27",
   "focus": null,
   "max_price": null,
-  "threshold": {
-    "score": 60.0,
-    "watch": "Seiko Shogun Titanium SBDC007"
-  },
-  "searches": 34,
-  "seen": 600,
-  "opened": 23,
-  "report": "hunt/reports/2026-12-20.md",
+  "threshold": {"score": 60.625, "watch": "Seiko 6139-7070 'Baby Jumbo'"},
+  "searches": 39,
+  "seen": 830,
+  "opened": 28,
+  "report": "hunt/reports/2026-12-27.md",
   "candidates": [
+    {
+      "id": "27810440",
+      "title": "Rolex Submariner 6538 'Big Crown', cal. 1030 (1956)",
+      "url": "https://www.dba.dk/recommerce/forsale/item/27810440",
+      "price": 595000,
+      "market": null,
+      "rank": 1,
+      "score": 85.0,
+      "h": 9, "s": 9, "k": 7,
+      "confidence": "medium",
+      "why": "The early no-crown-guard 'James Bond' Submariner – history like the DS 1959 (#2), and rarer than anything in the collection. Quality 7 because the dial is a later Rolex service dial.",
+      "flags": [
+        "Service dial from the 1960s–70s, not the original gilt dial",
+        "Bracelet dated 1966, ten years later than the watch; no accessories",
+        "Have it inspected in person at this price"
+      ],
+      "duplicate": false,
+      "new": true,
+      "price_drop": null
+    },
     {
       "id": "26953330",
       "title": "Rolex Sea-Dweller 1665 'Double Red' Mark IV (1977), Danish set",
       "url": "https://www.dba.dk/recommerce/forsale/item/26953330",
       "price": 355000,
-      "market": {"median": 85000, "low": 55999, "high": 355000, "n": 46},
+      "market": {"median": 245500, "low": 136000, "high": 355000, "n": 2},
       "rank": 1,
       "score": 84.375,
       "h": 9, "s": 8, "k": 8,
@@ -27,27 +44,26 @@
         "Inspect dial and hands in person at this price"
       ],
       "duplicate": false,
-      "new": true,
+      "new": false,
       "price_drop": null
     },
     {
       "id": "25669762",
-      "title": "Grand Seiko 45GS 4520-8000 (1969)",
+      "title": "Grand Seiko 45GS 4520-8000 (July 1969)",
       "url": "https://www.dba.dk/recommerce/forsale/item/25669762",
-      "price": 10500,
-      "market": {"median": 10500, "low": 10500, "high": 10500, "n": 1},
+      "price": 9000,
+      "market": {"median": 9000, "low": 9000, "high": 9000, "n": 1},
       "rank": 2,
       "score": 83.75,
       "h": 9, "s": 7, "k": 9,
       "confidence": "medium",
-      "why": "45GS: Suwa's 36,000 vph manual-wind flagship – history and finish on par with the KS 45-7000 (#1). Rarity capped at 7 (same Cal 45 family).",
+      "why": "45GS: a 36,000 vph manual-wind Grand Seiko – history and finish on par with the collection's top King Seiko (#1). Rarity capped at 7 (same Cal 45 family). Serviced in Japan in March 2026 per the seller.",
       "flags": [
-        "Price low for a 45GS",
-        "Description reads like copied dealer specs – ask for movement photo and service invoice"
+        "Price low for a 45GS – ask for the service invoice and a movement photo"
       ],
       "duplicate": true,
       "new": false,
-      "price_drop": null
+      "price_drop": 1500
     },
     {
       "id": "25025543",
@@ -59,12 +75,48 @@
       "score": 82.5,
       "h": 8, "s": 8, "k": 9,
       "confidence": "medium",
-      "why": "Early bumper-chronometer Constellation like the pie-pan (#11); Grand Luxe with matching brick bracelet is a top variant.",
-      "flags": [
-        "Not re-checked on 2026-12-20"
-      ],
+      "why": "Early chronometer Constellation, history like the pie-pan (#12); Grand Luxe with matching brick bracelet is a top variant.",
+      "flags": [],
       "duplicate": false,
       "new": false,
+      "price_drop": null
+    },
+    {
+      "id": "13676855",
+      "title": "Omega Speedmaster Professional 145.012-67 SP, cal. 321",
+      "url": "https://www.dba.dk/recommerce/forsale/item/13676855",
+      "price": 55000,
+      "market": {"median": 45000, "low": 45000, "high": 55000, "n": 3},
+      "rank": 3,
+      "score": 81.25,
+      "h": 9, "s": 7, "k": 8,
+      "confidence": "medium",
+      "why": "Moonwatch-line history like the collection's Speedmaster (#24), but the earlier column-wheel cal. 321 with stepped dial and DON bezel – much rarer than the 1861. Service papers from 2023.",
+      "flags": [
+        "Dial and hands clearly worn, with flaking lume",
+        "Newer Omega crown"
+      ],
+      "duplicate": false,
+      "new": true,
+      "price_drop": null
+    },
+    {
+      "id": "13676729",
+      "title": "Rolex Sea-Dweller 1665 'Rail Dial' Mk II (c. 1978)",
+      "url": "https://www.dba.dk/recommerce/forsale/item/13676729",
+      "price": 136000,
+      "market": {"median": 245500, "low": 136000, "high": 355000, "n": 2},
+      "rank": 3,
+      "score": 80.0,
+      "h": 8, "s": 8, "k": 8,
+      "confidence": "medium",
+      "why": "First-generation Sea-Dweller, one notch below the Double Red in history and level with the collection's 16600 (#17); the Mk II rail dial is a scarce variant.",
+      "flags": [
+        "No accessories; caliber not stated",
+        "Rail dial authenticity depends on photos – inspect in person"
+      ],
+      "duplicate": false,
+      "new": true,
       "price_drop": null
     },
     {
@@ -77,31 +129,12 @@
       "score": 79.375,
       "h": 8, "s": 7, "k": 9,
       "confidence": "medium",
-      "why": "Same Cal 45 hi-beat family as the collection's KS 45-7000 (#1) and 45-8000 (#3), so the same numbers as #3. Keeps good time per the seller.",
+      "why": "Same Cal 45 hi-beat family as the collection's two 45KS (#1 and #3), so the same numbers as #3. Keeps good time per the seller.",
       "flags": [
         "Very cheap for a 45KS – ask for movement and caseback photos",
         "Seller unsure if the KS bracelet is original; service unknown"
       ],
       "duplicate": true,
-      "new": true,
-      "price_drop": null
-    },
-    {
-      "id": "13676657",
-      "title": "Rolex Daytona 16520 'Patrizzi', W3 series (sold 12/1995)",
-      "url": "https://www.dba.dk/recommerce/forsale/item/13676657",
-      "price": 280000,
-      "market": {"median": 240845, "low": 201690, "high": 280000, "n": 2},
-      "rank": 4,
-      "score": 79.375,
-      "h": 8, "s": 7, "k": 9,
-      "confidence": "medium",
-      "why": "First automatic Daytona with the El Primero-based cal. 4030 – history and build like the Sea-Dweller (#17); the Patrizzi dial is a sought-after variant. Full set.",
-      "flags": [
-        "Patrizzi dial authenticity depends on photos – inspect in person",
-        "Not re-checked on 2026-12-20"
-      ],
-      "duplicate": false,
       "new": false,
       "price_drop": null
     },
@@ -110,17 +143,15 @@
       "title": "Omega Speedmaster Professional 145.022-69 ST '220 Misprint' (c. 1969)",
       "url": "https://www.dba.dk/recommerce/forsale/item/13676602",
       "price": 45000,
-      "market": {"median": 45000, "low": 35109, "high": 45000, "n": 3},
+      "market": {"median": 45000, "low": 45000, "high": 55000, "n": 3},
       "rank": 5,
       "score": 78.125,
       "h": 9, "s": 6, "k": 8,
       "confidence": "medium",
-      "why": "The Moonwatch line like the collection's Speedmaster (#25), but an early cal. 861 with the 220 misprint bezel – far rarer than the 1861. Not a duplicate.",
-      "flags": [
-        "Watch only, no box or papers"
-      ],
+      "why": "The Moonwatch line like the collection's Speedmaster (#24), but an early cal. 861 with the 220 misprint bezel – far rarer than the 1861. Not a duplicate.",
+      "flags": ["Watch only, no box or papers"],
       "duplicate": false,
-      "new": true,
+      "new": false,
       "price_drop": null
     },
     {
@@ -128,12 +159,12 @@
       "title": "Seiko 6139-6002 'Pepsi Pogue' (July 1972)",
       "url": "https://www.dba.dk/recommerce/forsale/item/27354533",
       "price": 6300,
-      "market": {"median": 3975, "low": 3450, "high": 6300, "n": 5},
+      "market": {"median": 3450, "low": 3250, "high": 6300, "n": 3},
       "rank": 5,
       "score": 78.125,
       "h": 9, "s": 6, "k": 8,
       "confidence": "high",
-      "why": "Same reference as the collection's Pogue (#4), re-scored after its history moved to 9 on 2026-12-20. Only interesting as a better example.",
+      "why": "Same reference as the collection's Pogue (#4). Only interesting as a better example.",
       "flags": [
         "Text says 6,800 kr. vs. listed 6,300 kr.",
         "Unknown service history"
@@ -147,12 +178,12 @@
       "title": "Seiko 6139-6002 Pogue, black dial, Pepsi bezel (JDM)",
       "url": "https://www.dba.dk/recommerce/forsale/item/27018966",
       "price": 6800,
-      "market": {"median": 3975, "low": 3450, "high": 6300, "n": 5},
+      "market": {"median": 3450, "low": 3250, "high": 6300, "n": 3},
       "rank": 5,
       "score": 78.125,
       "h": 9, "s": 6, "k": 8,
       "confidence": "medium",
-      "why": "Same reference as the collection's Pogue (#4), re-scored after its history moved to 9. Original bracelet; seller says dial is perfect.",
+      "why": "Same reference as the collection's Pogue (#4). Original bracelet; seller says the dial is perfect.",
       "flags": [
         "Priced above the DBA range",
         "No service history stated"
@@ -167,14 +198,14 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/27126994",
       "price": 114000,
       "market": {"median": 126950, "low": 84995, "high": 351090, "n": 6},
-      "rank": 10,
+      "rank": 11,
       "score": 76.875,
       "h": 8, "s": 7, "k": 8,
       "confidence": "medium",
       "why": "First Submariner with date – history like the Sea-Dweller (#17); red-text Mk IV dial adds rarity.",
       "flags": [
         "Clasp D-code 1979 – later than the watch",
-        "Not re-checked on 2026-12-20"
+        "Market figures are from 2026-12-16"
       ],
       "duplicate": false,
       "new": false,
@@ -186,30 +217,31 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/10534655",
       "price": 4995,
       "market": {"median": 4995, "low": 4995, "high": 4995, "n": 1},
-      "rank": 10,
+      "rank": 11,
       "score": 76.875,
       "h": 8, "s": 7, "k": 8,
       "confidence": "medium",
-      "why": "Twin-quartz family like the collection's Grand Quartz (cal 9940, #9). Gold-dust dial, original bracelet (dealer).",
+      "why": "Twin-quartz family like the collection's Grand Quartz (cal 9940, #10). Gold-dust dial, original bracelet (dealer).",
       "flags": [],
       "duplicate": true,
       "new": false,
       "price_drop": null
     },
     {
-      "id": "25199156",
-      "title": "Omega Constellation pie-pan 'Dog Legs' 168.005, cal. 561, steel (1961)",
-      "url": "https://www.dba.dk/recommerce/forsale/item/25199156",
-      "price": 23500,
+      "id": "24352304",
+      "title": "Omega Constellation pie-pan 168.004, cal. 561 (1960s)",
+      "url": "https://www.dba.dk/recommerce/forsale/item/24352304",
+      "price": 10250,
       "market": {"median": 24950, "low": 10250, "high": 31499, "n": 4},
-      "rank": 13,
+      "rank": 14,
       "score": 76.25,
       "h": 8, "s": 6, "k": 9,
       "confidence": "medium",
-      "why": "Same numbers as the collection's pie-pan (cal 564, #11); cal 561 is its predecessor. Watchmaker-dealer with a 6-month warranty.",
+      "why": "Same numbers as the collection's pie-pan (cal 564, #12); cal 561 is its predecessor. The cheapest pie-pan on DBA by far, scored for the first time today.",
       "flags": [
         "Near-duplicate (pie-pan)",
-        "Watch only, condition 7.5/10"
+        "Text says 13,500 kr. vs. listed 10,250 kr.",
+        "Patina on the dial, small nick in the crystal, unknown service history"
       ],
       "duplicate": false,
       "new": false,
@@ -221,14 +253,12 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/27050207",
       "price": 20000,
       "market": {"median": 24950, "low": 10250, "high": 31499, "n": 4},
-      "rank": 13,
+      "rank": 14,
       "score": 76.25,
       "h": 8, "s": 6, "k": 9,
       "confidence": "medium",
-      "why": "Same numbers as the collection's pie-pan (cal 564, #11); cal 561 is the 564's predecessor. Serviced 2025 with papers.",
-      "flags": [
-        "Near-duplicate (pie-pan)"
-      ],
+      "why": "Same numbers as the collection's pie-pan (cal 564, #12); cal 561 is the 564's predecessor. Serviced 2025 with papers.",
+      "flags": ["Near-duplicate (pie-pan)"],
       "duplicate": false,
       "new": false,
       "price_drop": null
@@ -239,14 +269,33 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/13676418",
       "price": 12000,
       "market": {"median": 12000, "low": 12000, "high": 12000, "n": 1},
-      "rank": 13,
+      "rank": 14,
       "score": 76.25,
       "h": 8, "s": 6, "k": 9,
       "confidence": "medium",
-      "why": "Same caliber as the collection's Grand Seiko 5646 (#10). Full reference not stated; generic box.",
+      "why": "Same caliber as the collection's Grand Seiko 5646 (#11). Full reference not stated; generic box.",
       "flags": [],
       "duplicate": true,
       "new": false,
+      "price_drop": null
+    },
+    {
+      "id": "27868039",
+      "title": "Rolex Daytona 16520 'Zenith', black dial (1990s)",
+      "url": "https://www.dba.dk/recommerce/forsale/item/27868039",
+      "price": 179280,
+      "market": {"median": 179280, "low": 179280, "high": 179280, "n": 1},
+      "rank": 14,
+      "score": 76.25,
+      "h": 8, "s": 6, "k": 9,
+      "confidence": "low",
+      "why": "The first automatic Daytona generation with a modified El Primero – history and build like the Sea-Dweller (#17), a bit less common in steel.",
+      "flags": [
+        "Catawiki auction – price not fixed, fees on top",
+        "Only one photo; year and accessories unclear"
+      ],
+      "duplicate": false,
+      "new": true,
       "price_drop": null
     },
     {
@@ -254,8 +303,8 @@
       "title": "Rolex Submariner 5513 gilt 'meters first' (1963)",
       "url": "https://www.dba.dk/recommerce/forsale/item/14737982",
       "price": 140000,
-      "market": {"median": 97000, "low": 70965, "high": 140000, "n": 9},
-      "rank": 13,
+      "market": {"median": 115000, "low": 74995, "high": 140000, "n": 7},
+      "rank": 14,
       "score": 75.625,
       "h": 7, "s": 8, "k": 8,
       "confidence": "low",
@@ -266,7 +315,7 @@
         "Most expensive 5513 on DBA; no accessories"
       ],
       "duplicate": false,
-      "new": true,
+      "new": false,
       "price_drop": null
     },
     {
@@ -274,12 +323,12 @@
       "title": "Seiko 6139-6002 Pogue, dark blue dial ('1979')",
       "url": "https://www.dba.dk/recommerce/forsale/item/27039377",
       "price": 3450,
-      "market": {"median": 3975, "low": 3450, "high": 6300, "n": 5},
-      "rank": 13,
+      "market": {"median": 3450, "low": 3250, "high": 6300, "n": 3},
+      "rank": 14,
       "score": 75.625,
       "h": 9, "s": 6, "k": 7,
       "confidence": "low",
-      "why": "Same reference as the collection's Pogue (#4), re-scored after its history moved to 9; quality 7 for the non-original crown.",
+      "why": "Same reference as the collection's Pogue (#4); quality 7 for the non-original crown.",
       "flags": [
         "Non-original crown",
         "'1979' is late for a 6139-6002 – ask for a caseback photo"
@@ -293,17 +342,15 @@
       "title": "Omega Speedmaster Pre-Moon 145.022-68 (1968), one owner",
       "url": "https://www.dba.dk/recommerce/forsale/item/27111227",
       "price": 45000,
-      "market": {"median": 45000, "low": 35109, "high": 45000, "n": 3},
-      "rank": 13,
+      "market": {"median": 45000, "low": 45000, "high": 55000, "n": 3},
+      "rank": 14,
       "score": 75.0,
       "h": 9, "s": 5, "k": 8,
       "confidence": "medium",
-      "why": "Pre-Moon cal. 861 Speedmaster – Moonwatch-line history like #25, without the misprint bezel. Just fully serviced with receipt; seller open to offers.",
-      "flags": [
-        "Watch only"
-      ],
+      "why": "Pre-Moon cal. 861 Speedmaster – Moonwatch-line history like #24, without the misprint bezel. Just fully serviced with receipt; seller open to offers.",
+      "flags": ["Watch only"],
       "duplicate": false,
-      "new": true,
+      "new": false,
       "price_drop": null
     },
     {
@@ -316,7 +363,7 @@
       "score": 74.375,
       "h": 8, "s": 7, "k": 7,
       "confidence": "medium",
-      "why": "Beta 21: the first Swiss quartz – history like the Grand Quartz (#9). Module cruder than Seiko's twin quartz.",
+      "why": "Beta 21: the first Swiss quartz – history like the Grand Quartz (#10). Module cruder than Seiko's twin quartz.",
       "flags": [
         "None of the four run",
         "One movement rusted",
@@ -336,13 +383,13 @@
       "score": 73.75,
       "h": 8, "s": 6, "k": 8,
       "confidence": "low",
-      "why": "Swiss 36,000 vph hi-beat from the late-60s race – history and quality like the Zodiac SST (#8), a bit more common. Gains about 9 s/day.",
+      "why": "Swiss 36,000 vph hi-beat from the late-60s race – history and quality like the Zodiac SST (#9), a bit more common. Gains about 9 s/day.",
       "flags": [
         "Reference, caliber and year not stated",
         "Only 3 photos"
       ],
       "duplicate": false,
-      "new": true,
+      "new": false,
       "price_drop": null
     },
     {
@@ -371,7 +418,7 @@
       "score": 73.75,
       "h": 8, "s": 6, "k": 8,
       "confidence": "low",
-      "why": "History and rarity like the collection's pie-pan (#11); quality 8 because the small bezel ring around the crystal is missing.",
+      "why": "History and rarity like the collection's pie-pan (#12); quality 8 because the small bezel ring around the crystal is missing.",
       "flags": [
         "Caliber not stated",
         "168.005 is usually cited as a steel reference – ask about case hallmarks"
@@ -390,7 +437,7 @@
       "score": 73.75,
       "h": 8, "s": 6, "k": 8,
       "confidence": "low",
-      "why": "History and rarity like the collection's pie-pan (#11); quality 8 as the caliber isn't stated. Dealer with 14-day returns.",
+      "why": "History and rarity like the collection's pie-pan (#12); quality 8 as the caliber isn't stated. Dealer with 14-day returns.",
       "flags": [
         "Generic dealer text, caliber not stated",
         "Most expensive pie-pan on DBA"
@@ -400,21 +447,41 @@
       "price_drop": null
     },
     {
-      "id": "27735752",
-      "title": "Universal Genève Aero-Compax, cal. 285 (c. 1940)",
-      "url": "https://www.dba.dk/recommerce/forsale/item/27735752",
-      "price": 35109,
-      "market": {"median": 23555, "low": 12000, "high": 35109, "n": 2},
-      "rank": 19,
-      "score": 72.5,
-      "h": 7, "s": 7, "k": 8,
-      "confidence": "low",
-      "why": "Column-wheel chronograph from UG's strongest era, like the collection's UG cal. 129 (#21); the Aero-Compax memo register adds rarity.",
+      "id": "24241832",
+      "title": "Rolex Submariner 5513 gilt 'meters first', cal. 1520 (1965)",
+      "url": "https://www.dba.dk/recommerce/forsale/item/24241832",
+      "price": 120000,
+      "market": {"median": 115000, "low": 74995, "high": 140000, "n": 7},
+      "rank": 18,
+      "score": 73.125,
+      "h": 7, "s": 8, "k": 7,
+      "confidence": "medium",
+      "why": "Same gilt meters-first variant as the 1963 example, 20,000 kr. cheaper; quality one lower for the plainer cal. 1520 and later bracelet. 13 photos, can be viewed in Vejle.",
       "flags": [
-        "Catawiki auction – price not fixed, fees on top",
-        "Only one photo; 32 mm is small for an Aero-Compax"
+        "Later 93150 bracelet; faded 'ghost' bezel",
+        "Service history not stated",
+        "Gilt dial authenticity depends on photos"
       ],
       "duplicate": false,
+      "new": false,
+      "price_drop": null
+    },
+    {
+      "id": "27928616",
+      "title": "Seiko 6139-6002 'Pogue Pepsi', black dial ('1971')",
+      "url": "https://www.dba.dk/recommerce/forsale/item/27928616",
+      "price": 3250,
+      "market": {"median": 3450, "low": 3250, "high": 6300, "n": 3},
+      "rank": 18,
+      "score": 73.125,
+      "h": 9, "s": 6, "k": 6,
+      "confidence": "medium",
+      "why": "Same reference as the collection's Pogue (#4), but quality 6 for a mismatched caseback. The cheapest running Pogue on DBA.",
+      "flags": [
+        "Caseback from another 6139 (seller says so) – the 1971 date is therefore uncertain",
+        "Visible wear, rubber strap"
+      ],
+      "duplicate": true,
       "new": true,
       "price_drop": null
     },
@@ -428,10 +495,8 @@
       "score": 72.5,
       "h": 7, "s": 7, "k": 8,
       "confidence": "medium",
-      "why": "Daini's chronometer-certified 56KS – history like KS 5625 (#22); cap-gold chronometer is a rare variant. Not a duplicate (5626, not 5625).",
-      "flags": [
-        "No box or papers"
-      ],
+      "why": "Chronometer-certified 56KS – history like KS 5625 (#22); cap-gold chronometer is a rare variant. Not a duplicate (5626, not 5625).",
+      "flags": ["No box or papers"],
       "duplicate": false,
       "new": false,
       "price_drop": null
@@ -446,7 +511,7 @@
       "score": 71.875,
       "h": 8, "s": 7, "k": 6,
       "confidence": "medium",
-      "why": "Chronomatic family of 1969, history like the Zodiac SST (#8) – but cal 12, not the first cal 11.",
+      "why": "Chronomatic family of 1969, history like the Zodiac SST (#9) – but cal 12, not the first cal 11.",
       "flags": [
         "1st-execution dial with 2nd-execution bezel – mismatch (seller says so)",
         "No accessories"
@@ -466,9 +531,7 @@
       "h": 7, "s": 7, "k": 7,
       "confidence": "medium",
       "why": "Cal 12 variant with slide-rule bezel; modular chronograph less refined.",
-      "flags": [
-        "No accessories"
-      ],
+      "flags": ["No accessories"],
       "duplicate": false,
       "new": false,
       "price_drop": null
@@ -478,7 +541,7 @@
       "title": "Heuer Autavia 11630 'Orange Boy', cal 12 (c. 1975)",
       "url": "https://www.dba.dk/recommerce/forsale/item/27463065",
       "price": 29500,
-      "market": {"median": 32750, "low": 12495, "high": 53000, "n": 8},
+      "market": {"median": 34500, "low": 21750, "high": 123255, "n": 11},
       "rank": 21,
       "score": 70.0,
       "h": 7, "s": 7, "k": 7,
@@ -486,27 +549,26 @@
       "why": "Cal 12 Autavia – a Chronomatic variant that doesn't inherit the 1969 introduction.",
       "flags": [
         "Text contradicts itself ('black hands', 'three sub-dials')",
-        "Only one photo",
-        "Not re-checked on 2026-12-20"
+        "Only one photo"
       ],
       "duplicate": false,
       "new": false,
       "price_drop": null
     },
     {
-      "id": "27709569",
-      "title": "Universal Genève White Shadow 867103, cal. 2-67 micro-rotor",
-      "url": "https://www.dba.dk/recommerce/forsale/item/27709569",
-      "price": 5976,
-      "market": {"median": 8964, "low": 2400, "high": 18675, "n": 20},
-      "rank": 25,
+      "id": "27799814",
+      "title": "Universal Genève Compax 12494, cal. 285, 18K gold (1958)",
+      "url": "https://www.dba.dk/recommerce/forsale/item/27799814",
+      "price": 29880,
+      "market": {"median": 20169, "low": 12000, "high": 29880, "n": 3},
+      "rank": 24,
       "score": 69.375,
       "h": 7, "s": 6, "k": 8,
       "confidence": "low",
-      "why": "Ultra-thin micro-rotor – same numbers as the White Shadow 866101 and UG #21.",
+      "why": "Universal's three-register chronograph – same numbers as the collection's UG cal. 129 (#21). The gold case adds no points.",
       "flags": [
-        "Title says 1980s, text says 1970s",
-        "Catawiki auction, one photo"
+        "Catawiki auction – price not fixed, fees on top",
+        "Only one photo; no service information"
       ],
       "duplicate": false,
       "new": true,
@@ -518,7 +580,7 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/25792469",
       "price": 9500,
       "market": {"median": 8964, "low": 2400, "high": 18675, "n": 20},
-      "rank": 25,
+      "rank": 24,
       "score": 69.375,
       "h": 7, "s": 6, "k": 8,
       "confidence": "medium",
@@ -537,16 +599,30 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/26211300",
       "price": 7999,
       "market": {"median": 7999, "low": 1200, "high": 12500, "n": 3},
-      "rank": 25,
+      "rank": 24,
       "score": 69.375,
       "h": 7, "s": 6, "k": 8,
       "confidence": "medium",
       "why": "Micro-rotor Polerouter – same numbers as UG 20404 (#21). No mods mentioned.",
-      "flags": [
-        "Unknown service history"
-      ],
+      "flags": ["Unknown service history"],
       "duplicate": false,
       "new": false,
+      "price_drop": null
+    },
+    {
+      "id": "27831357",
+      "title": "Rolex Daytona 16523 'Zenith', steel/gold, cal. 4030 (1996)",
+      "url": "https://www.dba.dk/recommerce/forsale/item/27831357",
+      "price": 99000,
+      "market": {"median": 132400, "low": 99000, "high": 298000, "n": 6},
+      "rank": 26,
+      "score": 68.75,
+      "h": 7, "s": 5, "k": 9,
+      "confidence": "medium",
+      "why": "The two-tone sibling of the 16520 with the same El Primero-based movement – more common on DBA and less iconic. Rolex service 2026 with receipt; the cheapest Zenith Daytona on DBA.",
+      "flags": ["No original box or papers mentioned"],
+      "duplicate": false,
+      "new": true,
       "price_drop": null
     },
     {
@@ -555,11 +631,11 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/23359566",
       "price": 35000,
       "market": null,
-      "rank": 27,
+      "rank": 26,
       "score": 68.75,
       "h": 6, "s": 8, "k": 7,
       "confidence": "low",
-      "why": "The first DS dive watch, a year after the DS introduction (#2) – rarity like #2, history kept close to it. Not a duplicate (25-65).",
+      "why": "The first DS dive watch, a year after the DS introduction (#2) – rarity like #2, history like the 1960 DS (#43). Not a duplicate (25-65).",
       "flags": [
         "Condition '55%', no warranty, no accessories",
         "Dial and bezel originality unknown; high price"
@@ -569,35 +645,17 @@
       "price_drop": null
     },
     {
-      "id": "26533722",
-      "title": "Omega Constellation 167.005, cal. 551 (1962), crosshair dial",
-      "url": "https://www.dba.dk/recommerce/forsale/item/26533722",
-      "price": 18500,
-      "market": {"median": 18450, "low": 17900, "high": 19000, "n": 2},
-      "rank": 27,
-      "score": 68.75,
-      "h": 7, "s": 5, "k": 9,
-      "confidence": "medium",
-      "why": "Like the collection's Constellation (#26, 7/5/9): chronometer cal. 551, not a pie-pan. Dog-leg gold-tone case, 13 photos.",
-      "flags": [
-        "Service history unknown"
-      ],
-      "duplicate": false,
-      "new": false,
-      "price_drop": 500
-    },
-    {
       "id": "25142155",
       "title": "Omega Constellation 167.005, cal 551 (1966)",
       "url": "https://www.dba.dk/recommerce/forsale/item/25142155",
       "price": 17900,
       "market": {"median": 18450, "low": 17900, "high": 19000, "n": 2},
-      "rank": 27,
+      "rank": 26,
       "score": 68.75,
       "h": 7, "s": 5, "k": 9,
       "confidence": "high",
-      "why": "Like the collection's Constellation (#26, 7/5/9); not a pie-pan. Serviced 07/2025, +2.1 s/day.",
-      "flags": [],
+      "why": "Like the collection's Constellation (#25, 7/5/9); not a pie-pan. Serviced 07/2025, +2.1 s/day.",
+      "flags": ["Market figures are from 2026-12-16"],
       "duplicate": false,
       "new": false,
       "price_drop": null
@@ -608,7 +666,7 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/27507233",
       "price": 36000,
       "market": {"median": 32750, "low": 12495, "high": 53000, "n": 8},
-      "rank": 28,
+      "rank": 27,
       "score": 67.5,
       "h": 7, "s": 7, "k": 6,
       "confidence": "medium",
@@ -622,12 +680,88 @@
       "price_drop": null
     },
     {
+      "id": "27882393",
+      "title": "Zodiac Astrographic SST 'Mystery Dial', blue (c. 1970)",
+      "url": "https://www.dba.dk/recommerce/forsale/item/27882393",
+      "price": 4800,
+      "market": {"median": 2900, "low": 1000, "high": 4800, "n": 2},
+      "rank": 30,
+      "score": 66.875,
+      "h": 7, "s": 6, "k": 7,
+      "confidence": "low",
+      "why": "SST-line sibling of the collection's Zodiac SST 36000 (#9) with the famous floating-hands dial. One notch lower throughout because the caliber isn't stated. Original integrated bracelet.",
+      "flags": [
+        "Not worn since about 1972; the seller only says the seconds hand moves – budget for a service",
+        "Caliber not stated; only 2 photos"
+      ],
+      "duplicate": false,
+      "new": true,
+      "price_drop": null
+    },
+    {
+      "id": "27932006",
+      "title": "Heuer Autavia (vintage, reference not stated)",
+      "url": "https://www.dba.dk/recommerce/forsale/item/27932006",
+      "price": 27500,
+      "market": {"median": 34500, "low": 21750, "high": 123255, "n": 11},
+      "rank": 30,
+      "score": 66.875,
+      "h": 7, "s": 6, "k": 7,
+      "confidence": "low",
+      "why": "Autavia history like the 11630, but reference and caliber are unknown, so rarity is kept lower.",
+      "flags": [
+        "No reference or caliber; the seller says '1960s', but 42 mm suggests a later case",
+        "Ask for reference, serial number and movement photo"
+      ],
+      "duplicate": false,
+      "new": true,
+      "price_drop": null
+    },
+    {
+      "id": "27799882",
+      "title": "Universal Genève Compax 22278 (1950s)",
+      "url": "https://www.dba.dk/recommerce/forsale/item/27799882",
+      "price": 20169,
+      "market": {"median": 20169, "low": 12000, "high": 29880, "n": 3},
+      "rank": 30,
+      "score": 66.875,
+      "h": 7, "s": 6, "k": 7,
+      "confidence": "low",
+      "why": "Compax like the gold 12494; quality one lower because the caliber and condition aren't described.",
+      "flags": [
+        "Catawiki auction from outside the EU – fees, duty and VAT may be added",
+        "Only one photo; caliber not stated"
+      ],
+      "duplicate": false,
+      "new": true,
+      "price_drop": null
+    },
+    {
+      "id": "10584742",
+      "title": "Rolex Datejust Oysterquartz 17000, cal. 5035 (1986)",
+      "url": "https://www.dba.dk/recommerce/forsale/item/10584742",
+      "price": 58900,
+      "market": {"median": 44750, "low": 35000, "high": 59500, "n": 6},
+      "rank": 30,
+      "score": 66.875,
+      "h": 7, "s": 6, "k": 7,
+      "confidence": "medium",
+      "why": "Rolex's in-house answer to the quartz revolution, just below the Grand Quartz (#10) in history. Around 25,000 made in total per the seller. Quality 7 because of the replaced dial. Box and papers.",
+      "flags": [
+        "Newer Luminova dial, not the 1986 original",
+        "Top of the DBA range; no photos returned for the ad"
+      ],
+      "duplicate": false,
+      "new": true,
+      "price_drop": null
+    },
+    {
       "id": "27442938",
       "title": "Universal Genève Polerouter 869101/10, cal 218-2 (c. 1958–62)",
       "url": "https://www.dba.dk/recommerce/forsale/item/27442938",
       "price": 12500,
       "market": {"median": 7999, "low": 1200, "high": 12500, "n": 3},
-      "rank": 31,
+      "rank": 30,
       "score": 66.875,
       "h": 7, "s": 6, "k": 7,
       "confidence": "medium",
@@ -646,18 +780,15 @@
       "title": "Rolex Submariner 5513 (1970), matte dial, with boxes",
       "url": "https://www.dba.dk/recommerce/forsale/item/10495829",
       "price": 97000,
-      "market": {"median": 97000, "low": 70965, "high": 140000, "n": 9},
-      "rank": 32,
+      "market": {"median": 115000, "low": 74995, "high": 140000, "n": 7},
+      "rank": 31,
       "score": 66.25,
       "h": 7, "s": 5, "k": 8,
       "confidence": "medium",
-      "why": "Same history and quality as the gilt 5513, but a regular matte dial. Serviced 2022, dealer authenticity certificate.",
-      "flags": [
-        "No photos in the ad",
-        "Listing not edited since 06/2025"
-      ],
+      "why": "Same history as the gilt 5513s, but a regular matte dial. Serviced 2022, dealer authenticity certificate.",
+      "flags": ["No photos in the ad when opened on 2026-12-20"],
       "duplicate": false,
-      "new": true,
+      "new": false,
       "price_drop": null
     },
     {
@@ -666,11 +797,11 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/23569192",
       "price": 8000,
       "market": {"median": 8000, "low": 5600, "high": 20000, "n": 5},
-      "rank": 32,
+      "rank": 31,
       "score": 66.25,
       "h": 7, "s": 5, "k": 8,
       "confidence": "low",
-      "why": "Same f300 family as the Omega Geneve f300 (#31); re-scored after the collection's f300 moved to 7/5/8 on 2026-12-20.",
+      "why": "Same f300 family as the collection's Omega Geneve f300 (#30).",
       "flags": [
         "Reference '198.7264' unusual",
         "Movement number not stated – ask for a photo"
@@ -685,16 +816,14 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/26044476",
       "price": 58499,
       "market": {"median": 85000, "low": 55999, "high": 355000, "n": 46},
-      "rank": 32,
+      "rank": 33,
       "score": 65.625,
       "h": 7, "s": 4, "k": 9,
       "confidence": "medium",
       "why": "The first Deepsea with Ringlock and 3,900 m – history like the Marinemaster (#19); cal. 3135 duplicates the Sea-Dweller 16600 (#17).",
-      "flags": [
-        "Price far below other Deepseas on DBA (90,000+)"
-      ],
+      "flags": ["Market figures are from 2026-12-20 and cover all Sea-Dwellers"],
       "duplicate": true,
-      "new": true,
+      "new": false,
       "price_drop": null
     },
     {
@@ -703,11 +832,11 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/27284564",
       "price": 500,
       "market": {"median": 500, "low": 500, "high": 500, "n": 1},
-      "rank": 32,
+      "rank": 33,
       "score": 65.625,
       "h": 8, "s": 5, "k": 6,
       "confidence": "low",
-      "why": "The 7M22 is the original 1988 AGS caliber – history above the collection's 5M43 AGS diver (#28). Not a duplicate.",
+      "why": "The 7M22 is the original 1988 AGS caliber – history above the collection's 5M43 AGS diver (#27). Not a duplicate.",
       "flags": [
         "'Needs a new battery' – AGS has a capacitor, so it likely needs a capacitor replacement",
         "Photos not inspected"
@@ -717,21 +846,35 @@
       "price_drop": null
     },
     {
+      "id": "27425509",
+      "title": "Omega Speedmaster 'Eyes on the Stars' Snoopy 3578.51.00 (2004), full set",
+      "url": "https://www.dba.dk/recommerce/forsale/item/27425509",
+      "price": 90000,
+      "market": {"median": 108315, "low": 90000, "high": 108315, "n": 3},
+      "rank": 34,
+      "score": 64.375,
+      "h": 8, "s": 3, "k": 8,
+      "confidence": "high",
+      "why": "The first Snoopy Speedmaster, 5,441 made. Same cal. 1861 as the collection's Moonwatch (#24), so rarity is capped at 3 and history sits one notch below.",
+      "flags": ["The two comparable listings are the later 50th-anniversary Snoopy"],
+      "duplicate": true,
+      "new": true,
+      "price_drop": null
+    },
+    {
       "id": "23850215",
       "title": "Omega Speedmaster CK2998 311.33.40.30.02.001 (2017)",
       "url": "https://www.dba.dk/recommerce/forsale/item/23850215",
       "price": 49500,
       "market": {"median": 49500, "low": 49500, "high": 49500, "n": 1},
-      "rank": 33,
+      "rank": 34,
       "score": 64.375,
       "h": 8, "s": 3, "k": 8,
       "confidence": "medium",
-      "why": "Limited reissue of the first Speedmaster with cal. 1861 – a variant one notch below the collection's Moonwatch (#25), rarity capped as a caliber duplicate.",
-      "flags": [
-        "Swedish seller: price is 69,000 SEK entered as kr. – confirm the DKK price"
-      ],
+      "why": "Limited homage to an early Speedmaster with cal. 1861 – one notch below the collection's Moonwatch (#24), rarity capped as a caliber duplicate.",
+      "flags": ["Swedish dealer: the ad says the price corresponds to 69,000 SEK – confirm the DKK price"],
       "duplicate": true,
-      "new": true,
+      "new": false,
       "price_drop": null
     },
     {
@@ -740,14 +883,52 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/21081704",
       "price": 300000,
       "market": null,
-      "rank": 33,
+      "rank": 34,
       "score": 64.375,
       "h": 6, "s": 5, "k": 9,
       "confidence": "medium",
       "why": "A gem-set variant of the 1972 icon that doesn't inherit its history; in-house cal. 3120. Gold and diamonds add no points.",
       "flags": [],
       "duplicate": false,
-      "new": true,
+      "new": false,
+      "price_drop": null
+    },
+    {
+      "id": "2106596",
+      "title": "Seiko 3803-7080 'Baby Morpho' quartz (May 1975)",
+      "url": "https://www.dba.dk/recommerce/forsale/item/2106596",
+      "price": 7500,
+      "market": {"median": 10000, "low": 7500, "high": 12500, "n": 2},
+      "rank": 44,
+      "score": 62.5,
+      "h": 6, "s": 6, "k": 7,
+      "confidence": "medium",
+      "why": "Early Suwa cal. 38 quartz with a colour-shifting dial – history and quality like the King Quartz (#55), rarer dial. A later variant, so it doesn't inherit the V.F.A. history.",
+      "flags": [
+        "Wear on case and crystal",
+        "Price raised from 5,400 kr. since 2026-12-16"
+      ],
+      "duplicate": false,
+      "new": false,
+      "price_drop": null
+    },
+    {
+      "id": "1937140",
+      "title": "Seiko 3803-7080 'Baby Morpho' quartz (May 1975), serviced",
+      "url": "https://www.dba.dk/recommerce/forsale/item/1937140",
+      "price": 12500,
+      "market": {"median": 10000, "low": 7500, "high": 12500, "n": 2},
+      "rank": 44,
+      "score": 62.5,
+      "h": 6, "s": 6, "k": 7,
+      "confidence": "medium",
+      "why": "Same watch and numbers as the 7,500 kr. Baby Morpho from the same seller, but a better example with a full service and new crystal.",
+      "flags": [
+        "Price raised from 8,850 kr. since 2026-12-16",
+        "The accuracy figure given after the 'recent' service is from March 2023"
+      ],
+      "duplicate": false,
+      "new": false,
       "price_drop": null
     },
     {
@@ -756,11 +937,11 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/8576737",
       "price": 4900,
       "market": {"median": 3500, "low": 2100, "high": 4900, "n": 2},
-      "rank": 45,
+      "rank": 44,
       "score": 62.5,
       "h": 6, "s": 6, "k": 7,
       "confidence": "medium",
-      "why": "High-end Seiko before KS/GS – history like the Cronos Special (#54) and the Seikomatic (#42). Serviced.",
+      "why": "High-end early-60s Seiko – history like the Cronos Special (#57) and the Seikomatic (#39). Serviced.",
       "flags": [],
       "duplicate": false,
       "new": false,
@@ -772,11 +953,11 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/26766468",
       "price": 6500,
       "market": {"median": 4999, "low": 3750, "high": 6500, "n": 3},
-      "rank": 45,
+      "rank": 44,
       "score": 62.5,
       "h": 6, "s": 6, "k": 7,
       "confidence": "medium",
-      "why": "Sister caliber of the 6139 with hour counter – history like the Ghost Panda (#27). Not a duplicate.",
+      "why": "Sister caliber of the 6139 with hour counter – history like the Ghost Panda (#26). Not a duplicate.",
       "flags": [
         "Sold by a third party for an owner without a DBA profile",
         "Visible wear; top of the price range"
@@ -791,7 +972,7 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/25321681",
       "price": 4999,
       "market": {"median": 4999, "low": 3750, "high": 6500, "n": 3},
-      "rank": 45,
+      "rank": 44,
       "score": 62.5,
       "h": 6, "s": 6, "k": 7,
       "confidence": "medium",
@@ -821,25 +1002,6 @@
       "price_drop": null
     },
     {
-      "id": "27787557",
-      "title": "Bulova Accutron Spaceview M8, cal 214 (1968)",
-      "url": "https://www.dba.dk/recommerce/forsale/item/27787557",
-      "price": 6350,
-      "market": {"median": 6350, "low": 6350, "high": 6350, "n": 1},
-      "rank": 48,
-      "score": 61.875,
-      "h": 8, "s": 3, "k": 7,
-      "confidence": "low",
-      "why": "History like the collection's Spaceview conversion (#51); rarity capped at 3 (duplicate caliber). Quality 7 only if a factory Spaceview.",
-      "flags": [
-        "If converted it scores 59.4, below the threshold",
-        "Catawiki auction, one photo"
-      ],
-      "duplicate": true,
-      "new": true,
-      "price_drop": null
-    },
-    {
       "id": "18382449",
       "title": "Bulova Accutron Spaceview, cal 214 (bought 1973)",
       "url": "https://www.dba.dk/recommerce/forsale/item/18382449",
@@ -849,9 +1011,9 @@
       "score": 61.875,
       "h": 8, "s": 3, "k": 7,
       "confidence": "low",
-      "why": "History like the collection's Spaceview conversion (#51); rarity capped at 3 (duplicate caliber). Quality 7 only if a factory Spaceview.",
+      "why": "History like the collection's Spaceview conversion (#54); rarity capped at 3 (duplicate caliber). Quality 7 only if a factory Spaceview.",
       "flags": [
-        "Not clear if factory Spaceview or conversion – if converted it scores 59.4",
+        "Not clear if factory Spaceview or conversion – if converted it scores 59.4, below the threshold",
         "No reference, only 4 photos"
       ],
       "duplicate": true,
@@ -868,28 +1030,27 @@
       "score": 61.875,
       "h": 6, "s": 5, "k": 8,
       "confidence": "medium",
-      "why": "The last original GMT-Master – doesn't inherit the 1954 first-of. Serviced 2026, price at market.",
-      "flags": [
-        "No accessories",
-        "Not re-checked on 2026-12-20"
-      ],
+      "why": "The last original GMT-Master – doesn't inherit the 1950s first-of. Serviced 2026, price at market.",
+      "flags": ["No accessories"],
       "duplicate": false,
       "new": false,
       "price_drop": null
     },
     {
-      "id": "27761797",
-      "title": "Omega Constellation Globemaster 130.33.39.21.02.001, cal. 8900, pie-pan dial",
-      "url": "https://www.dba.dk/recommerce/forsale/item/27761797",
-      "price": 28386,
-      "market": {"median": 42000, "low": 28386, "high": 199900, "n": 3},
+      "id": "13615941",
+      "title": "Rolex GMT-Master 16750, black dial (1981)",
+      "url": "https://www.dba.dk/recommerce/forsale/item/13615941",
+      "price": 103000,
+      "market": {"median": 87495, "low": 86990, "high": 88000, "n": 2},
       "rank": 48,
-      "score": 61.25,
-      "h": 6, "s": 4, "k": 9,
-      "confidence": "medium",
-      "why": "The first METAS Master Chronometer – a modern series with a pie-pan homage dial, quality like the Marinemaster (#19).",
+      "score": 61.875,
+      "h": 6, "s": 5, "k": 8,
+      "confidence": "low",
+      "why": "The generation before the 16700 above, with the same numbers: a later GMT-Master variant without the first-of history.",
       "flags": [
-        "Catawiki auction, one photo"
+        "Well above the other 16750s on DBA; no box or papers",
+        "Swedish dealer: the ad says the price corresponds to 149,000 SEK – confirm the DKK price",
+        "Caliber and service not stated"
       ],
       "duplicate": false,
       "new": true,
@@ -901,16 +1062,14 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/26046365",
       "price": 92000,
       "market": {"median": 90250, "low": 55000, "high": 189900, "n": 30},
-      "rank": 48,
+      "rank": 49,
       "score": 61.25,
       "h": 6, "s": 4, "k": 9,
       "confidence": "medium",
-      "why": "50th-anniversary Submariner; cal. 3135 duplicates the Sea-Dweller 16600 (#17). Eight Kermits are listed on DBA.",
-      "flags": [
-        "A Kermit with Rolex service is listed at 82,000 (25578948)"
-      ],
+      "why": "50th-anniversary Submariner; cal. 3135 duplicates the Sea-Dweller 16600 (#17).",
+      "flags": ["Text names both a V and an M series – ask for the serial"],
       "duplicate": true,
-      "new": true,
+      "new": false,
       "price_drop": null
     },
     {
@@ -919,16 +1078,14 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/19937673",
       "price": 115500,
       "market": {"median": 85000, "low": 55999, "high": 355000, "n": 46},
-      "rank": 48,
+      "rank": 49,
       "score": 61.25,
       "h": 6, "s": 4, "k": 9,
       "confidence": "medium",
       "why": "Modern two-tone Sea-Dweller with cal. 3235 – a variant of the family (#17), not a milestone.",
-      "flags": [
-        "Swedish seller: price is 165,000 SEK entered as kr. – confirm the DKK price"
-      ],
+      "flags": ["Swedish dealer: price given as 165,000 SEK in the text – confirm the DKK price"],
       "duplicate": false,
-      "new": true,
+      "new": false,
       "price_drop": null
     }
   ],
@@ -939,7 +1096,7 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/26798943",
       "price": 1000,
       "score": 60.0,
-      "note": "Equals the threshold. Price far below market; loses 2–3 min/day."
+      "note": "Price far below market; loses 2–3 min/day."
     },
     {
       "id": "27156984",
@@ -947,23 +1104,7 @@
       "url": "https://www.dba.dk/recommerce/forsale/item/27156984",
       "price": 3750,
       "score": 60.0,
-      "note": "Equals the threshold. Aftermarket seconds hand."
-    },
-    {
-      "id": "27612399",
-      "title": "Universal Genève Compur, cal 281 (1950s)",
-      "url": "https://www.dba.dk/recommerce/forsale/item/27612399",
-      "price": 14940,
-      "score": 60.0,
-      "note": "Equals the threshold. Refinished dial, one photo, Catawiki auction."
-    },
-    {
-      "id": "27482824",
-      "title": "Girard-Perregaux Gyromatic 39 Jewels (1950s)",
-      "url": "https://www.dba.dk/recommerce/forsale/item/27482824",
-      "price": 4109,
-      "score": 59.375,
-      "note": "One photo; text says both manual and automatic."
+      "note": "Aftermarket seconds hand."
     },
     {
       "id": "876220",
@@ -982,28 +1123,44 @@
       "note": "Duplicate caliber (6139)."
     },
     {
-      "id": "27787504",
-      "title": "IWC R1214, cal. 401 (early–mid 1960s)",
-      "url": "https://www.dba.dk/recommerce/forsale/item/27787504",
-      "price": 7470,
+      "id": "27929786",
+      "title": "Seiko 6139-6012 'Bruce Lee', blue dial (1971)",
+      "url": "https://www.dba.dk/recommerce/forsale/item/27929786",
+      "price": 4500,
       "score": 57.5,
-      "note": "Fine manual-wind IWC, serviced, but no milestone. Catawiki auction, one photo."
+      "note": "New. Duplicate caliber (6139), scored like the Helmet; original Seiko bracelet."
     },
     {
-      "id": "23201781",
-      "title": "Zenith Chronomaster Original 03.2040.4061/69.C496",
-      "url": "https://www.dba.dk/recommerce/forsale/item/23201781",
-      "price": 37500,
+      "id": "27929820",
+      "title": "Seiko 6139-6012 'Bruce Lee', black dial (1975)",
+      "url": "https://www.dba.dk/recommerce/forsale/item/27929820",
+      "price": 4500,
+      "score": 57.5,
+      "note": "New. Duplicate caliber (6139); original Seiko bracelet."
+    },
+    {
+      "id": "27928565",
+      "title": "Seiko 6139-6012 'Yellow Bruce Lee' (1971)",
+      "url": "https://www.dba.dk/recommerce/forsale/item/27928565",
+      "price": 4250,
+      "score": 57.5,
+      "note": "New. Duplicate caliber (6139); patina and aftermarket bracelet."
+    },
+    {
+      "id": "22920775",
+      "title": "Rolex Milgauss 116400, unworn (2008)",
+      "url": "https://www.dba.dk/recommerce/forsale/item/22920775",
+      "price": 68000,
       "score": 56.875,
-      "note": "Modern reissue, not a 1969 watch as the title suggests."
+      "note": "New. Modern revival; doesn't inherit the 1956 original's history, and unworn condition adds no points."
     },
     {
-      "id": "27612415",
-      "title": "Tissot Navigator T12 'UFO' world timer 44596",
-      "url": "https://www.dba.dk/recommerce/forsale/item/27612415",
-      "price": 9711,
+      "id": "27883143",
+      "title": "Zodiac automatic 'UFO' (1970s)",
+      "url": "https://www.dba.dk/recommerce/forsale/item/27883143",
+      "price": 6800,
       "score": 55.625,
-      "note": "One photo, auction dealer."
+      "note": "New. Caliber not stated – a 36,000 vph movement would lift it. Not worn since about 1972."
     },
     {
       "id": "26607360",
@@ -1022,5 +1179,5 @@
       "note": "Green dial; alarm works, one crown is stiff."
     }
   ],
-  "rejected": "Most of ~600 listings were already seen at an unchanged price; ~160 new were wall clocks, modern kits, fashion/smart watches and modern luxury below 60; opened and below 55: GP '1966' (2021 model), 90s Zodiac quartz diver, modern Certina DS Action."
+  "rejected": "About 800 of ~830 listings not opened: most already seen at an unchanged price, the rest wall clocks, modern Certina kits, fashion/smart watches and modern luxury. Opened and too low or unidentifiable: Omega Constellation Quartz 1977, Glashütte Original Navigator, a 90s Zenith quartz chronograph and two Omegas."
 }
