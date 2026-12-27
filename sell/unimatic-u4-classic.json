@@ -1,0 +1,47 @@
+{
+  "id": "unimatic-u4-classic",
+  "versions": [
+    {
+      "n": 1,
+      "source": "claude",
+      "saved": "2026-12-27T15:31:48Z",
+      "id": "unimatic-u4-classic",
+      "created": "2026-12-27",
+      "headline": "Unimatic U4 Classic 2022, italiensk toolwatch, automatisk, 300 m",
+      "body": "Råt, rent og umiskendeligt italiensk: Unimatic U4 Classic er et toolwatch skåret helt ind til benet. Bred, børstet bezel, dybsort skive uden dato og store cremefarvede markeringer, der aflæses på et øjeblik. Til dig, der vil have microbrand-design, du sjældent møder på andres håndled.\n\nUnimatic blev grundlagt i 2015 af Giovanni Moro og Simone Nunziato i Milano og er kendt for sin minimalistiske fortolkning af klassiske dykkerure.\n\nDetaljer & specifikationer:\n* Urværk: Automatisk, kaliber NH35A\n* Skive: Sort, uden dato, mærket 300m=1000ft og Made in Italy\n* Kasse: Børstet, stålfarvet, med kronebeskyttere\n* Bezel: Glat og børstet, uden skala\n* År: 2022\n\nMål:\n* Kassestørrelse: 40 mm\n* Tykkelse: 14 mm\n* Rembredde: 22 mm\n\nStand: Brugt, men fremstår pæn på billedet, og der er ikke noteret fejl. På bezelen anes et lille, svagt rundt mærke mellem kl. 4 og 5. Servicehistorik og aktuel vandtæthed er ikke oplyst, så få uret kontrolleret før dykning.\n\nPasser til den afslappede, minimalistiske stil og er et karakterfuldt alternativ til de klassiske Explorer- og Submariner-inspirerede ure.\n\nSendes forsikret eller kan afhentes efter aftale.",
+      "price": {
+        "ask": 3000,
+        "low": 2200,
+        "high": 3500,
+        "confidence": "low",
+        "reasoning": "Der er ingen Unimatic til salg på DBA lige nu, så prisen er et skøn ud fra andre automatiske mikromærke-dykkerure (3.000-3.500 kr.) og ure med samme NH35-værk (typisk 1.500-1.800 kr.). Unimatic er et mere kendt mærke end NH35-ombygningerne, men æske, papirer og service er ikke oplyst, og derfor er spændet bredt."
+      },
+      "comparables": [
+        {
+          "title": "Akhelios Automatic Ur",
+          "price": 3000,
+          "url": "https://www.dba.dk/recommerce/forsale/item/27276452"
+        },
+        {
+          "title": "H2O Helberg CH-8",
+          "price": 3500,
+          "url": "https://www.dba.dk/recommerce/forsale/item/12299027"
+        },
+        {
+          "title": "SEIKO MOD – Diver 41mm, automatisk (NH35)",
+          "price": 1800,
+          "url": "https://www.dba.dk/recommerce/forsale/item/25217412"
+        },
+        {
+          "title": "BLWRX automatisk ur med Seiko NH35",
+          "price": 1495,
+          "url": "https://www.dba.dk/recommerce/forsale/item/19731874"
+        }
+      ],
+      "category": "Ure",
+      "images": [
+        "media/2024/01/20240107_111456.jpg"
+      ]
+    }
+  ]
+}
