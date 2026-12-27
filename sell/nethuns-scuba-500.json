@@ -1,0 +1,52 @@
+{
+  "id": "nethuns-scuba-500",
+  "versions": [
+    {
+      "n": 1,
+      "source": "claude",
+      "saved": "2026-12-27T14:54:10Z",
+      "id": "nethuns-scuba-500",
+      "created": "2026-12-27",
+      "headline": "Nethuns Scuba 500 SS514B – 500 m automatisk dykkerur, blå skive",
+      "body": "Et kompromisløst dykkerur til dig, der synes, 200 meter er for lidt! Nethuns Scuba 500 er bygget til 500 meter og har en dybblå skive, der lever op, når lyset rammer den. Oplagt for microbrand-samlere, der vil have noget, man sjældent møder på DBA.\n\nNethuns er opkaldt efter etruskernes vandgud. Indeni sidder Seikos NH35, et udbredt og gennemprøvet automatværk.\n\nDetaljer & specifikationer:\n* Urværk: Automatisk, kaliber NH35 med dato\n* Model: Scuba 500, ref. SS514B\n* Skive: Blå med store, lyse markeringer\n* Kasse: Børstet og stålfarvet\n* Bezel: Sort med 60-minutters skala\n* Glas: Hvælvet\n* Vandtæthed: 500 m ifølge skiven\n* År: 2020'erne\n\nMål:\n* Kassestørrelse: 41 mm\n* Tykkelse: 15 mm\n* Rembredde: 22 mm\n\nMedfølger:\n* Original æske\n\nStand: Brugt, se billedet. Servicehistorik er ikke oplyst, og jeg har ingen oplysninger om en nyere tæthedstest, så få uret testet, før det bruges i vand.\n\nPasser til dig, der kan lide kraftige toolwatches med vintagepræg. Et karakterfuldt alternativ til dykkerure fra San Martin og Borealis.\n\nSendes forsikret eller kan afhentes efter aftale.",
+      "price": {
+        "ask": 2500,
+        "low": 1800,
+        "high": 3000,
+        "confidence": "medium",
+        "reasoning": "Der er kun to andre Nethuns-annoncer på DBA: en Scuba 500 i bronze til 4.500 kr. og en limiteret Lava II til 3.000 kr., begge mere eksklusive udgaver end denne. Andre ure med NH35-værk står til 1.150-2.000 kr., så prisen er sat midt imellem; original æske trækker op, ukendt servicehistorik lidt ned. Tallene er udbudspriser, ikke faktiske salgspriser."
+      },
+      "comparables": [
+        {
+          "title": "Herreur NETHUNS og BOREALIS (Scuba 500 SB541 i bronze)",
+          "price": 4500,
+          "url": "https://www.dba.dk/recommerce/forsale/item/4942594"
+        },
+        {
+          "title": "Nethuns herreur (Lava II Power Reserve Limited Edition)",
+          "price": 3000,
+          "url": "https://www.dba.dk/recommerce/forsale/item/22885271"
+        },
+        {
+          "title": "SEIKO MOD – Diver 41mm, automatisk (NH35)",
+          "price": 1800,
+          "url": "https://www.dba.dk/recommerce/forsale/item/25217412"
+        },
+        {
+          "title": "San Martin SN0133 NH35",
+          "price": 1799,
+          "url": "https://www.dba.dk/recommerce/forsale/item/22450046"
+        },
+        {
+          "title": "BLWRX automatisk ur med Seiko NH35",
+          "price": 1495,
+          "url": "https://www.dba.dk/recommerce/forsale/item/19731874"
+        }
+      ],
+      "category": "Ure",
+      "images": [
+        "media/2022/08/F6B9D756-13FE-4E11-8B93-960523EB26D6.jpeg"
+      ]
+    }
+  ]
+}
