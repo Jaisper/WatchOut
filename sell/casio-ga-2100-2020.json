@@ -1,0 +1,52 @@
+{
+  "id": "casio-ga-2100-2020",
+  "versions": [
+    {
+      "n": 1,
+      "source": "claude",
+      "saved": "2026-12-27T15:30:14Z",
+      "id": "casio-ga-2100-2020",
+      "created": "2026-12-27",
+      "headline": "Casio G-Shock GA-2100 \"CasiOak\" 2020 – sort metalkasse og lænke",
+      "body": "Den ikoniske \"CasiOak\" i fuld metaldragt: Casio G-Shock GA-2100 fra 2020, ombygget med sort, børstet metalkasse og integreret metallænke. Du får det ottekantede luksussportsur-look med synlige skruer og blanke kanter – og G-Shocks praktiske hverdagsteknik indeni.\n\nGA-2100 kom i 2019 og blev hurtigt et moderne designhit. Tilnavnet \"CasiOak\" skyldes den ottekantede krans, der leder tanken hen på Audemars Piguets Royal Oak.\n\nDetaljer & specifikationer:\n* Urværk: Quartz med analog og digital visning\n* Funktioner: Ugedagsviser, verdenstid og alarm\n* Skive: Sort med grå timemarkeringer, orange G-Shock-logo og mørkt digitaldisplay\n* Kasse: Sort, børstet metal (ombygning)\n* Bezel: Ottekantet med sølvfarvede skruer\n* Lænke: Sort, integreret metallænke\n* År: 2020\n\nStand: Pæn, brugt stand med små brugsspor, bl.a. et mærke på et af lænkens led. Bemærk, at kasse og lænke ikke er Casios originale i resin. Skiven er mærket WR 20BAR, men vandtætheden efter ombygningen er ikke oplyst.\n\nPasser til dig, der vil have et markant sportsur med integreret lænke – et charmerende alternativ til Casios egen GM-2100.\n\nSendes forsikret eller kan afhentes efter aftale.",
+      "price": {
+        "ask": 800,
+        "low": 500,
+        "high": 1000,
+        "confidence": "medium",
+        "reasoning": "Almindelige GA-2100/GA-2110 står til 400-700 kr. på DBA, mens to eksemplarer med metalkasse udbydes til 1.200-1.295 kr., begge med originale eller ekstra dele. Dette ur er ombygget til metal, men uden oplyste originaldele, æske eller papirer, så prisen ligger imellem. Tallene er udbudspriser, ikke faktiske salgspriser."
+      },
+      "comparables": [
+        {
+          "title": "Casio G-Shock GA-2110ET CasiOak – Full Metal Mod + originale dele",
+          "price": 1295,
+          "url": "https://www.dba.dk/recommerce/forsale/item/24312777"
+        },
+        {
+          "title": "Herreur, CASIO",
+          "price": 1200,
+          "url": "https://www.dba.dk/recommerce/forsale/item/6132485"
+        },
+        {
+          "title": "Casio G-Shock Casi-oak",
+          "price": 700,
+          "url": "https://www.dba.dk/recommerce/forsale/item/27791718"
+        },
+        {
+          "title": "Casio G-Shock",
+          "price": 650,
+          "url": "https://www.dba.dk/recommerce/forsale/item/27786057"
+        },
+        {
+          "title": "Sort Casio G-Shock GA-2100 sort analog-digitalt ur 20 bar",
+          "price": 400,
+          "url": "https://www.dba.dk/recommerce/forsale/item/27778647"
+        }
+      ],
+      "category": "Ure",
+      "images": [
+        "media/2022/09/20220917_110857.jpg"
+      ]
+    }
+  ]
+}
