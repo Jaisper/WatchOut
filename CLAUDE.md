@@ -37,17 +37,20 @@ Watch Out – en privat ursamling som statisk site. Indhold som data i `content/
 - `hunt/` – DBA-jægeren (specs/008): `searches.yaml` (søgeprofiler), `reports/`, `results.json` (vises på sitet) og `seen.json`;
   kommandoen er `/dba-hunt` (kræver dba-mcp). Kan startes fra sitet (Library › Buying & DBA hunt, specs/009) via
   `.github/workflows/dba-hunt.yml`, som committer `hunt/` til `main` ("DBA-jagt … (via sitet)")
+- `sell/<id>.json` – DBA-annonceudkast (specs/014), skrevet af `/sell-watch` via `.github/workflows/dba-sell.yml`,
+  startet fra urets side (**Sell on DBA**). Sitet opretter aldrig selv annoncen på DBA
 - `media/` – billeder og PDF'er (alle skal bruges – testes)
 - `src/watchout/` – `content.py` (indlæsning + validering), `build.py` (statisk site), `cli.py`
 - `site/` – frontend: `index.html`, `app.css` (designsystem), `app.js` (router, visninger, palette), `manifest.webmanifest`,
   `sw.js` og `icon-*.png` (installérbar app med Install-knap, specs/013), `favicon.svg` og
   `apple-touch-icon.png` (logoet øverst til venstre),
   `add.js` (tilføj/redigér ur: formular, billedskalering, commit via GitHub API – indlæses kun på `#/add` og `#/edit`),
-  `hunt.js` (start DBA-jagten og følg kørslen – kun for ejeren)
+  `hunt.js` (start DBA-jagten og følg kørslen – kun for ejeren),
+  `sell.js` (Sell on DBA, `#/sell/<id>`, specs/014 – kun for ejeren)
 - `scripts/import_wordpress.py` – engangsmigrering (specs/001); `scripts/add_photo.py` – nyt billede
 - `tests/` – indhold og build
-- `.github/workflows/` – `ci.yml` (validate + tests på PR), `pages.yml` (build + deploy fra `main`), `dba-hunt.yml` (specs/009)
-  og `claude-rating.yml` (specs/010)
+- `.github/workflows/` – `ci.yml` (validate + tests på PR), `pages.yml` (build + deploy fra `main`), `dba-hunt.yml` (specs/009),
+  `claude-rating.yml` (specs/010) og `dba-sell.yml` (specs/014)
 
 ## Kommandoer
 ```bash

@@ -1,4 +1,5 @@
-"""Kommandolinje: `watchout validate`, `watchout build [--out _site]`, `watchout serve`, `watchout unrated`, `watchout rerank`."""
+"""Kommandolinje: `watchout validate`, `watchout build [--out _site]`, `watchout serve`, `watchout unrated`, `watchout rerank`,
+`watchout check-sale <fil>`."""
 from __future__ import annotations
 
 import argparse
@@ -8,6 +9,7 @@ from pathlib import Path
 
 from . import content as C
 from . import rating as R
+from . import sell as S
 from .build import build
 
 
@@ -23,8 +25,17 @@ def main(argv: list[str] | None = None) -> int:
     r = sub.add_parser("rerank", help="Genberegn score og rang i claude-rating.yaml (specs/010)")
     r.add_argument("--note", help="Linje til filens historik-kommentar")
     sub.add_parser("unrated", help="Vis ure uden Claude-rating (specs/010)")
+    cs = sub.add_parser("check-sale", help="Tjek et DBA-annonceudkast sell/<id>.json (specs/014)")
+    cs.add_argument("file")
     a = ap.parse_args(argv)
 
+    if a.cmd == "check-sale":
+        c = C.load()
+        errs = S.check_file(Path(a.file), {w["id"] for w in c.watches}, c.root)
+        for e in errs:
+            print(e)
+        print("OK" if not errs else f"{len(errs)} fejl")
+        return 1 if errs else 0
     if a.cmd == "unrated":
         print("\n".join(R.unrated(C.load())))
         return 0

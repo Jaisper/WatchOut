@@ -112,6 +112,7 @@ const ROUTES = {
   library: renderLibrary,
   add: renderAddRoute,
   edit: renderEditRoute,
+  sell: renderSellRoute,
   knowledge: () => location.replace("#/library"), // gamle menupunkter (før specs/003)
   links: () => location.replace("#/library/buying"),
   archive: renderArchive,
@@ -430,7 +431,7 @@ async function renderWatch([id]) {
       <aside class="side">
         <div class="titleblock">
           <div class="row"><span class="spacer"></span>
-            ${editButton(w.id)}
+            ${editButton(w.id)}${OWNER() ? html`<a class="btn btn-sm editbtn" href="#/sell/${w.id}" title="Write a DBA ad for this watch">Sell on DBA</a>` : ""}
             <div class="pager">
               <a class="btn btn-sm btn-ghost" ${prev ? raw(`href="#/w/${esc(prev)}"`) : raw('aria-disabled="true"')} title="Previous (←)">←</a>
               <a class="btn btn-sm btn-ghost" ${next ? raw(`href="#/w/${esc(next)}"`) : raw('aria-disabled="true"')} title="Next (→)">→</a>
@@ -630,6 +631,13 @@ const editorCtx = () => ({ html, raw, set, main, $, $$, state, toast, ratingBadg
 
 async function renderAddRoute() {
   (await loadAdd()).renderAdd(editorCtx());
+}
+
+// Sælg på DBA (specs/014) – kun for ejeren
+async function renderSellRoute([id]) {
+  if (!id || !OWNER()) return renderNotFound();
+  const [add, sell] = await Promise.all([loadAdd(), import(`./sell.js?v=${BUILD}`)]);
+  await sell.renderSell({ ...editorCtx(), add, img }, id);
 }
 
 async function renderEditRoute([slug]) {
@@ -1042,7 +1050,7 @@ $(".navtoggle").addEventListener("click", (e) => {
 // med ny adresse, så Safaris cache ikke kan servere den gamle side. Aldrig midt i en formular (#/add, #/edit).
 let lastCheck = 0;
 async function checkForUpdate() {
-  if (BUILD === "dev" || Date.now() - lastCheck < 30000 || /^#\/(add|edit)/.test(location.hash)) return;
+  if (BUILD === "dev" || Date.now() - lastCheck < 30000 || /^#\/(add|edit|sell)/.test(location.hash)) return;
   lastCheck = Date.now();
   try {
     const h = await (await fetch(`./?live=${Date.now()}`, { cache: "no-store" })).text();
@@ -1066,7 +1074,7 @@ if (standalone) {
   document.body.append(ind);
   let y0 = null, dy = 0;
   addEventListener("touchstart", (e) => {
-    y0 = scrollY <= 0 && !document.querySelector(".overlay") && !/^#\/(add|edit)/.test(location.hash) ? e.touches[0].clientY : null;
+    y0 = scrollY <= 0 && !document.querySelector(".overlay") && !/^#\/(add|edit|sell)/.test(location.hash) ? e.touches[0].clientY : null;
     dy = 0;
   }, { passive: true });
   addEventListener("touchmove", (e) => {

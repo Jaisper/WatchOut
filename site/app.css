@@ -55,6 +55,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 80px; }
+[hidden] { display: none !important; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; }
 a { color: var(--primary); text-underline-offset: 2px; }
 a:hover { color: var(--accent-ink); }
@@ -629,3 +630,29 @@ table.grid td img { width: 44px; height: 44px; border-radius: 8px; object-fit: c
 .ptr.ready { background: var(--accent); color: #fff; }
 .ptr.spin { animation: ptrspin .8s linear infinite; }
 @keyframes ptrspin { from { transform: translate(-50%, 62px) rotate(0); } to { transform: translate(-50%, 62px) rotate(360deg); } }
+
+/* ------------------------------------------------------------------ sælg på DBA (specs/014) */
+.sellhead p { max-width: 70ch; margin: 6px 0 16px; }
+.sellctl { padding: 14px 18px; margin-bottom: 18px; display: grid; gap: 10px; }
+.sellgrid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr); gap: 18px; align-items: start; }
+.sellad { padding-bottom: 16px; }
+.sellad > .field, .sellad > .row { padding: 14px 20px 0; }
+.sellad input, .sellad textarea { font: inherit; font-size: 15px; width: 100%; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--surface); color: var(--ink); box-sizing: border-box; }
+.sellad textarea { line-height: 1.55; resize: vertical; }
+.sellad input:focus, .sellad textarea:focus { outline: 2px solid var(--focus); outline-offset: 1px; border-color: transparent; }
+.copyrow { display: flex; gap: 8px; align-items: center; }
+.sellside { display: grid; gap: 18px; }
+.sellprice { padding: 16px 20px; display: grid; gap: 6px; justify-items: start; }
+.sellprice .price { font-family: var(--serif, inherit); font-size: 34px; font-weight: 700; color: var(--accent-ink); }
+.sellprice p { margin: 4px 0; }
+.sellprice .comps { display: grid; width: 100%; margin-top: 8px; border-top: 1px solid var(--line); padding-top: 8px; }
+.sellprice .comps .lrow { border-right: 0; padding: 8px 0; margin: 0; }
+.sellphotos { padding-bottom: 14px; }
+.sphotos { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 8px; padding: 14px 20px 10px; }
+.sphotos a { aspect-ratio: 1; border-radius: 9px; overflow: hidden; background: var(--surface-2); display: block; }
+.sphotos img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sellphotos > .btn, .sellphotos > p { margin: 0 20px; }
+.sellphotos > p { margin-top: 8px; }
+.sellsteps { padding: 12px 20px; }
+.sellsteps ol { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+@media (max-width: 900px) { .sellgrid { grid-template-columns: 1fr; } }
