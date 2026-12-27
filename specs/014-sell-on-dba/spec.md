@@ -32,3 +32,5 @@ automatiseret oprettelse via en bot er i strid med DBA's vilkår (jf. specs/008 
 - R6 Udkastet gemmes i `sell/<id>.json` i repoet; jobbet må kun ændre den fil.
 - R7 Kun på forespørgsel – ingen tidsplan (DBA's vilkår).
 - R8 Overskrift højst 70 tegn.
+- R9 Brødteksten er kort og koncis (ca. 120–200 ord): salgsargumenter til det relevante publikum, så fakta i
+  punktlister (Detaljer & specifikationer, Mål, Medfølger), stand og en linje om stil/alternativer (samlerens ønske 2026-12-27).
