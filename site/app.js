@@ -637,7 +637,7 @@ async function renderAddRoute() {
 async function renderSellRoute([id]) {
   if (!id || !OWNER()) return renderNotFound();
   const [add, sell] = await Promise.all([loadAdd(), import(`./sell.js?v=${BUILD}`)]);
-  await sell.renderSell({ ...editorCtx(), add, img }, id);
+  await sell.renderSell({ ...editorCtx(), add, img, openLightbox }, id);
 }
 
 async function renderEditRoute([slug]) {

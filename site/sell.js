@@ -114,9 +114,9 @@ async function showDraft(pick) {
         </section>
         <section class="card sellphotos">
           <div class="card-head"><h2>Photos</h2><span class="spacer"></span><span class="muted small">${imgs.length}</span></div>
-          <div class="sphotos">${imgs.map((src, n) => html`<a href="${src}" target="_blank" rel="noopener" download title="Photo ${n + 1}">${ctx.img(src, `Photo ${n + 1}`)}</a>`)}</div>
+          <div class="sphotos">${imgs.map((src, n) => html`<button type="button" class="sphoto" data-photo="${n}" title="Photo ${n + 1}">${ctx.img(src, `Photo ${n + 1}`)}</button>`)}</div>
           <button class="btn btn-sm" id="ssave" type="button" hidden>Save photos</button>
-          <p class="small muted" id="sphint">Tap a photo to open it full size, then save it.</p>
+          <p class="small muted" id="sphint">Tap a photo to see it full size – then touch and hold it and choose “Save to Photos”.</p>
         </section>
         <section class="card sellsteps"><ol class="small">
           <li>Copy the headline and the text.</li><li>Save the photos.</li>
@@ -139,6 +139,8 @@ async function showDraft(pick) {
   };
   box.onclick = (e) => {
     if (e.target.closest("#sstore")) return saveVersion();
+    const ph = e.target.closest("[data-photo]");
+    if (ph) return ctx.openLightbox(imgs, Number(ph.dataset.photo), "Photo for the ad");
     const b = e.target.closest("[data-copy]");
     if (!b) return;
     const v = (id) => $(`#${id}`, el).value;
