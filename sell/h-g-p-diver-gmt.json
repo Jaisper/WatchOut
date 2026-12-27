@@ -1,0 +1,57 @@
+{
+  "id": "h-g-p-diver-gmt",
+  "versions": [
+    {
+      "n": 1,
+      "source": "claude",
+      "saved": "2026-12-27T14:32:35Z",
+      "id": "h-g-p-diver-gmt",
+      "created": "2026-12-27",
+      "headline": "H.G.P Diver GMT (2023) – fransk dykkerur, Monnin-kasse og NH34",
+      "body": "Fransk dykkercharme med Pepsi-krans, varme cremefarvede markeringer og en rød GMT-viser, der lyser op på den sorte skive. H.G.P Diver GMT har looket fra et vintage-dykkerur, men er fra 2023 og har et moderne automatisk GMT-værk. Et oplagt fund til dig, der vil have noget andet end de sædvanlige Pepsi-ure.\n\nKassen er af Monnin-typen, opkaldt efter den franske kasseproducent, der blandt andet stod bag Heuers første dykkerure.\n\nDetaljer & specifikationer:\n* Urværk: Automatisk NH34 med GMT-viser, der kan stilles uafhængigt\n* Skive: Sort med cremefarvede markeringer og dato ved 3\n* Kasse: Monnin-type, Made in France\n* Bezel: Blå og rød med 24-timersskala\n* Skivetekst: 200 metres\n* År: 2023\n\nMål:\n* Kassestørrelse: 40 mm\n* Tykkelse: 13 mm\n* Rembredde: 20 mm\n\nStand: Brugt, men fremstår pænt på billedet, som kun viser forsiden. Ingen kendte fejl noteret. Service, æske og papirer er ikke oplyst, og uret bør tæthedstestes, før det bruges i vand.\n\nPasser til dig, der er til klassiske toolwatches – et charmerende fransk alternativ til Seiko 5 GMT og San Martins Pepsi-modeller.\n\nSendes forsikret eller kan afhentes efter aftale.",
+      "price": {
+        "ask": 2200,
+        "low": 1700,
+        "high": 2500,
+        "confidence": "medium",
+        "reasoning": "Der er ingen H.G.P-ure med pris på DBA, så prisen bygger på seks GMT-ure fra San Martin og Seiko til 1.650-2.695 kr. Den er sat på niveau med et San Martin Pepsi med samme NH34-værk til 2.200 kr.; det er som nyt og har æske og papirer, men H.G.P er mere usædvanligt og lavet i Frankrig. Tallene er udbudspriser, ikke faktiske salgspriser."
+      },
+      "comparables": [
+        {
+          "title": "San Martin Pepsi gmt vintage sn0116",
+          "price": 2200,
+          "url": "https://www.dba.dk/recommerce/forsale/item/25913098"
+        },
+        {
+          "title": "San Martin GMT SN0005B2 Pepsi",
+          "price": 2600,
+          "url": "https://www.dba.dk/recommerce/forsale/item/25017069"
+        },
+        {
+          "title": "San Martin GMT Pepsi Homage – SN015-G-GMT V2",
+          "price": 2695,
+          "url": "https://www.dba.dk/recommerce/forsale/item/26129411"
+        },
+        {
+          "title": "Seiko 5 GMT SSK005K1",
+          "price": 2299,
+          "url": "https://www.dba.dk/recommerce/forsale/item/21540714"
+        },
+        {
+          "title": "Seiko SSK001 GMT it",
+          "price": 2000,
+          "url": "https://www.dba.dk/recommerce/forsale/item/27313840"
+        },
+        {
+          "title": "Seiko automatisk GMT-ur",
+          "price": 1650,
+          "url": "https://www.dba.dk/recommerce/forsale/item/27896279"
+        }
+      ],
+      "category": "Ure",
+      "images": [
+        "media/2024/09/IMG_1265.jpeg"
+      ]
+    }
+  ]
+}
