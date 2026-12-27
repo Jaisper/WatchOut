@@ -74,6 +74,43 @@
       "images": [
         "media/2022/08/ADA37BD4-5CEB-4C42-A4AC-DF389A0DD1D1.jpeg"
       ]
+    },
+    {
+      "n": 3,
+      "source": "claude",
+      "saved": "2026-12-27T13:37:05Z",
+      "id": "proxima-mm300-homage",
+      "created": "2026-12-27",
+      "headline": "Proxima MM300 homage – automatisk dykkerur i sort PVD med æske",
+      "body": "Dykkerur møder cockpit! Denne helsorte Proxima har den kraftige MM300-kasse, men bytter den klassiske dykkerskive ud med store minuttal, trekantet timeviser og et lille fly over klokken 6. Et oplagt køb for homage-fans, der vil have noget, de færreste andre har på armen.\n\nForbilledet er Seiko Marinemaster 300, kaldet MM300, et af Seikos mest respekterede dykkerure. Værket kommer fra Seikos udbredte NH-serie.\n\nDetaljer & specifikationer:\n* Urværk: Automatisk, kaliber NH38 (uden dato)\n* Skive: Mørk med cremefarvede tal og rød spids på sekundviseren\n* Kasse: Sort PVD, krone ved klokken 4\n* Bezel: Keramisk\n* År: 2020'erne\n\nMål:\n* Kassestørrelse: 44 mm\n* Tykkelse: 15 mm\n* Rembredde: 20 mm\n\nMedfølger:\n* Original æske\n* Original rem\n\nStand: Brugt, se billedet. Servicehistorik og vandtæthed er ikke oplyst, så få uret tæthedstestet, før det kommer i vand. Uret er en homage og ikke et Seiko-ur.\n\nPasser til dig, der går med store, sorte toolwatches. Et charmerende alternativ til en Heimdallr eller et Seiko-mod.\n\nSendes forsikret eller kan afhentes efter aftale.",
+      "price": {
+        "ask": 950,
+        "low": 700,
+        "high": 1100,
+        "confidence": "medium",
+        "reasoning": "Der er ingen aktive DBA-annoncer på samme model, så prisen bygger på tre homage-dykkerure med det beslægtede NH35-værk til 750-1.799 kr. Den nærmeste, Heimdallr H11, står til 995 kr. som ny, så dette brugte ur med ukendt servicehistorik er sat lidt under, mens original æske og rem trækker op. Tallene er udbudspriser, ikke faktiske salgspriser."
+      },
+      "comparables": [
+        {
+          "title": "Heimdallr H11",
+          "price": 995,
+          "url": "https://www.dba.dk/recommerce/forsale/item/27189626"
+        },
+        {
+          "title": "Steeldive 1953",
+          "price": 750,
+          "url": "https://www.dba.dk/recommerce/forsale/item/23026013"
+        },
+        {
+          "title": "San Martin SN0133 NH35",
+          "price": 1799,
+          "url": "https://www.dba.dk/recommerce/forsale/item/22450046"
+        }
+      ],
+      "category": "Ure",
+      "images": [
+        "media/2022/08/ADA37BD4-5CEB-4C42-A4AC-DF389A0DD1D1.jpeg"
+      ]
     }
   ]
 }
