@@ -42,45 +42,72 @@ export async function renderSell(helpers, id) {
   resume();
 }
 
-// ------------------------------------------------------------------ udkastet
-async function loadDraft() {
+// ------------------------------------------------------------------ annoncen og dens versioner
+// sell/<id>.json = {id, versions: [...]}, ældste først. Claude lægger versioner til via workflowet;
+// samlerens rettelser gemmes her som en ny version (source: "edited") – ingen version overskrives.
+let ads = null, sha = null, cur = 0, dirty = false;
+
+const SRC = { claude: "Claude", edited: "edited by you" };
+const when = (iso) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
+const b64decode = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
+function b64encode(text) {
+  const bytes = new TextEncoder().encode(text);
+  let bin = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(bin);
+}
+
+async function loadAds() {
   try {
-    const txt = await ctx.add.gh(`/repos/${repo()}/contents/sell/${w.id}.json?ref=main&t=${Date.now()}`,
-      { raw: true, headers: { Accept: "application/vnd.github.raw+json" } });
-    return JSON.parse(txt);
+    const f = await ctx.add.gh(`/repos/${repo()}/contents/sell/${w.id}.json?ref=main&t=${Date.now()}`);
+    const d = JSON.parse(b64decode(f.content));
+    // ældre format (ét udkast) vises som version 1
+    const v = d.versions ? d : { id: d.id, versions: [{ n: 1, source: "claude", saved: `${d.created}T12:00:00Z`, ...d }] };
+    return { ads: v, sha: f.sha };
   } catch (e) {
-    if (e.status === 404) return null;
+    if (e.status === 404) return { ads: null, sha: null };
     throw e;
   }
 }
 
-async function showDraft() {
+async function showDraft(pick) {
   const { html, set, $ } = ctx;
   const box = $("#sdraft", el);
-  let d;
-  try { d = await loadDraft(); } catch (e) { set(box, html`<p class="err">${e.message}</p>`); return; }
-  $("#swrite", el).textContent = d ? "Write it again" : "Write the ad";
-  if (!d) { set(box, html`<div class="card empty"><h2>No ad yet</h2><p class="muted">Press <b>Write the ad</b> – it takes a few minutes on GitHub.</p></div>`); return; }
+  try { ({ ads, sha } = await loadAds()); } catch (e) { set(box, html`<p class="err">${e.message}</p>`); return; }
+  $("#swrite", el).textContent = ads ? "Write a new version" : "Write the ad";
+  if (!ads) { set(box, html`<div class="card empty"><h2>No ad yet</h2><p class="muted">Press <b>Write the ad</b> – it takes a few minutes on GitHub.</p></div>`); return; }
+  const vs = ads.versions;
+  cur = Math.min(Math.max(1, pick || vs.length), vs.length);
+  const d = vs[cur - 1];
+  dirty = false;
   const imgs = d.images?.length ? d.images : (w.images.length ? w.images : [w.image].filter(Boolean));
   const p = d.price;
   set(box, html`
     <div class="sellgrid">
       <section class="card sellad">
-        <div class="card-head"><h2>The ad</h2><span class="spacer"></span><span class="muted small">Written ${d.created} · in Danish · you can edit before copying</span></div>
+        <div class="card-head"><h2>The ad</h2><span class="spacer"></span>
+          ${vs.length > 1 ? html`<label class="small muted">Version <select id="sver" class="select">${[...vs].reverse().map((v) =>
+            html`<option value="${v.n}" ${v.n === cur ? "selected" : ""}>v${v.n} · ${SRC[v.source] || v.source} · ${when(v.saved)}${v.n === vs.length ? " (latest)" : ""}</option>`)}</select></label>`
+            : html`<span class="muted small">v1 · ${SRC[d.source] || d.source} · ${when(d.saved)}</span>`}</div>
+        <p class="small muted sellnote">In Danish. Edit anything below and press <b>Save as new version</b> – earlier versions are kept.</p>
         <label class="field"><span>Headline <em class="muted" id="hlen"></em></span>
           <div class="copyrow"><input id="shead" value="${d.headline}" maxlength="70"><button class="btn btn-sm" data-copy="shead" type="button">Copy</button></div></label>
         <label class="field"><span>Text</span>
-          <textarea id="sbody" rows="16">${d.body}</textarea></label>
+          <textarea id="sbody" rows="18">${d.body}</textarea></label>
+        <label class="field sask"><span>Your price <em class="muted">(kr.)</em></span>
+          <div class="copyrow"><input id="sask" inputmode="numeric" value="${d.ask ?? p.ask}" maxlength="7"><button class="btn btn-sm" data-copy="sask" type="button">Copy</button></div></label>
         <div class="row"><button class="btn btn-sm" data-copy="sbody" type="button">Copy text</button>
-          <button class="btn btn-sm btn-ghost" data-copy="all" type="button">Copy headline + text</button></div>
+          <button class="btn btn-sm btn-ghost" data-copy="all" type="button">Copy headline + text</button>
+          <span class="spacer"></span>
+          <button class="btn btn-sm btn-primary" id="sstore" type="button" disabled>Save as new version</button></div>
+        <p class="small hstatus" id="sstorestatus" role="status" aria-live="polite"></p>
       </section>
       <aside class="sellside">
         <section class="card sellprice">
-          <div class="muted small eyebrowish">Suggested price</div>
+          <div class="muted small eyebrowish">Claude's price suggestion</div>
           <div class="price">${kr(p.ask)}</div>
           <div class="muted small">Realistic range ${kr(p.low)} – ${kr(p.high)} · ${CONF[p.confidence] || p.confidence}</div>
           <p class="small">${p.reasoning}</p>
-          <button class="btn btn-sm" data-copytext="${p.ask}" type="button">Copy price</button>
           ${d.comparables?.length ? html`<div class="comps"><div class="muted small">Based on</div>
             ${d.comparables.map((c) => html`<a class="lrow" href="${c.url}" target="_blank" rel="noopener"><b>${c.title} ↗</b>
               <span class="small muted">${c.price ? kr(c.price) : "no price"}</span></a>`)}</div>` : ""}
@@ -94,21 +121,66 @@ async function showDraft() {
         <section class="card sellsteps"><ol class="small">
           <li>Copy the headline and the text.</li><li>Save the photos.</li>
           <li><a href="${DBA_CREATE}" target="_blank" rel="noopener">Open DBA ↗</a>, choose category <b>Ure</b>, paste and add the photos.</li>
-          <li>Set the price – suggestion ${kr(p.ask)}.</li></ol></section>
+          <li>Set the price.</li></ol></section>
       </aside>
     </div>`);
   const head = $("#shead", el);
   const len = () => ($("#hlen", el).textContent = `${head.value.length}/70`);
-  head.addEventListener("input", len);
   len();
-  box.addEventListener("click", (e) => {
-    const b = e.target.closest("[data-copy],[data-copytext]");
+  const store = $("#sstore", el);
+  box.oninput = (e) => {
+    if (e.target === head) len();
+    if (["shead", "sbody", "sask"].includes(e.target.id)) { dirty = true; store.disabled = false; }
+  };
+  box.onchange = (e) => {
+    if (e.target.id !== "sver") return;
+    if (dirty && !confirm("Discard your unsaved changes?")) { e.target.value = cur; return; }
+    showDraft(Number(e.target.value));
+  };
+  box.onclick = (e) => {
+    if (e.target.closest("#sstore")) return saveVersion();
+    const b = e.target.closest("[data-copy]");
     if (!b) return;
     const v = (id) => $(`#${id}`, el).value;
-    const text = b.dataset.copytext ?? (b.dataset.copy === "all" ? `${v("shead")}\n\n${v("sbody")}` : v(b.dataset.copy));
+    const text = b.dataset.copy === "all" ? `${v("shead")}\n\n${v("sbody")}` : v(b.dataset.copy);
     navigator.clipboard?.writeText(text).then(() => ctx.toast("Copied"), () => ctx.toast("Couldn't copy – select the text and copy it"));
-  });
+  };
   setupSave(imgs);
+}
+
+/** Gem de rettede felter som en ny version i sell/<id>.json (GitHub contents API, med sha mod samtidige ændringer). */
+async function saveVersion() {
+  const { $, html, set } = ctx;
+  const st = $("#sstorestatus", el);
+  const headline = $("#shead", el).value.trim();
+  const body = $("#sbody", el).value.replace(/\s+$/, "");
+  const ask = Number($("#sask", el).value.replace(/[.\s]/g, ""));
+  if (!headline || headline.length > 70) return set(st, html`<span class="err">The headline must be 1–70 characters.</span>`);
+  if (!body) return set(st, html`<span class="err">The text is empty.</span>`);
+  if (!Number.isInteger(ask) || ask <= 0) return set(st, html`<span class="err">The price must be a whole number of kroner.</span>`);
+  const store = $("#sstore", el);
+  store.disabled = true;
+  set(st, html`<span class="spin" aria-hidden="true"></span>Saving…`);
+  const base = ads.versions[cur - 1];
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const fresh = await loadAds(); // nyeste fil og sha – en Claude-version kan være kommet til imens
+      const all = fresh.ads || { id: w.id, versions: [] };
+      const now = new Date();
+      const v = { ...base, n: all.versions.length + 1, source: "edited", saved: now.toISOString().replace(/\.\d+Z$/, "Z"),
+        created: now.toISOString().slice(0, 10), headline, body, price: base.price, ask }; // din pris; Claudes forslag står urørt i price
+      const next = { id: w.id, versions: [...all.versions, v] };
+      await ctx.add.gh(`/repos/${repo()}/contents/sell/${w.id}.json`, { method: "PUT", body: JSON.stringify({
+        message: `DBA-annonce: ${w.id} v${v.n} – rettet (via sitet)`, branch: "main",
+        content: b64encode(JSON.stringify(next, null, 2) + "\n"), ...(fresh.sha ? { sha: fresh.sha } : {}) }) });
+      ctx.toast(`Saved as version ${v.n}`);
+      return showDraft(v.n);
+    } catch (e) {
+      if ((e.status === 409 || e.status === 422) && attempt < 2) continue; // filen ændret imens – prøv igen
+      store.disabled = false;
+      return set(st, html`<span class="err">${e.message}</span>`);
+    }
+  }
 }
 
 /** iPad/iPhone: delearket kan gemme billederne i Fotos i ét hug. */
@@ -152,6 +224,7 @@ function explain(e) {
 }
 
 async function start() {
+  if (dirty && !confirm("You have unsaved changes – save them first, or they will be lost when the new version arrives. Continue anyway?")) return;
   if (!confirm(`Let Claude write a DBA ad for ${w.brand} ${w.model}? It runs on GitHub for a few minutes and uses the Claude key saved in the repository.`)) return;
   status("Starting…");
   const since = new Date(Date.now() - 5000).toISOString();
@@ -193,7 +266,7 @@ async function poll() {
     }
     localStorage.removeItem(runKey());
     if (run.conclusion !== "success") return status(run.conclusion === "cancelled" ? "The job was cancelled." : "The job failed – open the run to see why.", run, false);
-    status("Done – here is the ad.", null, false);
+    status("Done – here is the new version.", null, false);
     await showDraft();
   } catch (e) { explain(e); }
 }

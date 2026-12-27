@@ -1,34 +1,79 @@
 {
   "id": "proxima-mm300-homage",
-  "created": "2026-12-27",
-  "headline": "Proxima MM300 homage – sort PVD, keramisk bezel, automatisk NH38",
-  "body": "Råt, sort og langt fra endnu en kedelig homage! Proxima kombinerer den markante MM300-kasse med en flyverinspireret skive med store minuttal, trekantet timeviser og en lille flysilhuet over klokken 6. Oplagt til dig, der vil have et automatisk dykkerur med attitude og personlighed.\n\nForbilledet er Seiko Marinemaster 300, et af Seikos mest kendte dykkerure. Værket er NH38 fra Seikos udbredte NH-serie, og uden dato står skiven ren og symmetrisk.\n\nDetaljer & specifikationer:\n* Urværk: Automatisk NH38 uden dato\n* Skive: Mørk med cremefarvede tal og flysilhuet\n* Kasse: Sort PVD\n* Bezel: Keramisk\n* År: 2020'erne\n\nMål:\n* Kassestørrelse: 44 mm\n* Tykkelse: 15 mm\n* Rembredde: 20 mm\n\nMedfølger:\n* Original æske\n* Original rem\n\nStand: Brugt. Servicehistorik og vandtæthed er ikke oplyst, så få uret tæthedstestet, før det bruges i vand. Uret er en homage fra Proxima og ikke et Seiko-ur.\n\nPasser til dig, der kan lide store, sorte toolwatches – et anderledes alternativ til homage-ure fra fx Heimdallr og San Martin.\n\nSendes forsikret eller kan afhentes efter aftale.",
-  "price": {
-    "ask": 950,
-    "low": 700,
-    "high": 1100,
-    "confidence": "medium",
-    "reasoning": "Der er ingen aktive DBA-annoncer på samme model, så prisen bygger på tre homage-dykkerure med det beslægtede NH35-værk til 750-1.799 kr. Den nærmeste, Heimdallr H11, står til 995 kr. som ny, så et brugt ur med ukendt servicehistorik bør ligge lidt under, mens original æske og rem trækker op. Tallene er udbudspriser, ikke faktiske salgspriser."
-  },
-  "comparables": [
+  "versions": [
     {
-      "title": "Heimdallr H11",
-      "price": 995,
-      "url": "https://www.dba.dk/recommerce/forsale/item/27189626"
+      "n": 1,
+      "source": "claude",
+      "saved": "2026-12-27T10:13:41Z",
+      "id": "proxima-mm300-homage",
+      "created": "2026-12-27",
+      "headline": "Proxima MM300 homage, sort PVD, automatisk NH38, original æske",
+      "body": "Helt i sort og med masser af karakter: Proxima MM300 homage er et markant dykkerur, der blander den klassiske japanske dykkerkasse med en skive i flyverstil. Store minuttal, en trekantet timeviser og en lille flysilhuet over klokken 6 gør det til noget andet end endnu en almindelig homage.\n\nForbilledet er Seiko Marinemaster 300, i daglig tale MM300, som er et af Seikos mest kendte dykkerure. Proxima har lånt formen og givet uret sit eget udtryk. Indeni sidder et NH38, et automatisk værk uden dato fra Seikos udbredte NH-serie. Det kan også trækkes op på kronen, og sekundviseren stopper, når uret stilles. Den manglende dato giver en ren og symmetrisk skive.\n\nDetaljer: Automatisk kaliber NH38. Kassen måler 44 mm i bredden og 15 mm i højden, og rembredden er 20 mm. Sort PVD-belægning og keramisk bezel. Mørk skive med cremefarvede tal og markeringer og rød spids på sekundviseren. Uret er fra 2020'erne. Original æske og rem medfølger.\n\nStand: Uret er brugt. Se billedet, og spørg gerne efter flere, hvis du vil se bestemte detaljer. Jeg har ingen oplysninger om service, og vandtætheden er ikke oplyst, så få den testet, før uret bruges i vand. For en god ordens skyld: Det er en homage fra Proxima og ikke et Seiko-ur. Med 44 mm og 15 mm i højden er det et stort ur, der fylder på armen.\n\nSendes forsikret eller kan afhentes efter aftale.",
+      "price": {
+        "ask": 950,
+        "low": 700,
+        "high": 1100,
+        "confidence": "medium",
+        "reasoning": "Ingen aktive DBA-annoncer på samme model, så prisen bygger på tre lignende homage-dykkerure med det beslægtede NH35-værk til 750-1.200 kr. Original æske og rem trækker op, mens brugt stand og ukendt servicehistorik trækker lidt ned. Tallene er udbudspriser, ikke faktiske salgspriser."
+      },
+      "comparables": [
+        {
+          "title": "Heimdallr H11",
+          "price": 995,
+          "url": "https://www.dba.dk/recommerce/forsale/item/27189626"
+        },
+        {
+          "title": "San Martin SN084-G Water Ghost",
+          "price": 1200,
+          "url": "https://www.dba.dk/recommerce/forsale/item/27489677"
+        },
+        {
+          "title": "Steeldive 1953",
+          "price": 750,
+          "url": "https://www.dba.dk/recommerce/forsale/item/23026013"
+        }
+      ],
+      "category": "Ure",
+      "images": [
+        "media/2022/08/ADA37BD4-5CEB-4C42-A4AC-DF389A0DD1D1.jpeg"
+      ]
     },
     {
-      "title": "Steeldive 1953",
-      "price": 750,
-      "url": "https://www.dba.dk/recommerce/forsale/item/23026013"
-    },
-    {
-      "title": "San Martin SN0133 NH35",
-      "price": 1799,
-      "url": "https://www.dba.dk/recommerce/forsale/item/22450046"
+      "n": 2,
+      "source": "claude",
+      "saved": "2026-12-27T11:06:46Z",
+      "id": "proxima-mm300-homage",
+      "created": "2026-12-27",
+      "headline": "Proxima MM300 homage – sort PVD, keramisk bezel, automatisk NH38",
+      "body": "Råt, sort og langt fra endnu en kedelig homage! Proxima kombinerer den markante MM300-kasse med en flyverinspireret skive med store minuttal, trekantet timeviser og en lille flysilhuet over klokken 6. Oplagt til dig, der vil have et automatisk dykkerur med attitude og personlighed.\n\nForbilledet er Seiko Marinemaster 300, et af Seikos mest kendte dykkerure. Værket er NH38 fra Seikos udbredte NH-serie, og uden dato står skiven ren og symmetrisk.\n\nDetaljer & specifikationer:\n* Urværk: Automatisk NH38 uden dato\n* Skive: Mørk med cremefarvede tal og flysilhuet\n* Kasse: Sort PVD\n* Bezel: Keramisk\n* År: 2020'erne\n\nMål:\n* Kassestørrelse: 44 mm\n* Tykkelse: 15 mm\n* Rembredde: 20 mm\n\nMedfølger:\n* Original æske\n* Original rem\n\nStand: Brugt. Servicehistorik og vandtæthed er ikke oplyst, så få uret tæthedstestet, før det bruges i vand. Uret er en homage fra Proxima og ikke et Seiko-ur.\n\nPasser til dig, der kan lide store, sorte toolwatches – et anderledes alternativ til homage-ure fra fx Heimdallr og San Martin.\n\nSendes forsikret eller kan afhentes efter aftale.",
+      "price": {
+        "ask": 950,
+        "low": 700,
+        "high": 1100,
+        "confidence": "medium",
+        "reasoning": "Der er ingen aktive DBA-annoncer på samme model, så prisen bygger på tre homage-dykkerure med det beslægtede NH35-værk til 750-1.799 kr. Den nærmeste, Heimdallr H11, står til 995 kr. som ny, så et brugt ur med ukendt servicehistorik bør ligge lidt under, mens original æske og rem trækker op. Tallene er udbudspriser, ikke faktiske salgspriser."
+      },
+      "comparables": [
+        {
+          "title": "Heimdallr H11",
+          "price": 995,
+          "url": "https://www.dba.dk/recommerce/forsale/item/27189626"
+        },
+        {
+          "title": "Steeldive 1953",
+          "price": 750,
+          "url": "https://www.dba.dk/recommerce/forsale/item/23026013"
+        },
+        {
+          "title": "San Martin SN0133 NH35",
+          "price": 1799,
+          "url": "https://www.dba.dk/recommerce/forsale/item/22450046"
+        }
+      ],
+      "category": "Ure",
+      "images": [
+        "media/2022/08/ADA37BD4-5CEB-4C42-A4AC-DF389A0DD1D1.jpeg"
+      ]
     }
-  ],
-  "category": "Ure",
-  "images": [
-    "media/2022/08/ADA37BD4-5CEB-4C42-A4AC-DF389A0DD1D1.jpeg"
   ]
 }

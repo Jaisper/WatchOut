@@ -34,3 +34,6 @@ automatiseret oprettelse via en bot er i strid med DBA's vilkår (jf. specs/008 
 - R8 Overskrift højst 70 tegn.
 - R9 Brødteksten er kort og koncis (ca. 120–200 ord): salgsargumenter til det relevante publikum, så fakta i
   punktlister (Detaljer & specifikationer, Mål, Medfølger), stand og en linje om stil/alternativer (samlerens ønske 2026-12-27).
+- R10 Annoncer gemmes med versioner i `sell/<id>.json` (`{id, versions}`). Claude skriver kun `sell/<id>.draft.json`;
+  workflowet lægger det til som ny version. Samleren kan rette overskrift, tekst og pris på sitet og gemme som ny version
+  (`source: edited`, egen pris i `ask`). Ingen version overskrives. Ændringer i `sell/` udgiver ikke sitet (paths-ignore).

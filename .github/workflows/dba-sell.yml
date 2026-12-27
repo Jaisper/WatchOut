@@ -1,7 +1,7 @@
 name: DBA-annonce
 run-name: DBA-annonce ${{ inputs.watch }}
 # specs/014: startes fra sitet (urets side → "Sell on DBA") eller her under Actions.
-# Skriver et annonceudkast i sell/<id>.json – opretter ALDRIG selv annoncen på DBA (kræver samlerens login).
+# Skriver et nyt annonceudkast, som lægges til som ny version i sell/<id>.json – opretter ALDRIG selv annoncen på DBA (kræver samlerens login).
 # Kun på forespørgsel. Kræver samme secret som DBA-jagten: CLAUDE_CODE_OAUTH_TOKEN eller ANTHROPIC_API_KEY.
 on:
   workflow_dispatch:
@@ -71,14 +71,15 @@ jobs:
             --permission-mode dontAsk --max-turns 80 | tee "$RUNNER_TEMP/claude.txt"
           { echo "## DBA-annonce: $WATCH"; echo; cat "$RUNNER_TEMP/claude.txt"; } >> "$GITHUB_STEP_SUMMARY"
 
-      - name: Kun sell/<id>.json må være ændret, og udkastet skal holde
+      - name: Kun udkastet må være skrevet; læg det til som ny version
         env:
           WATCH: ${{ inputs.watch }}
         run: |
-          other=$(git status --porcelain --untracked-files=all | cut -c4- | grep -vx "sell/$WATCH.json" || true)
+          other=$(git status --porcelain --untracked-files=all | cut -c4- | grep -vx "sell/$WATCH.draft.json" || true)
           if [ -n "$other" ]; then echo "::error::Agenten ændrede andre filer:"; echo "$other"; exit 1; fi
-          test -f "sell/$WATCH.json" || { echo "::error::sell/$WATCH.json blev ikke skrevet"; exit 1; }
-          python -m watchout check-sale "sell/$WATCH.json"
+          test -f "sell/$WATCH.draft.json" || { echo "::error::sell/$WATCH.draft.json blev ikke skrevet"; exit 1; }
+          python -m watchout check-sale "sell/$WATCH.draft.json"
+          cp "sell/$WATCH.draft.json" "$RUNNER_TEMP/draft.json"   # til en ny runde, hvis main er ændret imens
 
       - name: Commit til main
         env:
@@ -87,12 +88,17 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898088+github-actions[bot]@users.noreply.github.com"
-          git add "sell/$WATCH.json"
-          git diff --cached --quiet && { echo "Intet nyt"; exit 0; }
-          git commit -q -m "DBA-annonce: $WATCH (via sitet)"
           remote="https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           for i in 1 2 3 4; do
-            git push -q "$remote" HEAD:main && break
-            [ "$i" = 4 ] && exit 1
-            sleep $((i * 5)); git pull -q --rebase "$remote" main
+            # Læg udkastet til oven på den nyeste main – også hvis samleren har gemt en rettet version imens
+            git fetch -q "$remote" main && git reset -q --hard FETCH_HEAD
+            cp "$RUNNER_TEMP/draft.json" "sell/$WATCH.draft.json"
+            python -m watchout add-sale-version "sell/$WATCH.draft.json"
+            python -m watchout check-sale "sell/$WATCH.json"
+            n=$(python -c 'import json,sys; print(len(json.load(open(sys.argv[1]))["versions"]))' "sell/$WATCH.json")
+            git add "sell/$WATCH.json"
+            git commit -q -m "DBA-annonce: $WATCH v$n (via sitet)"
+            git push -q "$remote" HEAD:main && exit 0
+            sleep $((i * 5))
           done
+          exit 1

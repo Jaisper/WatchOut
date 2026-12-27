@@ -1,5 +1,5 @@
 """Kommandolinje: `watchout validate`, `watchout build [--out _site]`, `watchout serve`, `watchout unrated`, `watchout rerank`,
-`watchout check-sale <fil>`."""
+`watchout check-sale <fil>`, `watchout add-sale-version <udkast>`."""
 from __future__ import annotations
 
 import argparse
@@ -27,6 +27,8 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("unrated", help="Vis ure uden Claude-rating (specs/010)")
     cs = sub.add_parser("check-sale", help="Tjek et DBA-annonceudkast sell/<id>.json (specs/014)")
     cs.add_argument("file")
+    av = sub.add_parser("add-sale-version", help="Læg sell/<id>.draft.json til som ny version i sell/<id>.json (specs/014)")
+    av.add_argument("draft")
     a = ap.parse_args(argv)
 
     if a.cmd == "check-sale":
@@ -36,6 +38,10 @@ def main(argv: list[str] | None = None) -> int:
             print(e)
         print("OK" if not errs else f"{len(errs)} fejl")
         return 1 if errs else 0
+    if a.cmd == "add-sale-version":
+        v = S.add_version(Path(a.draft))
+        print(f"{v['id']}: version {v['n']} gemt")
+        return 0
     if a.cmd == "unrated":
         print("\n".join(R.unrated(C.load())))
         return 0

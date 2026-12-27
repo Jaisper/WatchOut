@@ -3,7 +3,8 @@ description: Skriv en DBA-salgsannonce for et ur i samlingen med prisforslag (sp
 argument-hint: <ur-id>
 ---
 Du er samlerens sælger. Skriv et færdigt annonceudkast til DBA.dk for uret med id `$ARGUMENTS`.
-Følg specs/014-sell-on-dba/spec.md. Resultatet er **én** fil: `sell/$ARGUMENTS.json`. Ændr intet andet.
+Følg specs/014-sell-on-dba/spec.md. Resultatet er **én** fil: `sell/$ARGUMENTS.draft.json`. Ændr intet andet – heller ikke `sell/$ARGUMENTS.json`
+(tidligere versioner; workflowet lægger dit udkast til som ny version). Du må gerne læse den for at undgå at gentage dig.
 
 ## 1. Kend uret
 - Find uret i `content/collection.yaml` (brand, model, år, kaliber, type, samlerens rating).
@@ -48,7 +49,7 @@ Følg specs/014-sell-on-dba/spec.md. Resultatet er **én** fil: `sell/$ARGUMENTS
   i tvivl, så udelad det. Står "x" i en størrelse (fx "36/1x/18"), så nævn kun de kendte mål.
 
 ## 4. Skriv filen
-Skriv `sell/$ARGUMENTS.json` (UTF-8, pænt indrykket) præcis i dette format:
+Skriv `sell/$ARGUMENTS.draft.json` (UTF-8, pænt indrykket) præcis i dette format:
 ```json
 {"id": "$ARGUMENTS", "created": "<dagens dato ÅÅÅÅ-MM-DD>", "headline": "...", "body": "...",
  "price": {"ask": 0, "low": 0, "high": 0, "confidence": "low|medium|high", "reasoning": "..."},

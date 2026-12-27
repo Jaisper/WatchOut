@@ -37,8 +37,9 @@ Watch Out – en privat ursamling som statisk site. Indhold som data i `content/
 - `hunt/` – DBA-jægeren (specs/008): `searches.yaml` (søgeprofiler), `reports/`, `results.json` (vises på sitet) og `seen.json`;
   kommandoen er `/dba-hunt` (kræver dba-mcp). Kan startes fra sitet (Library › Buying & DBA hunt, specs/009) via
   `.github/workflows/dba-hunt.yml`, som committer `hunt/` til `main` ("DBA-jagt … (via sitet)")
-- `sell/<id>.json` – DBA-annonceudkast (specs/014), skrevet af `/sell-watch` via `.github/workflows/dba-sell.yml`,
-  startet fra urets side (**Sell on DBA**). Sitet opretter aldrig selv annoncen på DBA
+- `sell/<id>.json` – DBA-annoncer med versioner (specs/014). `/sell-watch` skriver `sell/<id>.draft.json`, som
+  `.github/workflows/dba-sell.yml` lægger til (`watchout add-sale-version`); samleren retter og gemmer nye versioner på
+  sitet (**Sell on DBA**). Sitet opretter aldrig selv annoncen på DBA
 - `media/` – billeder og PDF'er (alle skal bruges – testes)
 - `src/watchout/` – `content.py` (indlæsning + validering), `build.py` (statisk site), `cli.py`
 - `site/` – frontend: `index.html`, `app.css` (designsystem), `app.js` (router, visninger, palette), `manifest.webmanifest`,
