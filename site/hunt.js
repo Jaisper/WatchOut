@@ -43,7 +43,7 @@ function explain(e) {
   if (e.status === 403 || e.status === 404) {
     set(ctx.$("#hstatus", el), html`<span class="err">The token can't start GitHub Actions.</span> On GitHub open
       <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">your fine-grained tokens ↗</a>,
-      edit the Watch Out token and set <b>Permissions → Actions</b> to <b>Read and write</b>. Then try again.`);
+      edit the Watch Out token and set <b>Permissions → Actions</b> to <b>Read and write</b>. Then try again. <span class="muted">(${e.gh || e.message})</span>`);
   } else set(ctx.$("#hstatus", el), html`<span class="err">${e.message}</span>`);
   ctx.$("#hrun", el).disabled = false;
 }

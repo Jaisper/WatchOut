@@ -215,6 +215,7 @@ export async function gh(path, opts = {}) {
     const err = new Error(res.status === 401 ? "GitHub rejected the token – connect again." : res.status === 403 || res.status === 404
       ? "The token can't write to the repository. Check that it has Contents: Read and write on this repository." : `GitHub: ${msg}`);
     err.status = res.status;
+    err.gh = `GitHub ${res.status}: ${msg}`; // rå svar – vises ved fejl i jagt/salg
     throw err;
   }
   return opts.raw ? res.text() : res.json();
