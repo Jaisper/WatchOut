@@ -8,7 +8,7 @@ specs:
   caliber: Cal 129
   details: Size 35/12/18 (w/h/lug) · Small check-up june 2020, Asferg
 links:
-- label: Article about
+- label: Article about Universal Genève (Rescapement)
   url: https://www.rescapement.com/blog/universal-geneve-what-happened-to-every-hipsters-favorite-watch-brand
 - label: Universal Homepage
   url: https://universal.ch/en/about-us/homepage/

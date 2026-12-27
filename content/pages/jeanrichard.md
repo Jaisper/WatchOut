@@ -13,7 +13,7 @@ links:
   kind: reference
 - label: About
   url: https://omegaforums.net/threads/jean-richard-aquastar-can-someone-fill-me-in.77838/
-- label: More about
+- label: More about the Aquastar / Deepstar history
   url: https://www.watchuseek.com/threads/jeanrichard-aquastar-aquastar-deepstar-history-request.2604562/
 - label: Article and video
   url: https://my-pleasure.dk/2015/09/web-tv-den-med-jeanrichard-aquastar-uret/

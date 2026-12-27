@@ -15,7 +15,7 @@ links:
   url: https://medium.com/@Grigory/history-of-the-ruhla-brand-the-first-watch-to-be-mass-produced-and-the-first-german-watch-in-space-f5d2ba2aba09
 - label: Ruhla Digital watch
   url: https://ostalgieruhla.wordpress.com/ruhla-digital/
-- label: dba.dk /“Ruhla”
+- label: dba.dk / “Ruhla”
   url: https://www.dba.dk/toej-og-mode/accessories/armbaandsure-og-lommeure/?soeg=ruhla
   kind: search
 images:

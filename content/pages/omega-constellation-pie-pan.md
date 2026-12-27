@@ -8,7 +8,7 @@ specs:
   caliber: Cal 564
   details: Size 34/10/18 (w/h/lug mm) · Gold cap (not plated) · Serviced 2021 · Second owner · Born with 14ct gold bracelet
 links:
-- label: Story about
+- label: Story about the monocoque pie-pan Constellation
   url: https://stories.omegaforums.net/constellation-monocoque-piepan/
 - label: A nice example
   url: https://wofswatches.com/products/omega-168-025-18ct-gold-case

@@ -15,7 +15,7 @@ links:
 - label: Case nr 17xxxx
   url: http://elcidridesagain.blogspot.com/2014/01/seiko-caliber-reference-and-serial.html
   kind: reference
-- label: check out
+- label: 'Check out: King Seiko 5626-7041 chronometer (1974)'
   url: https://adventuresinamateurwatchfettling.com/2022/02/22/king-seiko-5626-7041-officially-certified-chronometer-from-may-1974/
   kind: reference
 - label: The GS guy

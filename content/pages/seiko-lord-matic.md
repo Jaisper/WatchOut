@@ -12,10 +12,10 @@ links:
 - label: Cal 5606
   url: http://www.ranfft.de/cgi-bin/bidfun-db.cgi?10&ranfft&&2uswk&Seiko_5606A
   kind: reference
-- label: here
+- label: Fixing the 5606 day-date corrector wheel
   url: https://www.watchrepairtalk.com/topic/14285-the-infamous-seiko-5606-day-date-corrector-wheel-rocker-sorted-i-made-a-new-wheel/
   kind: reference
-- label: video
+- label: Video on YouTube
   url: https://youtu.be/nVtN460e7Uw
   kind: reference
 - label: dba.dk / “Seiko”

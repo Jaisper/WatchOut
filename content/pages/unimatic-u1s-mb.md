@@ -13,7 +13,7 @@ links:
   kind: reference
 - label: Homepage
   url: https://www.unimaticwatches.com/
-- label: Article about
+- label: Article about Unimatic (Hodinkee)
   url: https://www.hodinkee.com/articles/unimatic-hodinkee-giovanni-moro-simone-nunziato
 - label: Another article
   url: https://www.gearpatrol.com/watches/a678338/an-interview-with-minimalist-italian-watch-company-unimatic/

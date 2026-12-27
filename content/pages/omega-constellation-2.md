@@ -15,7 +15,7 @@ links:
   url: https://www.omegawatches.com/vintage-watches/
 - label: Cal 564 repair
   url: http://watchguy.co.uk/service-omega-constellation-calibre-564/
-- label: Great article about
+- label: Great article about the history of the Constellation
   url: https://www.timepiecechronicle.com/features/2016/10/1/a-brief-history-of-the-omega-constellation#:~:text=The%20Constellation%20was%20released%20in,watch%20from%20the%20very%20beginning.
 - label: dba.dk / “Omega”
   url: https://www.dba.dk/toej-og-mode/accessories/armbaandsure-og-lommeure/maerke-omega/

@@ -14,8 +14,8 @@ links:
 - label: Case nr 291862
   url: http://elcidridesagain.blogspot.com/2014/01/seiko-caliber-reference-and-serial.html
   kind: reference
-- label: dba.dk / “Seiko
-  url: https://www.dba.dk/toej-og-mode/accessories/armbaandsure-og-lommeure/?soeg=seiko+4006
+- label: dba.dk / “Seiko 6117”
+  url: https://www.dba.dk/toej-og-mode/accessories/armbaandsure-og-lommeure/?soeg=seiko+6117
   kind: search
 images:
 - media/2020/01/20200111_134106.jpg

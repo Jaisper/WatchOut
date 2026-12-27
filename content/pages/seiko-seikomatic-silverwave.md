@@ -10,7 +10,7 @@ specs:
 links:
 - label: Restoring
   url: https://adventuresinamateurwatchfettling.com/2013/10/30/seiko-silverwave-diver-from-1964/
-- label: Article about
+- label: Article about the Silverwave (Fratello)
   url: https://www.fratellowatches.com/seiko-watches/seiko-silverwave-j13082-seikos-first-diver/#gref
 - label: About Special Dials
   url: https://specialdial.com/blogs/%E3%83%8B%E3%83%A5%E3%83%BC%E3%82%B9/special-dial-seiko-s-high-end-beginnings-part-1

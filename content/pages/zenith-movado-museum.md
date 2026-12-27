@@ -11,7 +11,7 @@ links:
 - label: Cal. 2572 C
   url: https://ranfft.org/caliber/10839-Zenith-2572C
   kind: reference
-- label: Notes about
+- label: Notes about the Movado-Zenith Museum watch
   url: https://omegaforums.net/threads/zenith-movado-museum-watch.38967/
 - label: dba.dk / “Zenith”
   url: https://www.dba.dk/toej-og-mode/accessories/armbaandsure-og-lommeure/maerke-zenith/

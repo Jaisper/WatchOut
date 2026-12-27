@@ -13,7 +13,7 @@ links:
   kind: reference
 - label: A nice sample
   url: https://www.watchuseek.com/threads/getting-out-of-the-beaten-path-again-this-time-with-the-certina-ds3.5200979/
-- label: another
+- label: Another sample
   url: https://www.carousell.sg/p/certina-ds-3-ds3-automatic-watch-retro-vintage-retro-eames-vibe-flightmaster-style-helmet-case-with-non-seiko-turtle-caseback-space-age-mid-century-1038872476/
 - label: Certina on Wiki
   url: https://en.wikipedia.org/wiki/Certina_Kurth_Fr%C3%A8res
