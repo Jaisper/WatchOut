@@ -1,0 +1,48 @@
+{
+  "id": "mora-atlet",
+  "versions": [
+    {
+      "n": 1,
+      "source": "claude",
+      "saved": "2026-12-27T14:42:06Z",
+      "id": "mora-atlet",
+      "created": "2026-12-27",
+      "headline": "Mora Atlet, 1950'erne – AS 1130-værk og Otto Jensen Odense-skive",
+      "body": "Vintageur med dansk lokalhistorie på skiven: Mora Atlet fra 1950'erne, signeret af forhandleren Otto Jensen, Odense. Den varme, patinerede skive og det flotte, Mora-signerede AS 1130-værk gør det til et oplagt fund for samlere af skandinavisk vintage.\n\nMora var et svensk mærke med schweiziske urværker. AS 1130 hører til de store, robuste værker, som samlere kender under tilnavnet \"Wehrmachtswerk\".\n\nDetaljer & specifikationer:\n* Urværk: AS 1130, manuelt optræk, 17 sten\n* Skive: Gylden med sort ring, tal ved 12, 3, 6 og 9 og lille sekundviser ved 6\n* Skivetekst: Mora Atlet, 17 Jewels, Otto Jensen Odense\n* År: 1950'erne\n\nMål:\n* Kassestørrelse: 35 mm\n* Rembredde: 19 mm\n\nStand: Brugt med tydelig patina. Den sorte ring på skiven er slidt og afskallet, lysmassen i viserne har skader, og kassen har ridser og brugsspor. Værket ser pænt ud på billedet, men har små ridser; servicehistorik og gangnøjagtighed er ikke oplyst.\n\nPasser til dig, der vil have et klassisk ur med ægte patina – et charmerende alternativ til de mere kendte schweiziske mærker fra samme tid.\n\nSendes forsikret eller kan afhentes efter aftale.",
+      "price": {
+        "ask": 700,
+        "low": 400,
+        "high": 800,
+        "confidence": "medium",
+        "reasoning": "Prisen bygger på fire vintage Mora-herreure på DBA til 400-650 kr.; ingen af dem er oplyst som Atlet eller med AS 1130. Den ligger lidt over dem på grund af værket, størrelsen på 35 mm og Odense-signaturen, men slidt skive og ukendt service holder den nede. Tallene er udbudspriser, ikke faktiske salgspriser."
+      },
+      "comparables": [
+        {
+          "title": "Mora vintage ur",
+          "price": 650,
+          "url": "https://www.dba.dk/recommerce/forsale/item/7376447"
+        },
+        {
+          "title": "Mora vintage ur",
+          "price": 500,
+          "url": "https://www.dba.dk/recommerce/forsale/item/7392192"
+        },
+        {
+          "title": "Klassisk vintage herreur (Mora) – Mekanisk optræk & smuk patina",
+          "price": 425,
+          "url": "https://www.dba.dk/recommerce/forsale/item/27033860"
+        },
+        {
+          "title": "Mora ur",
+          "price": 400,
+          "url": "https://www.dba.dk/recommerce/forsale/item/922092"
+        }
+      ],
+      "category": "Ure",
+      "images": [
+        "media/2019/05/E4FD59C9-31DB-4663-8793-5C1420E499A8.jpeg",
+        "media/2019/05/96B629D2-1678-429B-BAF6-5EB7458F8345.jpeg"
+      ]
+    }
+  ]
+}
