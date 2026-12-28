@@ -233,7 +233,7 @@ async function verifyToken(token, repo) {
 const rawFile = (repo, path, ref) => gh(`/repos/${repo}/contents/${path}?ref=${ref}`, { raw: true, headers: { Accept: "application/vnd.github.raw+json" } });
 
 /** Ét atomisk commit. plan = { binary:[{path,blob}], text:[{path,content}], remove:[path], collection?: fn, edits?: [{path,fn}], check?: async fn } */
-async function commit(repo, plan, message, onStep) {
+export async function commit(repo, plan, message, onStep = () => {}) {
   for (let attempt = 0; attempt < 3; attempt++) {
     const head = (await gh(`/repos/${repo}/git/ref/heads/main`)).object.sha;
     const base = await gh(`/repos/${repo}/git/commits/${head}`);

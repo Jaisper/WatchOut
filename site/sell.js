@@ -50,12 +50,6 @@ let ads = null, sha = null, cur = 0, dirty = false;
 const SRC = { claude: "Claude", edited: "edited by you" };
 const when = (iso) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" });
 const b64decode = (b) => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
-function b64encode(text) {
-  const bytes = new TextEncoder().encode(text);
-  let bin = "";
-  for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return btoa(bin);
-}
 
 async function loadAds() {
   try {
@@ -164,25 +158,23 @@ async function saveVersion() {
   store.disabled = true;
   set(st, html`<span class="spin" aria-hidden="true"></span>Saving…`);
   const base = ads.versions[cur - 1];
-  for (let attempt = 0; attempt < 3; attempt++) {
-    try {
-      const fresh = await loadAds(); // nyeste fil og sha – en Claude-version kan være kommet til imens
-      const all = fresh.ads || { id: w.id, versions: [] };
+  let v;
+  try {
+    // Samme vej som "Add a watch" (git data API, ét commit) – filen læses frisk fra main, så en
+    // Claude-version, der er kommet til imens, bevares; v får næste nummer.
+    await ctx.add.commit(repo(), { binary: [], text: [], edits: [{ path: `sell/${w.id}.json`, fn: (txt) => {
+      const all = JSON.parse(txt);
       const now = new Date();
-      const v = { ...base, n: all.versions.length + 1, source: "edited", saved: now.toISOString().replace(/\.\d+Z$/, "Z"),
+      v = { ...base, n: all.versions.length + 1, source: "edited", saved: now.toISOString().replace(/\.\d+Z$/, "Z"),
         created: now.toISOString().slice(0, 10), headline, body, price: base.price, ask }; // din pris; Claudes forslag står urørt i price
-      const next = { id: w.id, versions: [...all.versions, v] };
-      await ctx.add.gh(`/repos/${repo()}/contents/sell/${w.id}.json`, { method: "PUT", body: JSON.stringify({
-        message: `DBA-annonce: ${w.id} v${v.n} – rettet (via sitet)`, branch: "main",
-        content: b64encode(JSON.stringify(next, null, 2) + "\n"), ...(fresh.sha ? { sha: fresh.sha } : {}) }) });
-      ctx.toast(`Saved as version ${v.n}`);
-      return showDraft(v.n);
-    } catch (e) {
-      if ((e.status === 409 || e.status === 422) && attempt < 2) continue; // filen ændret imens – prøv igen
-      store.disabled = false;
-      return set(st, html`<span class="err">${e.message}</span>`);
-    }
+      return JSON.stringify({ id: w.id, versions: [...all.versions, v] }, null, 2) + "\n";
+    } }] }, `DBA-annonce: ${w.id} – rettet version (via sitet)`);
+  } catch (e) {
+    store.disabled = false;
+    return set(st, html`<span class="err">Couldn't save. <span class="muted">(${e.gh || e.message})</span></span>`);
   }
+  ctx.toast(`Saved as version ${v.n}`);
+  return showDraft(v.n);
 }
 
 /** iPad/iPhone: delearket kan gemme billederne i Fotos i ét hug. */
