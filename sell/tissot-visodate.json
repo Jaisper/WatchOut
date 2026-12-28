@@ -1,0 +1,42 @@
+{
+  "id": "tissot-visodate",
+  "versions": [
+    {
+      "n": 1,
+      "source": "claude",
+      "saved": "2026-12-28T11:59:00Z",
+      "id": "tissot-visodate",
+      "created": "2026-12-28",
+      "headline": "Tissot Heritage Visodate Automatic fra 2014 – 50'er-stil med dag/dato",
+      "body": "Elegant schweizisk automatikur med ægte 1950'er-charme og moderne mekanik. Den rene, lyse skive, det gamle Tissot-logo og de spidse, sorte visere giver et klassisk dresswatch, der også fungerer til hverdag. Oplagt til dig, der vil have vintage-looket uden at købe et 60 år gammelt ur.\n\nModellen er Tissots moderne hyldest til deres Visodate fra 1950'erne, hvor navnet henviste til datovisningen på skiven.\n\nDetaljer & specifikationer:\n* Urværk: Automatisk, ETA 2836-2 med dag og dato\n* Skive: Lys, sølvhvid med facetterede stavindekser og dag/dato i rammet vindue ved kl. 3\n* Kasse: Blankpoleret, stålfarvet\n* Glas: Hvælvet\n* Rem: Rødbrun med lyse kontraststikninger\n* År: 2014\n\nStand: Uret fremstår pænt med ren skive og velholdte visere og indekser. Der kan ses små brugsspor på kassen. Servicehistorikken er ikke oplyst.\n\nPasser til den klassiske stil, både til skjorte og jeans, og er et godt første schweizisk automatikur. Et charmerende alternativ til Tissot Le Locle eller en ægte vintage Visodate.\n\nSendes forsikret eller kan afhentes efter aftale.",
+      "price": {
+        "ask": 2800,
+        "low": 2300,
+        "high": 3000,
+        "confidence": "medium",
+        "reasoning": "Prisen bygger på tre annoncer med moderne Visodate til 3.000–4.000 kr., hvor den dyreste er helt ny med garanti; de mange vintage-Visodate er holdt ude. Uret er sat lidt under de brugte, fordi de har stået længe til salg, og fordi service, æske og papirer ikke er oplyst. Det er udbudspriser, ikke faktiske salgspriser."
+      },
+      "comparables": [
+        {
+          "title": "Tissot Visodate Automatic",
+          "price": 3000,
+          "url": "https://www.dba.dk/recommerce/forsale/item/16352118"
+        },
+        {
+          "title": "Tissot Visodate Automatic",
+          "price": 3299,
+          "url": "https://www.dba.dk/recommerce/forsale/item/18628655"
+        },
+        {
+          "title": "Tissot Heritage visodate",
+          "price": 4000,
+          "url": "https://www.dba.dk/recommerce/forsale/item/18179974"
+        }
+      ],
+      "category": "Ure",
+      "images": [
+        "media/2026/12/tissot-visodate-1.jpg"
+      ]
+    }
+  ]
+}
