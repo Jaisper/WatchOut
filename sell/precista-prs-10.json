@@ -1,0 +1,42 @@
+{
+  "id": "precista-prs-10",
+  "versions": [
+    {
+      "n": 1,
+      "source": "claude",
+      "saved": "2026-12-29T23:36:48Z",
+      "id": "precista-prs-10",
+      "created": "2026-12-29",
+      "headline": "Precista PRS-10 (G10) 2022 – britisk militærstil i klassiske 36 mm",
+      "body": "Klassisk britisk militærstil uden dikkedarer: Precista PRS-10 fra Timefactors er et rent og letlæseligt felture i G10-stil. Sort skive, store hvide tal og kompakte 36 mm gør det oplagt til dig, der elsker militærure – eller bare vil have et ur, der er klar, når du er.\n\nG10 er tilnavnet på det britiske forsvars klassiske quartzur, opkaldt efter den blanket, soldaterne fik det udleveret på. Precista har selv en fortid som leverandør af ure til det britiske forsvar.\n\nDetaljer & specifikationer:\n* Urværk: Quartz, Ronda 715Li\n* Skive: Sort med hvide arabertal, lyse markeringer, dato ved 3 og \"broad arrow\"-pil\n* Kasse: Mat metalfinish med kronebeskyttelse\n* Rem: Vist på olivengrøn stofrem med britisk flag\n* År: 2022\n\nMål:\n* Kassestørrelse: 36 mm\n* Tykkelse: 11 mm\n* Rembredde: 20 mm\n\nStand: Pæn, brugt stand. Skive og visere fremstår flotte på billedet, og kassen har enkelte små brugsmærker. Batteriets alder er ikke oplyst.\n\nPasser til feltur-fans og den afslappede hverdagsstil – et charmerende alternativ til CWC G10 eller Hamilton Khaki Field.\n\nSendes forsikret eller kan afhentes efter aftale.",
+      "price": {
+        "ask": 1000,
+        "low": 700,
+        "high": 1200,
+        "confidence": "low",
+        "reasoning": "Jeg fandt ingen Precista- eller CWC G10-ure med pris på DBA, så prisen er et skøn ud fra tre andre ure i militærstil til 400-1.299 kr. De to nærmeste (Baltany quartz og Praesidus automatisk) sælges med æske, mens der ikke er oplyst æske eller papirer her. Tallene er udbudspriser, ikke faktiske salgspriser."
+      },
+      "comparables": [
+        {
+          "title": "Baltany military field watch",
+          "price": 1299,
+          "url": "https://www.dba.dk/recommerce/forsale/item/21376113"
+        },
+        {
+          "title": "Praesidus Type A-11 Tom Rice Automatisk",
+          "price": 1000,
+          "url": "https://www.dba.dk/recommerce/forsale/item/23902469"
+        },
+        {
+          "title": "Vintage-inspireret militær-/observationsur",
+          "price": 400,
+          "url": "https://www.dba.dk/recommerce/forsale/item/17473437"
+        }
+      ],
+      "category": "Ure",
+      "images": [
+        "media/2023/06/20230611_211206.jpg"
+      ]
+    }
+  ]
+}
