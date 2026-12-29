@@ -1,0 +1,47 @@
+{
+  "id": "longines-hydroconquest",
+  "versions": [
+    {
+      "n": 1,
+      "source": "claude",
+      "saved": "2026-12-29T17:57:26Z",
+      "id": "longines-hydroconquest",
+      "created": "2026-12-29",
+      "headline": "Longines HydroConquest Automatic 41 mm, 2015 – blå, æske og papirer",
+      "body": "Schweizisk dykkerur i den flotteste farve: dyb blå skive, der skifter med lyset, og matchende blå drejekrans. Du får automatisk værk, 300 meters vandtæthed og original æske og papirer. Oplagt til dig, der vil have ét solidt ur til både hverdag, ferie og skjorte.\n\nLongines blev grundlagt i Saint-Imier i 1832, og det vingede timeglas på skiven er et af urverdenens ældste varemærker.\n\nDetaljer & specifikationer:\n* Urværk: Automatisk, Longines L633 (ETA 2824)\n* Skive: Blå med store arabertal ved 6, 9 og 12, dato ved kl. 3 og rød spids på sekundviseren\n* Kasse: Stålfarvet med kronebeskyttelse\n* Bezel: Blå drejekrans\n* Vandtæthed: 30 bar (300 meter) ifølge skiven\n* År: 2015\n\nMål:\n* Kassestørrelse: 41 mm\n* Tykkelse: 12 mm\n* Rembredde: 20 mm\n\nMedfølger:\n* Original æske og papirer\n\nStand: Skive og visere fremstår flotte på billedet, og der kan anes små brugsspor på drejekransen. Uret er vist på en blå tekstilrem. Servicehistorikken er ikke oplyst.\n\nPasser til den sporty, klassiske stil og er et stærkt alternativ til Tissot Seastar eller Certina DS Action.\n\nSendes forsikret eller kan afhentes efter aftale.",
+      "price": {
+        "ask": 6500,
+        "low": 5500,
+        "high": 6800,
+        "confidence": "medium",
+        "reasoning": "Prisen læner sig mest op ad et tilsvarende 41 mm fra 2013 med samme L633-værk, fuldt sæt og stållænke til 6.500 kr.; andre ældre HydroConquest står til 6.900–7.500 kr., og en quartz-udgave uden æske til 5.200 kr. Den blå farve, æske og papirer trækker op, mens ukendt service og en stållænke, der ikke er nævnt på siden, trækker ned. Det er udbudspriser, ikke faktiske salgspriser."
+      },
+      "comparables": [
+        {
+          "title": "Longines HydroConquest automatisk dykkerur i stål, sort",
+          "price": 6500,
+          "url": "https://www.dba.dk/recommerce/forsale/item/27623828"
+        },
+        {
+          "title": "Longines HydroConquest herreur med blå skive og stållænke",
+          "price": 7500,
+          "url": "https://www.dba.dk/recommerce/forsale/item/24312694"
+        },
+        {
+          "title": "Longines HydroConquest Automatic 43 mm – Herreur – Sort Skive.",
+          "price": 6900,
+          "url": "https://www.dba.dk/recommerce/forsale/item/25729921"
+        },
+        {
+          "title": "Longines HydroConquest herreur stål sort skive",
+          "price": 5200,
+          "url": "https://www.dba.dk/recommerce/forsale/item/25020536"
+        }
+      ],
+      "category": "Ure",
+      "images": [
+        "media/2024/08/20240803_142250-1.jpg"
+      ]
+    }
+  ]
+}
