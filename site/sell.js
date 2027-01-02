@@ -171,7 +171,8 @@ async function saveVersion() {
     } }] }, `DBA-annonce: ${w.id} – rettet version (via sitet)`);
   } catch (e) {
     store.disabled = false;
-    return set(st, html`<span class="err">Couldn't save. <span class="muted">(${e.gh || e.message})</span></span>`);
+    set(st, html`<span class="err">Couldn't save.</span> <span class="muted small">(${e.gh || e.message})</span> <button type="button" class="btn btn-sm" data-tokcheck>Check token</button>`);
+    return st.querySelector("[data-tokcheck]").addEventListener("click", () => { ctx.add.useCtx(ctx); ctx.add.showTokenCheck(); });
   }
   ctx.toast(`Saved as version ${v.n}`);
   return showDraft(v.n);
@@ -208,13 +209,14 @@ function status(msg, run, busy = true) {
 }
 
 function explain(e) {
-  const { html, set, $ } = ctx;
+  const { html, set } = ctx;
+  const box = ctx.$("#sstatus", el);
   if (e.status === 403 || e.status === 404) {
-    set($("#sstatus", el), html`<span class="err">The token can't start GitHub Actions.</span> On GitHub open
-      <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">your fine-grained tokens ↗</a>,
-      edit the Watch Out token and set <b>Permissions → Actions</b> to <b>Read and write</b>. Then try again. <span class="muted">(${e.gh || e.message})</span><br><span class="small muted">Works in Safari but not in the installed app? The app keeps its own copy of the token – open <a href="#/add">Add a watch</a>, press <b>Disconnect</b> and paste the token again.</span>`);
-  } else set($("#sstatus", el), html`<span class="err">${e.message}</span>`);
-  $("#swrite", el).disabled = false;
+    set(box, html`<span class="err">GitHub refused to start the job.</span> <span class="muted small">(${e.gh || e.message})</span>
+      <button type="button" class="btn btn-sm" data-tokcheck>Check token</button>`);
+    box.querySelector("[data-tokcheck]").addEventListener("click", () => { ctx.add.useCtx(ctx); ctx.add.showTokenCheck(); });
+  } else set(box, html`<span class="err">${e.message}</span>`);
+  ctx.$("#swrite", el).disabled = false;
 }
 
 async function start() {

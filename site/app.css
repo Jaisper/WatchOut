@@ -660,3 +660,5 @@ table.grid td img { width: 44px; height: 44px; border-radius: 8px; object-fit: c
 .sellnote { margin: 10px 20px 0; }
 .sask input { max-width: 160px; }
 .sellad > .hstatus { padding: 8px 20px 0; }
+.tokchecks { list-style: none; padding: 0; margin: 6px 0 10px; display: grid; gap: 6px; }
+.tokchecks li.ok { color: var(--ink); } .tokchecks li.bad { color: #b3261e; font-weight: 600; }

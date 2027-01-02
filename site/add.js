@@ -212,13 +212,52 @@ export async function gh(path, opts = {}) {
   });
   if (!res.ok) {
     const msg = (await res.json().catch(() => ({}))).message || res.statusText;
-    const err = new Error(res.status === 401 ? "GitHub rejected the token – connect again." : res.status === 403 || res.status === 404
-      ? "The token can't write to the repository. Check that it has Contents: Read and write on this repository." : `GitHub: ${msg}`);
+    const need = res.headers.get("x-accepted-github-permissions"); // fx "contents=write"
+    const err = new Error(res.status === 401 ? "GitHub rejected the token (expired or deleted) – connect again with a new token." : res.status === 403 || res.status === 404
+      ? `GitHub refused the token (${res.status}: ${msg}${need ? ` – needs ${need}` : ""}). Press “Check token” to see exactly what is missing.` : `GitHub: ${msg}`);
     err.status = res.status;
     err.gh = `GitHub ${res.status}: ${msg}`; // rå svar – vises ved fejl i jagt/salg
     throw err;
   }
   return opts.raw ? res.text() : res.json();
+}
+
+/** Afprøv tokenet for alt, sitet bruger – uden at ændre noget i repoet:
+ *  læs (repo), skriv (en løs blob, som aldrig indgår i et commit) og Actions (start med et ugyldigt input:
+ *  GitHub svarer 422, hvis tokenet må starte jobs, og 403, hvis ikke – intet job startes). */
+export async function checkToken(token, repo) {
+  const call = (path, opts = {}) => fetch(API + path, { cache: "no-store", ...opts, headers: { Authorization: `Bearer ${token}`,
+    Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", ...(opts.body ? { "Content-Type": "application/json" } : {}) } });
+  const why = async (r) => `${r.status}: ${(await r.json().catch(() => ({}))).message || r.statusText}`;
+  const out = { valid: true, read: false, write: false, actions: false, notes: [] };
+  const r0 = await call(`/repos/${repo}`);
+  if (r0.status === 401) return { ...out, valid: false, notes: ["GitHub doesn't know this token – it has expired or been deleted."] };
+  out.read = r0.ok;
+  if (!r0.ok) { out.notes.push(`Can't see ${repo} (${await why(r0)}). Repository access must include ${repo.split("/")[1]}.`); return out; }
+  const exp = r0.headers.get("github-authentication-token-expiration");
+  if (exp) out.expires = exp;
+  const r1 = await call(`/repos/${repo}/git/blobs`, { method: "POST", body: JSON.stringify({ content: "watchout token check", encoding: "utf-8" }) });
+  out.write = r1.ok;
+  if (!r1.ok) out.notes.push(`Can't save (${await why(r1)}). Contents must be “Read and write”.`);
+  const r2 = await call(`/repos/${repo}/actions/workflows/dba-sell.yml/dispatches`, { method: "POST", body: JSON.stringify({ ref: "main", inputs: { __check: "1" } }) });
+  out.actions = r2.status === 422 || r2.ok;
+  if (!out.actions) out.notes.push(`Can't start jobs (${await why(r2)}). Actions must be “Read and write”.`);
+  return out;
+}
+
+/** Lenke, der udfylder GitHubs side til et nyt token (navn, ejer, rettigheder, ingen udløb). */
+export const newTokenUrl = (repo, device = "iPad") => "https://github.com/settings/personal-access-tokens/new?" + new URLSearchParams({
+  name: `Watch Out – ${device} ${new Date().toISOString().slice(0, 10)}`, description: `Watch Out site: save watches and start jobs in ${repo}`,
+  target_name: repo.split("/")[0], expires_in: "none", contents: "write", actions: "write" });
+
+function tokenReport(c, repo) {
+  const { html } = ctx;
+  const row = (ok, t) => html`<li class="${ok ? "ok" : "bad"}">${ok ? "✓" : "✕"} ${t}</li>`;
+  return html`<ul class="checks tokchecks">
+      ${row(c.valid && c.read, `Sees ${repo}`)}${row(c.write, "Can save watches and ads (Contents: Read and write)")}
+      ${row(c.actions, "Can start the DBA hunt, ads and ratings (Actions: Read and write)")}</ul>
+    ${c.expires ? html`<p class="small muted">Expires ${c.expires}.</p>` : ""}
+    ${c.notes.map((n) => html`<p class="small err">${n}</p>`)}`;
 }
 
 async function verifyToken(token, repo) {
@@ -569,10 +608,27 @@ function drawStatus() {
   const el = ctx.$("#ghstatus");
   if (!el) return;
   set(el, hasToken()
-    ? html`<span class="pill pill-ok">● Connected to GitHub</span> <button type="button" class="btn btn-sm btn-ghost" id="forget">Disconnect</button>`
+    ? html`<span class="pill pill-ok">● Connected to GitHub</span> <button type="button" class="btn btn-sm btn-ghost" id="tokcheck">Check token</button> <button type="button" class="btn btn-sm btn-ghost" id="forget">Disconnect</button>`
     : html`<button type="button" class="btn btn-sm" id="connect">Connect to GitHub</button>`);
   ctx.$("#forget")?.addEventListener("click", () => { if (confirm("Remove the GitHub token from this device?")) { localStorage.removeItem(TOKEN_KEY); drawStatus(); } });
   ctx.$("#connect")?.addEventListener("click", () => connect());
+  ctx.$("#tokcheck")?.addEventListener("click", () => showTokenCheck());
+}
+
+/** "Check token": vis præcist, hvad tokenet på denne enhed må – og tilbyd at skifte det. */
+export async function showTokenCheck() {
+  const { html, set } = ctx;
+  const repo = ctx.state.data.site.repo;
+  const o = ctx.openOverlay(html`<div class="card connect" role="dialog" aria-labelledby="tc-t">
+    <div class="card-head"><h3 id="tc-t">GitHub token on this device</h3><span class="spacer"></span><button class="btn btn-sm btn-ghost" data-close aria-label="Close">×</button></div>
+    <div class="card-pad"><div id="tcres"><p class="muted"><span class="spin" aria-hidden="true"></span>Checking…</p></div>
+      <p class="small muted">The installed app and Safari each keep their own token.</p>
+      <div class="row"><span class="spacer"></span><button class="btn" id="tcnew">Use a new token</button><button class="btn btn-primary" data-close>Close</button></div></div></div>`);
+  ctx.$("#tcnew", o).addEventListener("click", () => { ctx.closeOverlay(); connect(() => drawStatus()); });
+  try {
+    const c = await checkToken(localStorage.getItem(TOKEN_KEY), repo);
+    set(ctx.$("#tcres", o), html`${c.valid && c.read && c.write && c.actions ? html`<p><b>Everything works.</b></p>` : html`<p><b>Something is missing</b> – press <b>Use a new token</b>; the GitHub page comes filled in.</p>`}${tokenReport(c, repo)}`);
+  } catch (e) { set(ctx.$("#tcres", o), html`<p class="err">${e.message}</p>`); }
 }
 
 export function connect(then) {
@@ -583,9 +639,9 @@ export function connect(then) {
     <div class="card-pad">
       <p class="muted small">Watches are saved straight into the site's repository. This needs a personal token – once per device. Only the owner of <b>${repo}</b> can make one.</p>
       <ol class="steps">
-        <li><a class="btn btn-sm" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token on GitHub ↗</a></li>
-        <li>Name it e.g. <i>Watch Out – phone</i>. <b>Repository access:</b> Only select repositories → <b>${repo.split("/")[1]}</b>.</li>
-        <li><b>Permissions → Repository → Contents:</b> Read and write. To run the DBA hunt from the site, also <b>Actions:</b> Read and write. Generate and copy the token.</li>
+        <li><a class="btn btn-sm" href="${newTokenUrl(repo, /iPad|Macintosh/.test(navigator.userAgent) && "ontouchend" in document ? "iPad" : /iPhone|Android/.test(navigator.userAgent) ? "phone" : "computer")}" target="_blank" rel="noopener">Create a token on GitHub ↗</a>
+          <span class="small muted">– name, no expiry, <b>Contents</b> and <b>Actions: Read and write</b> are filled in.</span></li>
+        <li>Under <b>Repository access</b> choose <b>Only select repositories → ${repo.split("/")[1]}</b>. Check that Contents and Actions say <b>Read and write</b>, then <b>Generate token</b> and copy it.</li>
         <li><label class="field"><span>Paste the token here</span><input id="tok" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…"></label></li>
       </ol>
       <p class="err small" id="tokerr" role="alert"></p>
@@ -597,9 +653,14 @@ export function connect(then) {
   const go = async () => {
     const b = ctx.$("#tokgo", o); b.disabled = true; b.textContent = "Checking…";
     try {
-      await verifyToken(tok.value.trim(), repo);
+      const c = await checkToken(tok.value.trim(), repo);
+      if (!c.valid || !c.read || !c.write) {
+        ctx.set(ctx.$("#tokerr", o), tokenReport(c, repo));
+        b.disabled = false; b.textContent = "Connect"; return;
+      }
       localStorage.setItem(TOKEN_KEY, tok.value.trim());
-      ctx.closeOverlay(); drawStatus(); ctx.toast("Connected to GitHub");
+      ctx.closeOverlay(); drawStatus();
+      ctx.toast(c.actions ? "Connected to GitHub – everything works" : "Connected – but this token can't start jobs (Actions). Press “Check token”.");
       then?.();
     } catch (e) { ctx.$("#tokerr", o).textContent = e.message; b.disabled = false; b.textContent = "Connect"; }
   };
