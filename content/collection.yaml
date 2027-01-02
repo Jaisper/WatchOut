@@ -909,19 +909,6 @@ watches:
   rating: A
   image: media/2025/05/IMG_0050_Original.jpeg
   page: precista-prs-20c
-- id: precista-prs-10
-  brand: Precista
-  model: PRS-10 (G10)
-  notes:
-  - From Timefactors
-  year: 2020's
-  year_sort: 2020
-  year_approx: true
-  caliber: Ronda 715Li
-  type: Quartz
-  rating: A
-  image: media/2023/06/20230611_211206.jpg
-  page: precista-prs-10
 - id: proxima-mm300-homage
   brand: Proxima
   model: MM300 homage
